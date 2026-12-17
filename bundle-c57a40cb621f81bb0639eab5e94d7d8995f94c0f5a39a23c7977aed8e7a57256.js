@@ -29920,18 +29920,18 @@ viewBox='0 0 255 255'> \
 		}
 		return defaultContext;
 	}
-	var import_react$201, defaultContext, QueryClientSharingContext, useQueryClient, QueryClientProvider;
+	var import_react$202, defaultContext, QueryClientSharingContext, useQueryClient, QueryClientProvider;
 	var init_QueryClientProvider = __esmMin((() => {
-		import_react$201 = /* @__PURE__ */ __toESM(require_react$1(), 1);
-		defaultContext = /*#__PURE__*/ import_react$201.createContext(void 0);
-		QueryClientSharingContext = /*#__PURE__*/ import_react$201.createContext(false);
+		import_react$202 = /* @__PURE__ */ __toESM(require_react$1(), 1);
+		defaultContext = /*#__PURE__*/ import_react$202.createContext(void 0);
+		QueryClientSharingContext = /*#__PURE__*/ import_react$202.createContext(false);
 		useQueryClient = ({ context } = {}) => {
-			const queryClient = import_react$201.useContext(getQueryClientContext(context, import_react$201.useContext(QueryClientSharingContext)));
+			const queryClient = import_react$202.useContext(getQueryClientContext(context, import_react$202.useContext(QueryClientSharingContext)));
 			if (!queryClient) throw new Error("No QueryClient set, use QueryClientProvider to set one");
 			return queryClient;
 		};
 		QueryClientProvider = ({ client, children, context, contextSharing = false }) => {
-			import_react$201.useEffect(() => {
+			import_react$202.useEffect(() => {
 				client.mount();
 				return () => {
 					client.unmount();
@@ -29939,7 +29939,7 @@ viewBox='0 0 255 255'> \
 			}, [client]);
 			if (contextSharing) client.getLogger().error("The contextSharing option has been deprecated and will be removed in the next major version");
 			const Context = getQueryClientContext(context, contextSharing);
-			return /*#__PURE__*/ import_react$201.createElement(QueryClientSharingContext.Provider, { value: !context && contextSharing }, /*#__PURE__*/ import_react$201.createElement(Context.Provider, { value: client }, children));
+			return /*#__PURE__*/ import_react$202.createElement(QueryClientSharingContext.Provider, { value: !context && contextSharing }, /*#__PURE__*/ import_react$202.createElement(Context.Provider, { value: client }, children));
 		};
 	}));
 	//#endregion
@@ -29954,12 +29954,12 @@ viewBox='0 0 255 255'> \
 	function useMutation(arg1, arg2, arg3) {
 		const options = parseMutationArgs(arg1, arg2, arg3);
 		const queryClient = useQueryClient({ context: options.context });
-		const [observer] = import_react$200.useState(() => new MutationObserver(queryClient, options));
-		import_react$200.useEffect(() => {
+		const [observer] = import_react$201.useState(() => new MutationObserver(queryClient, options));
+		import_react$201.useEffect(() => {
 			observer.setOptions(options);
 		}, [observer, options]);
-		const result = useSyncExternalStore(import_react$200.useCallback((onStoreChange) => observer.subscribe(notifyManager.batchCalls(onStoreChange)), [observer]), () => observer.getCurrentResult(), () => observer.getCurrentResult());
-		const mutate = import_react$200.useCallback((variables, mutateOptions) => {
+		const result = useSyncExternalStore(import_react$201.useCallback((onStoreChange) => observer.subscribe(notifyManager.batchCalls(onStoreChange)), [observer]), () => observer.getCurrentResult(), () => observer.getCurrentResult());
+		const mutate = import_react$201.useCallback((variables, mutateOptions) => {
 			observer.mutate(variables, mutateOptions).catch(noop$2);
 		}, [observer]);
 		if (result.error && shouldThrowError(observer.options.useErrorBoundary, [result.error])) throw result.error;
@@ -29970,9 +29970,9 @@ viewBox='0 0 255 255'> \
 		};
 	}
 	function noop$2() {}
-	var import_react$200;
+	var import_react$201;
 	var init_useMutation = __esmMin((() => {
-		import_react$200 = /* @__PURE__ */ __toESM(require_react$1(), 1);
+		import_react$201 = /* @__PURE__ */ __toESM(require_react$1(), 1);
 		init_lib$1();
 		init_useSyncExternalStore();
 		init_QueryClientProvider();
@@ -30046,21 +30046,21 @@ viewBox='0 0 255 255'> \
 	//#endregion
 	//#region app/javascript/react/ui-components/ActionsBar.jsx
 	var ActionsBar_exports = /* @__PURE__ */ __exportAll({ default: () => ActionsBar$2 });
-	var import_react$199, ActionsBar$2;
+	var import_react$200, ActionsBar$2;
 	var init_ActionsBar = __esmMin((() => {
-		import_react$199 = /* @__PURE__ */ __toESM(require_react$1());
+		import_react$200 = /* @__PURE__ */ __toESM(require_react$1());
 		ActionsBar$2 = ({ children }) => {
-			return /*#__PURE__*/ import_react$199.createElement("div", { className: "ui-actions" }, children);
+			return /*#__PURE__*/ import_react$200.createElement("div", { className: "ui-actions" }, children);
 		};
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/FormButton.jsx
 	var FormButton_exports = /* @__PURE__ */ __exportAll({ default: () => FormButton });
-	var import_react$198, FormButton;
+	var import_react$199, FormButton;
 	var init_FormButton = __esmMin((() => {
-		import_react$198 = /* @__PURE__ */ __toESM(require_react$1());
+		import_react$199 = /* @__PURE__ */ __toESM(require_react$1());
 		FormButton = ({ text, onClick, disabled }) => {
-			return /*#__PURE__*/ import_react$198.createElement("button", {
+			return /*#__PURE__*/ import_react$199.createElement("button", {
 				className: "primary-button",
 				type: "submit",
 				onClick,
@@ -30663,14 +30663,14 @@ viewBox='0 0 255 255'> \
 	var init_i18n_translate = __esmMin((() => {
 		init_lodash();
 		init_parse_translations_from_csv();
-		translationsList = readTranslationsFromCSV("key,de,en,comment\najax_form_connection_error,Verbindungsfehler. Bitte versuchen Sie es noch einmal.,Connection error. Please try again.,\najax_form_no_longer_authorized,Sie sind für diese Aktion nicht mehr authorisiert.,You are no longer authorized to do this.,\najax_form_unexpected_error,Es gab einen unerwarteten Server-Fehler.,There was an unexpected server error.,\najax_form_validation_error_unparsable,Validation error with unparsable errors.,Validation error with unparsable errors.,\"Formular speichern, Edge case: Server gibt Fehlermeldung UND sie kann nicht gelesen werden.\"\najax_form_validation_error_without_any_data,Validation error without any data.,Validation error without any data.,\"Formular speichern, Edge case: Server gibt Fehlermeldungs-Code aber sonst keinen Inhalt\"\najax_form_validation_error_without_error_data,Validation error without error data.,Validation error without error data.,\"Formular speichern, Edge case: Server gibt Fehlermeldung, aber keine Details\"\napi_tokens_callback_description,Token wird für eine externe Applikation erstellt.,Token is being created for an external application.,\napi_tokens_create_cancel,Abbrechen,Cancel,\napi_tokens_create_description,Beschreibung,Description,\napi_tokens_create_submit,Token anlegen,Create token,\napi_tokens_create_title,Neuen Token hinzufügen,Add new token,\napi_tokens_created_back_btn,Zurück zu allen Tokens.,Back to all tokens.,\napi_tokens_created_callback_btn,Weiter zur Applikation,Continue to the application,\napi_tokens_created_callback_description,\"Falls die Weiterleitung nicht funktioniert, kann der Token auch manuell kopiert werden:\",\"If the redirect does not work, the token can also be copied manually:\",\napi_tokens_created_notice,Dieser Token wird nur einmal angezeigt. Bitte speichern Sie ihn jetzt.,This token is displayed only once. Please save it now.,\napi_tokens_created_title,Es wurde ein neuer Token erstellt.,A new token was created.,\napi_tokens_head_id,ID,ID,\napi_tokens_head_name,Name,Name,\napi_tokens_head_permissions,Berechtigungen,Permissions,\napi_tokens_head_valid_since,Gültig seit,Valid from,\napi_tokens_head_valid_until,Gültig bis,Valid to,\napi_tokens_list_created_hint_pre,Erstellt: ,Created: ,\"Tooltip auf dem Datum in der Tokens-Tabelle, wird vor einem Zeitstempel angezeigt\"\napi_tokens_list_expires_hint_pre,Ablaufdatum: ,Expiration date: ,\"Tooltip auf dem Datum in der Tokens-Tabelle, wird vor einem Zeitstempel angezeigt\"\napi_tokens_list_new_button,Neuen Token erstellen,Create new token,\napi_tokens_list_no_description,(Keine Beschreibung),No description),\"Platzhalter-Text, falls ein Token keine Beschreibung hat.\"\napi_tokens_list_revoke_btn_hint,Token zurückziehen.,Revoke token.,\napi_tokens_list_revoke_confirm,\"Sind Sie sicher, dass Sie diesen Token zurückziehen wollen?\",Are you sure you want to revoke the token?,\napi_tokens_list_revoked_title,Abgelaufene und zurückgezogene Tokens,Expired and revoked tokens,\napi_tokens_list_scope_off,Nein,No,\napi_tokens_list_scope_on,Ja,Yes,\napi_tokens_list_scope_read,Lesen,Read,\napi_tokens_list_scope_write,Schreiben,Write,\napp_autocomplete_displayname_users,Nutzer/innen,Users,\napp_autocomplete_displayname_delegations,Verantwortungs-Gruppen,Responsibility groups,\napp_autocomplete_no_results,Keine Ergebnisse.,No results.,\napp_autocomplete_user_delegation_postfix, (Verantwortungs-Gruppe), (Responsibility group)\napp_autocomplete_enter_term,Suchbegriff eingeben für weitere Ergebnisse,Enter search term for further results,\napp_autocomplete_extend_term,Suchbegriff erweitern für weitere Ergebnisse,Extend search term for further results,\napp_confirm_form_leave_msg,\"Diese Seite bittet Sie zu bestätigen, dass Sie die Seite verlassen möchten. Daten, die Sie eingegeben haben, werden unter Umständen nicht gespeichert.\",Please confirm that you wish to leave this page – entered data might not be saved.,NOTE: German version copied from Firefox default message\napp_notice_admin_mode_on,Admin-Modus aktiviert!,Admin mode activated!,\napp_notice_admin_mode_off,Admin-Modus deaktiviert!,Admin mode deactivated!,\napp_notice_logged_in,Sie haben sich angemeldet.,You have logged in.,\napp_notice_logged_out,Sie haben sich abgemeldet.,You have logged out.,\napp_notice_wrong_credentials,Falscher Benutzername/Passwort.,Incorrect username/password.,\napp_notice_shibboleth_not_enabled,Die Anmeldung mittels Shibboleth ist nicht aktiviert!,Shibboleth sign in is not enabled!,\napp_notice_shibboleth_missing_fields,\"Die Authentifizierungsdaten von Shibboleth sind unvollständig. SURNAME, GIVENNAME und EMAIL sind Pflichtfelder!\",\"Shibboleth authentication data is incomplete. SURNAME, GIVENNAME and EMAIL are required fields!\",\napp_warning_jsonly,\"Diese Funktion erfordert JavaScript, aber es ist nicht aktiviert.\",\"This feature requires Javascript, but it is not activated.\",\nauthentication_groups,Systemgruppen,System groups,\nbatch_add_to_collection_hint,\"Nach Sets suchen, zu denen Sie die Medieneinträge hinzufügen möchten.\",Seach for sets to add media entries.,\nbatch_add_to_collection_post, Medieneinträge zu Set hinzufügen,Add media entries to set,(nach der Anzahl)\nbatch_add_to_collection_pre, ,,(vor der Anzahl)\nbatch_destroy_resources_ask_1,Möchten Sie folgende Inhalte löschen:,Do you want to delete the following items:,\nbatch_destroy_resources_ask_2, Medieneinträge, Media entries,\nbatch_destroy_resources_ask_3, Sets, Sets,\nbatch_destroy_resources_ask_4,(Die Inhalte von Sets werden nicht automatisch mit dem Set gelöscht.),\"(When a set is deleted, the items of this set are not deleted at the same time.)\",\nbatch_destroy_resources_cancel,Abbrechen,Cancel,\nbatch_destroy_resources_ok,OK,OK,\nbatch_destroy_resources_success,Inhalte wurden erfolgreich gelöscht.,Items are deleted successfully.,\nbatch_meta_data_edit,Metadaten für %{media_entry_count} Medieneinträge gleichzeitig editieren.,Edit metadata for %{media_entry_count} media entries at the same time.,\nbatch_remove_from_collection_cancel,Abbrechen,Cancel,\nbatch_remove_from_collection_question_part_1,Möchten Sie die ausgewählten ,Do you want to remove the selected ,\nbatch_remove_from_collection_question_part_2, Medieneinträge und , media entries and ,\nbatch_remove_from_collection_question_part_3, Sets aus dem Set entfernen?, sets from this set?,\nbatch_remove_from_collection_remove,Entfernen,Remove,\nbatch_remove_from_collection_title,Medieinträge/Sets aus Set entfernen,Remove media entries/sets from sets,\nbatch_warning_no_authorized_contents_collection,Sie haben für keines der Sets die nötige Berechtigung.,You have no permissions for these sets.,\nbatch_warning_no_authorized_contents_media_entry,Sie haben für keinen der Medieneinträge die nötige Berechtigung.,You have no permissions for these media entries.,\nbatch_warning_no_contents_collection,Sie haben keine Sets.,You have no sets.,\nbatch_warning_no_contents_media_entry,Sie haben keine Medieneinträge.,You have no media entries.,\nbatch_edit_title_title,Titel von Medieneinträgen editieren,Edit titles of media entries,\nbatch_edit_title_th_filename,Dateiname,File name,\nbatch_edit_title_th_title,Titel,Title,\nbatch_edit_title_save,Speichern,Save,\nbatch_edit_title_cancel,Abbrechen,Cancel,\nbrowse_entries_browse_link_title,In diese Richtung weiterstöbern,Browse further in this direction,\nbrowse_entries_filter_link,Weiter filtern →,Apply additional filter →,\nbrowse_entries_loading_error,Ladefehler,Loading error,\nbrowse_entries_title,Nach ähnlichen Inhalten stöbern,Browse similar items,\nbubble_batch_label,Stapel,Batch,Wo: Labels in der Stapelverarbeitung\nbubble_draft_label,Entwurf,Draft,Wo: Labels in der Stapelverarbeitung\nclipboard_add_hint,Zur Stapelverarbeitung hinzufügen,Add to batch processing,\nclipboard_adding_all_resources_cancelled,\"Das Hinzufügen zur Stapelverarbeitung wurde abgebrochen. Ein Teil der Inhalte wurde schon hinzugefügt. Wenn Sie alle hinzufügen möchten, versuchen Sie es noch einmal. Schon hinzugefügte Inhalte werden nicht dupliziert.\",\"The process of adding items to batch processing was interrupted. Some items were successfully added to batch processing. If you wish to add all items, please try again.Those items already added will not be duplicated.\",\nclipboard_adding_all_resources_error,Es konnten nicht alle Inhalte zur Stapelverarbeitung hinzugefügt werden. Bitte versuchen Sie es noch einmal. Schon hinzugefügte Inhalte werden nicht dupliziert.,It was not possible to add all items to batch processing. Please try again. Those items already added will not be duplicated.,\nclipboard_adding_all_resources_retry,Nochmals, Again,\nclipboard_adding_resources,Füge Inhalte zur Stapelverarbeitung hinzu …,Add items to batch processing …,\nclipboard_ask_add_all_1,Möchten sie alle ,Would you like to add all ,\nclipboard_ask_add_all_2, Inhalte zur Stapelverarbeitung hinzufügen?, items to batch processing?,\nclipboard_ask_add_all_cancel,Abbrechen,Cancel,\nclipboard_ask_add_all_ok,Ok,OK,\nclipboard_batch_add_success,Die Inhalte wurden der Stapelverarbeitung hinzugefügt.,Items were added to batch processing.,\nclipboard_batch_remove_success,Die Inhalte wurden aus der Stapelverarbeitung entfernt.,Items wer removed from batch processing.,\nclipboard_empty_message,Sie haben keine Inhalte für die Stapelverarbeitung ausgewählt.,Batch processing is empty,\nclipboard_fetching_resources,Lade Inhalte …,Items loading …,\"Wieso sind da Pünktchen? -> Ist eine Zustandsanzeige, Nutzer wartet.\"\nclipboard_removing_resources,Entferne Inhalte aus Stapelverarbeitung...,Remove items from batch processing ...,\ncollection_ask_delete_question_pre,\"Sind Sie sicher, dass Sie folgendes Set löschen möchten: \",Are you sure you want to delete the following set:,\ncollection_ask_delete_title,Set löschen,Delete set,\ncollection_deleted,Dieses Set wurde gelöscht und ist für Benutzer nicht mehr sichtbar.,This set has been deleted and is no longer visible to users.\ncollection_delete_success,Set wurde gelöscht.,Set deleted.,\ncollection_does_not_exist,Dieses Set existiert nicht.,This set does not exist.,\ncollection_edit_cover_submit_btn,Speichern,Submit,\ncollection_edit_cover_title,Titelbild für Set festlegen,Define set cover,\ncollection_edit_highlights_btn,Auswahl speichern,Submit selection,\ncollection_edit_highlights_empty,Dieses Set hat noch keine Inhalte.,This set has no items yet.,\ncollection_edit_highlights_title,Inhalte hervorheben,Highlight items,\ncollection_edit_permissions_btn,Speichern,Submit,\ncollection_highlighted_contents,Hervorgehobene Inhalte,Highlighted items,\ncollection_layout_save,Darstellung festlegen,Save type of display,\ncollection_layout_saved,Darstellung gespeichert,Type of display saved,\ncollection_meta_data_header_prefix,Set editieren: ,Edit set:,\ncollection_new_cancel,Abbrechen,Cancel,\ncollection_new_create_set,Set erstellen,Create set,\ncollection_new_dialog_title,Set erstellen,Create set,\ncollection_new_dialog_parent_warning,The new created set will be added as a child to:,The new created set will be added as a child to:,\ncollection_new_flash_successful,Set wurde erstellt.,Set was created.,\ncollection_new_flash_title_needed,Titel ist ein Pflichtfeld.,Title is a mandatory field.,\ncollection_new_header,Neues Set,New set,\ncollection_new_label_title,Titel,Title,\ncollection_permissions_btn,Zugriffsberechtigungen ändern,Change permissions,\ncollection_relations_child_sets,Untergeordnete Sets,Child sets,\ncollection_relations_children_hint,Diese Sets wurden dem ausgewählten Set hinzugefügt.,These sets are now related to the selected set.,\ncollection_relations_current,Aktuelles Set,Current set,\ncollection_relations_hint_text,\"Das ausgewählte Set ist mit anderen Sets verknüpft. Diese Zusammenhänge wurden aktiv durch Sie oder eine/n andere/n Nutzer/in festgelegt als übergeordnet, benachbart oder untergeordnet. Sie sehen hier sowohl eigene Sets, als auch solche, die andere Nutzer/innen mit Ihnen teilen.\",\"The selected set is related to other sets. The relationship between these sets was actively defined by you or another user. The type of relationship to the other sets could be described as parent, siblings or children relationship. The displayed sets are owned by yourself or shared by other users with you.\",\ncollection_relations_no_child_sets, , ,\"Optionaler Hinweis, falls Zusammenhänge leer\"\ncollection_relations_no_parent_sets, , ,\"Optionaler Hinweis, falls Zusammenhänge leer\"\ncollection_relations_no_sibling_sets, , ,\"Optionaler Hinweis, falls Zusammenhänge leer\"\ncollection_relations_parent_sets,Übergeordnete Sets,Parent sets,\ncollection_relations_parents_hint,Das ausgewählte Set wurde diesen Sets hinzugefügt.,The selected set is now related to this set.,\ncollection_relations_show_all,Alle anzeigen →,Show all →,\ncollection_relations_show_all_relations,Alle Zusammenhänge anzeigen,Show all relations,\ncollection_relations_sibling_sets,Benachbarte Sets,Sibling sets,\ncollection_relations_siblings_hint,Diese Sets wurden den gleichen Sets hinzugefügt wie das ausgewählte Set.,This set is related to the same sets as the selected set.,Wo: Zusammenhänge eines Sets\ncollection_resource_selection_cancel,Abbrechen,Cancel,\ncollection_resource_selection_h_author,Autor/in,Author,\ncollection_resource_selection_h_date,Datierung,Dating,\ncollection_resource_selection_h_keywords,Schlagworte,Keywords,\ncollection_resource_selection_h_responsible,Rechteinhaber,Holder of rights,\ncollection_resource_selection_h_selection,Auswahl,Selection,\ncollection_resource_selection_h_subtitle,Untertitel,Subtitle,\ncollection_resource_selection_h_title,Titel,Title,\ncollection_resource_selection_save,Auswahl speichern,Save selection,\ncollection_select_collection_flash_result,Set aus %{removed_count} Set(s) entfernt. Zu %{added_count} Set(s) hinzugefügt.,Removed set from %{removed_count} set(s). Added set to %{added_count} set(s).,\ncollection_sorting_created_at_asc,Sortieren nach Importierdatum aufsteigend,Sort by import date ascending,\ncollection_sorting_created_at_desc,Sortieren nach Importierdatum absteigend,Sort by import date descending,\ncollection_sorting_manual_asc,Sortieren manuell aufsteigend,Sort manually ascending,\ncollection_sorting_manual_desc,Sortieren manuell absteigend,Sort manually descending,\ncollection_sorting_last_change_desc,Sortieren nach letzter Änderung absteigend,Sort by date of update descending,\ncollection_sorting_last_change_asc,Sortieren nach letzter Änderung aufsteigend,Sort by date of update ascending,\ncollection_sorting_title_asc,Sortieren nach Titel alphabetisch,Sort by title alphabetically,\ncollection_sorting_title_desc,Sortieren nach Titel absteigend,\"Sort by title alphabetically, but descending\",\ncollection_tab_main,Set,Set,\ncollection_was_disfavored,Das Set wurde von den Favoriten entfernt.,Set was removed from favorites.,\ncollection_was_favored,Das Set wurde zu den Favoriten hinzugefügt.,Set was added to favorites.,\ncontents_privacy_private,Diese Inhalte sind nur für Sie zugänglich.,These items are only accessible to you.,\ncontents_privacy_public,Diese Inhalte sind öffentlich zugänglich.,These items are accessible to the public.,\ncustom_urls_canonical_hint,\"Jeder Inhalt hat eine automatisch erzeugte, kanonische Adresse bestehend aus Zahlen und Buchstaben, eine sog. UUID (Universally Unique Identifier). Diese Adresse kann nicht übertragen oder entfernt werden und ist deshalb immer an erster Stelle aufgelistet.\",\"Every item has a canonical address consisting of numbers und letters which is created automatically, a so- called UUID (Universally Unique Identifier). This address can not be transferred or deleted. For this reason it is always listed first.\",\ncustom_urls_canonical_title,Kanonische Adresse (UUID),Canonical address (UUID),\ncustom_urls_flash_create_successful_1,Adresse ,Address ,\ncustom_urls_flash_create_successful_2, wurde erstellt., was created.,\ncustom_urls_flash_empty,Adresse darf nicht leer sein.,Address is not allowed to be empty.,\ncustom_urls_flash_exists_on_itself_collection_1,Die Adresse ,The address ,\ncustom_urls_flash_exists_on_itself_collection_2, existiert bereits für dieses Set., already exists for this set.,\ncustom_urls_flash_exists_on_itself_media_entry_1,Die Adresse ,The address ,\ncustom_urls_flash_exists_on_itself_media_entry_2, existiert bereits für diesen Medieneintrag., already exists for this media entry.,\ncustom_urls_flash_not_allowed_collection_1,Die Adresse ,The address ,\ncustom_urls_flash_not_allowed_collection_2,\" kann nicht übertragen werden. Sie haben nicht die Berechtigung das Set zu verwalten, auf welches die Adresse \", can not be transferred. You do not have permission to manage the set to which the address ,\ncustom_urls_flash_not_allowed_collection_3, im Moment verweist., is related to.,\ncustom_urls_flash_not_allowed_media_entry_1,Die Adresse ,The address ,\ncustom_urls_flash_not_allowed_media_entry_2,\" kann nicht übertragen werden. Sie haben nicht die Berechtigung den Medieneintrag zu verwalten, auf welchen die Adresse \", cannot be transferred. You do not have  permission to manage the media entry to which the address ,\ncustom_urls_flash_not_allowed_media_entry_3, im Moment verweist., is related to.,\ncustom_urls_flash_not_same_type_collection_1,Adresse ,The address ,\ncustom_urls_flash_not_same_type_collection_2, kann nicht übertragen werden. Adressen von Medieneinträgen können nicht auf Sets übertragen werden., can not be transferred. Addresses from media entries can not be transferred to sets.,\ncustom_urls_flash_not_same_type_media_entry_1,Adresse ,The address ,\ncustom_urls_flash_not_same_type_media_entry_2, kann nicht übertragen werden. Adressen von Sets können nicht auf Medieneinträge übertragen werden., cannot be transferred. Addresses from sets cannot be transferred to media entries.,\ncustom_urls_flash_primary_url_set_1,,,\"Wo: Bestätigung CustomURL, vor der Adresse\"\ncustom_urls_flash_primary_url_set_2, wurde als primäre Adresse gesetzt., was set as primary address.,\"Wo: Bestätigung CustomURL, nach der Adresse\"\ncustom_urls_flash_transfer_confirmation_collection_1,Die Adresse ,The address ,\ncustom_urls_flash_transfer_confirmation_collection_2, ist gegenwärtig dem Set , is currently related to the set  ,\ncustom_urls_flash_transfer_confirmation_collection_3, zugewiesen. Wollen Sie diese Adresse auf das Set ,. Would you like to transfer this address to the set ,\ncustom_urls_flash_transfer_confirmation_collection_4, übertragen?,?,\ncustom_urls_flash_transfer_confirmation_media_entry_1,Die Adresse ,The address ,\ncustom_urls_flash_transfer_confirmation_media_entry_2, ist gegenwärtig dem Medieneintrag , is currently related to the media entry  ,\ncustom_urls_flash_transfer_confirmation_media_entry_3, zugewiesen. Wollen Sie diese Adresse auf den Medieneintrag ,. Would you like to transfer this address to the media entry ,\ncustom_urls_flash_transfer_confirmation_media_entry_4, übertragen?,?,\ncustom_urls_flash_transfer_successful_1,Adresse ,Address  ,\ncustom_urls_flash_transfer_successful_2, wurde von , was transferred from  ,\ncustom_urls_flash_transfer_successful_3, auf , to ,\ncustom_urls_flash_transfer_successful_4, übertragen.,0,\ncustom_urls_flash_wrong_format_1,Adresse ,Address ,\ncustom_urls_flash_wrong_format_2, erfüllt die Anforderungen nicht., does not meet the requirements.,\ncustom_urls_manage_address_title,Adressverwaltung,Address administration,\ncustom_urls_new,Adresse anlegen / übertragen,Create / transfer address,\ncustom_urls_no_addresses_defined,Noch keine Adressen definiert.,No address defined yet.,\ncustom_urls_primary_hint,\"Für jeden Inhalt (egal ob Medieneintrag oder Set) gibt es immer genau eine primäre Adresse. Diese ist in der Adressleiste des Browsers sichtbar, wenn der Inhalt angezeigt wird. Neben der primären Adresse können weitere gesetzt werden, die auf die primäre Adresse weiterleiten.\",Each item (media entry or set) has exactly one primary address. This address is displayed in the browsersaddress bar when the item is accessed.You have the option to create other addresses which are forwarded to the primary address.,\ncustom_urls_primary_title,Primäre Adresse,Primary address,\ncustom_urls_table_header_actions,Aktionen,Actions,\ncustom_urls_table_header_address,Adresse,Address ,\ncustom_urls_table_header_created_by,Erstellt durch,Created by,\ncustom_urls_table_header_date,Datum,Date,\ncustom_urls_table_header_type,Typ,Type,\ncustom_urls_title,Adressen für ,Addresses for ,\ndashboard_create_collection,Set erstellen,Create set,\ndashboard_create_collection_btn,Set erstellen,Create set,\ndashboard_create_media_entry_btn,Medien importieren,Upload media,\ndashboard_none_exist,Keine vorhanden.,There are none.,\ndashboard_show_all,Alle anzeigen,Show all,\ndashboard_title_head,Mein Archiv,My archive,\ndeleted,gelöscht,deleted,\ndynamic_filters_any_values_title,Jegliche Werte,Any values,\ndynamic_filters_authorization,Berechtigung,Authorization,\ndynamic_filters_visibility,Sichtbarkeit,Accessability,\ndynamic_filters_visibility_private,Nur für mich,Only for me,\ndynamic_filters_visibility_user_or_group,Geteilt mit Personen und Arbeitsgruppen,Shared with people and work groups,\ndynamic_filters_person_header,Personen,Persons,\ndynamic_filters_remove_all_title,Alle entfernen,Remove all,\ndynamic_filters_role_header,Funktionen,Functions,\ndynamic_filters_search_for_api_client_placeholder,Suche nach API-Applikation,Search for API client...,\ndynamic_filters_search_for_delegation_placeholder,Suche nach Gruppe...,Search for group...,\ndynamic_filters_search_for_group_placeholder,Suche nach Gruppe...,Search for group...,\ndynamic_filters_search_for_user_placeholder,Suche nach User...,Search for user...,\ndynamic_filters_search_for,Suche nach,Search for,\nedit_custom_urls_back_to_collection,Zurück zum Set,Back to the set,\nedit_custom_urls_back_to_media_entry,Zurück zum Medieneintrag,Back to the media entry,\nedit_custom_urls_cancel,Abbrechen,Cancel,\nedit_custom_urls_confirmation,Bestätigung,Confirmation,\nedit_custom_urls_create_or_transfer,Adresse anlegen / übertragen,Create / transfer address,\nedit_custom_urls_preferred_address,Gewünschte Adresse:,Preferred address:,\nedit_custom_urls_requirements_hint,\"Eine Adresse darf nur genau einmal im System vorkommen – entweder für einen Medieneintrag oder für ein Set. Sie beginnt immer mit einem Kleinbuchstaben, gefolgt von (mindestens einem) weiteren Zeichen aus Kleinbuchstaben, Nummern, Bindestrichen ( - ) und Grundstrichen ( _ ) in beliebiger Reihenfolge.\",\"Each comprehensible address is unique in the system – either for a media entry or for a set. The address always begins with a lower case letter, followed by at least one other character. The following characters can bei lower case letters, numbers, hyphens ( - ) or low lines ( _ ) in any order.\",\nedit_custom_urls_requirements_title,Anforderungen,Requirements,\nedit_custom_urls_set_primary,Als primäre Adresse setzen,Set as primary address,\nedit_custom_urls_state_primary,Primäre Adresse,Primary address,\nedit_custom_urls_state_transfer,Weiterleitung,Forwarding,\nedit_custom_urls_title,Anforderungen,Requirements,\nedit_custom_urls_transfer,Übertragen,Transfer,\nedit_custom_urls_transfer_hint,\"Eine bereits bestehende Adresse kann von einem Medieneintrag auf einen anderen oder von einem Set auf ein anderes übertragen werden. Bestehende Adressen können nicht von einem Medieneintrag auf ein Set und umgekehrt übertragen werden. Wollen Sie eine Adresse übertragen, dann geben Sie diese hier ein. Sie müssen für beide Inhalte über die Zugriffsberechtigung 'Verwalten' verfügen.\",\"An existing address can be transferred from one media entry to another or from one set to another. Existing addresses cannfot be transferred from a media entry to a set or vice versa. If you want to transfer an address, please enter this address here. You have to have manage permissions for both items.\",\nedit_custom_urls_transfer_title,Übertragen,Transfer,\nembed_error_title,\"Fehler!\",\"Error!\",\nembed_error_context_pre,\"Angeforderte URL: \",\"Requested URL: \",\nembed_error_context_post,\"\",\"\",\nembed_error_help_pre,\"Hilfe: \",\"Help: \",\nembed_error_help_post,\"\",\"\",\nembed_error_msg,\"Dieser Inhalt kann nicht eingebettet werden.\",\"This content cannot be embedded.\",\nembed_error_msg_403,\"Dieser Inhalt kann nicht eingebettet werden, weil die nötigen Berechtigungen fehlen.\",\"This content cannot be embedded because the necessary permissions are missing.\",\nembed_error_msg_404,\"Der gewünschte Inhalt konnte nicht gefunden werden.\",\"The requested content could not be found.\",\nerror_401_title,\"Um Zugang zu diesem Bereich zu erhalten, melden Sie sich bitte an.\",To get access please login below with your user data.,\nerror_403_message,Bitte kontaktieren Sie die für die Ressource verantwortliche Person.,Please contact the responsible user for this resource.,\nerror_403_title,Sie haben keine Zugriffsrechte für diesen Inhalt.,You don’t have the necessary permissions to access this resource.,\nerror_404_title,Die gesuchte Seite kann nicht gefunden werden.,The requested page cannot be found.,\nerror_500_message,\"Benötigen Sie diesbezüglich Hilfe, dann kontaktieren Sie bitte den Support (%{support_email}) mit einer Beschreibung Ihrer letzten Arbeitsschritte sowie einem Screenshot dieser Seite.\",\"If you require help in this matter, please contact the support (%{support_email}) with a description of your last working steps and a screen shot of this page.\",\nerror_500_message_pre,\"Benötigen Sie diesbezüglich Hilfe, dann kontaktieren Sie bitte den Support (\",\"If you require help in this matter, please contact the support (\",\nerror_500_message_post,\") mit einer Beschreibung Ihrer letzten Arbeitsschritte sowie einem Screenshot dieser Seite.\",\") with a description of your last working steps and a screen shot of this page.\",\nerror_500_title,Es ist ein Server-Fehler aufgetreten.,A server error occurred.,\nexplore_keywords_section_title,Häufige Schlagworte,Frequent keywords,\nexplore_show_more,Weitere anzeigen,Show more,\nexplore_vocabulary_section_show_details,Details anzeigen,View details,\nexplore_vovabulary_section_title,Vokabulare,Vocabularies,\nexternal_groups,Abteilungsgruppen,Division groups,\nfooter_choose_language,Sprache wählen,Choose language,\ngroup_ask_delete_cancel,Abbrechen,Cancel,\ngroup_ask_delete_delete,Löschen,Delete,\ngroup_ask_delete_question_post, löschen?,?,\ngroup_ask_delete_question_pre,Möchten Sie die Arbeitsgruppe ,Would you like to delete work group ,\ngroup_ask_delete_title,Arbeitsgruppe löschen,Delete work group,\ngroup_delete_confirm_msg,\"Sind Sie sicher, dass Sie diese Arbeitsgruppe löschen wollen?\",Are you sure you want to delete this work group?,\ngroup_edit_at_least_one_member_delete,löschen,delete,VERB\ngroup_edit_at_least_one_member_post,0,0,NACH dem Verb und Namen der Gruppe\ngroup_edit_at_least_one_member_pre,Eine Arbeitsgruppe muss mindestens eine Person enthalten. Ganze Arbeitsgruppe ,A work group has at least one member. Whole work group,VOR dem Verb und Namen der Gruppe\ngroup_edit_btn,Bearbeiten,Edit,\ngroup_edit_cancel,Abbrechen,Cancel,\ngroup_edit_form_new_member_login_hint,Login des neuen Mitglieds dieser Arbeitsgruppe,New work group member login,\ngroup_edit_form_new_member_login_label,User hinzufügen,Add a member,\ngroup_edit_form_save_btn,Speichern,Save,\ngroup_edit_form_title_pre,Arbeitsgruppe bearbeiten: ,Edit work group: ,\ngroup_edit_hint_remove_yourself,Achtung: Sie entfernen sich selbst aus der Arbeitsgruppe!,Attention: You are about to remove yourself from the work group!,\ngroup_edit_member,Mitglieder,Members,\ngroup_edit_name,Name,Name,\ngroup_edit_person,Person,Person,\ngroup_edit_save,Speichern,Save,\ngroup_edit_username,Benutzername,Username,\ngroup_meta_data_institutional_name,Name der Abteilungsgruppe,Division group name,\ngroup_meta_data_name,Name,Name,\ngroup_new_form_title,Neue Arbeitsgruppe erstellen,Create group,\ngroup_new_group_btn,Neue Arbeitsgruppe,New work group,\ngroup_show_edit_button,Arbeitsgruppe bearbeiten,Edit work group,\ngroup_show_members,Mitglieder,Members,\ngroup_show_permissions_use,(anwenden),(execute),\ngroup_show_permissions_view,(betrachten),(view),\ngroup_show_permissions_view_use,(betrachten und anwenden),(view and execute),\ngroup_show_vocabulary_permissions,Berechtigungen Vokabulare,Permissions vocabularies,\ngroup_toolbar_header_entrusted_resources,Mir anvertraute Medieneinträge,Entrusted media entries,\ngroup_was_deleted,Arbeitsgruppe wurde gelöscht.,Work group has been deleted.,\nhome_page_new_contents,Neue Inhalte,New items,\ninternal_groups,Arbeitsgruppen,Work groups,\nlayout_mode_grid,Raster-Ansicht,Grid view,\nlayout_mode_list,Listen-Ansicht,List view,\nlayout_mode_miniature,Miniatur-Ansicht,Miniature view,\nlayout_mode_tiles,Kachel-Ansicht,Tile view,\nlogin_box_internal,Externe,External users,\nlogin_box_title,Anmelden,Log in,\nlogin_box_login_btn,Anmelden,Log in,\nlogin_box_email_or_login,E-Mail,Email,\nlogin_box_password,Passwort,Password,\nlogin_box_rememberme,Login merken,Remember me,\nlogin_box_username,Benutzername,User name,\nmedia_entry_all_metadata_title,Alle Metadaten nach Vokabularen,All metadata by vocabulary,\nmedia_entry_ask_delete_question_pre,\"Sind Sie sicher, dass Sie folgenden Medienintrag löschen möchten: \",Are you sure you want to delete the following media entry:,\nmedia_entry_ask_delete_title,Medieneintrag löschen,Delete media entry,\nmedia_entry_back_btn,Zurück,Back,\nmedia_entry_conversion_hint,\"Diese Datei wird gerade für eine Vorschau konvertiert. Sobald dies abgeschlossen ist, finden Sie hier eine abspielbare Version.\",\"Currently the system is converting this file to a preview. As soon as the conversion is finished, you will be able to play the file here.\",\nmedia_entry_conversion_progress_post,% abgeschlossen.,% completed.,\nmedia_entry_conversion_progress_pre,Konvertierung zu ,Conversion ,\nmedia_entry_conversion_reload,\"Laden Sie diese Seite neu, um den aktuellen Stand der Konvertierung zu erfahren.\",Reload this page to display the current state of conversion.,\nmedia_entry_conversion_status_failed,Die Konvertierung ist fehlgeschlagen. Bitte wenden Sie sich an den Support.,The file conversion has failed. Please contact support.,\nmedia_entry_conversion_status_initialized,Die Konvertierung läuft. Bitte versuchen Sie es später noch einmal.,The media file is converting. Please try later.,\nmedia_entry_conversion_status_submitted,Die Konvertierung läuft. Bitte versuchen Sie es später noch einmal.,The media file is converting. Please try later.,\nmedia_entry_deleted,Dieser Medieneintrag wurde gelöscht und ist für Benutzer nicht mehr sichtbar.,This media entry has been deleted and is no longer visible to users.\nmedia_entry_delete_success,Der Medieneintrag wurde gelöscht.,Media entry has been deleted.,\nmedia_entry_duplicator_configuration_annotate_as_new_version_of_post,erstellen,,\nmedia_entry_duplicator_configuration_annotate_as_new_version_of_pre,(Experte) Hinweis zu neuer Version inkl. Verlinkung zu,(Expert) Add annotation «new version of» and link to,\nmedia_entry_duplicator_configuration_copy_meta_data,Metadaten übertragen,Copy meta data,\nmedia_entry_duplicator_configuration_copy_permissions,Zugriffsberechtigungen übertragen,Copy permissions,\nmedia_entry_duplicator_configuration_copy_relations,Zusammenhänge übertragen (übergeordnete Sets und Favoriten),Copy relations (parent collections & favorites),\nmedia_entry_duplicator_configuration_move_custom_urls,(Experte) Sprechende Adresse (URL) übernehmen,(Expert) Move comprehensible Address (URL),\nmedia_entry_duplicator_configuration_instructions,Folgende Optionen können gewählt werden:,Choose options below:,\nmedia_entry_duplicator_custom_urls_already_moved,moved to the first successful upload!,moved to the first successful upload!,\nmedia_entry_duplicator_desc_post,zugewiesen.,by selected options.,\nmedia_entry_duplicator_desc_pre,\"Die unten importierten Mediendateien bekommen die den nachfolgend gewählten Optionen entsprechenden Metadaten, Zugriffsberechtigungen, Beziehungen und weitere Einstellungen des aktuellen Medieneintrags\",\"The media file to be imported below will get assigned meta data, permissions, relations and further settings from the actual media entry\",\nmedia_entry_duplicator_md_title_suffix,(updated),(updated),\nmedia_entry_duplicator_new_version_of_label,Updated file,Updated file,\nmedia_entry_export_close,Schliessen,Close,\nmedia_entry_export_download,Exportieren,Download,\nmedia_entry_export_has_no_original,Sie verfügen für den Export der Originaldatei nicht über die notwendige Berechtigung.,You are not allowed to download the original file.,\nmedia_entry_export_no_content,Sie haben keine Zugriffsberechtigung für die Originaldatei und es steht keine Vorschau zur Verfügung.,You do not have permission to access the original file and there is no preview available.,\nmedia_entry_export_original,Original,Original,\nmedia_entry_export_original_hint,Originaldatei herunterladen.,Download original file.,\nmedia_entry_export_subtitle_audios,Audio-Dateien,Audio files,\nmedia_entry_export_subtitle_documents,Dokumente,Documents,\nmedia_entry_export_subtitle_images,Bilder,Images,\nmedia_entry_export_subtitle_videos,Video-Dateien,Video files,\nmedia_entry_export_title,Medieneintrag exportieren,Download media entry,\nmedia_entry_export_rdf_title,RDF-Export Metadaten,RDF export metadata,\nmedia_entry_export_rdf_title_hint,(experimentell),(experimental),\nmedia_entry_export_rdf_experiment_footnote,\"Struktur und Format der Daten können sich ändern. Bitte geben sie eine Rückmeldung, falls Sie diese verwenden!\",\"Data structure and format is subject to change. Please send feedback if you are using this!\",\nmedia_entry_export_checksum_title,Prüfsumme,Checksum,\nmedia_entry_export_checksum_generate,Erzeugen,Generate,\nmedia_entry_export_checksum_verify,Prüfen,Verify,\nmedia_entry_export_checksum_empty,Prüfsumme erzeugen,Generate checksum,\nmedia_entry_export_checksum_generating,Wird erzeugt…,Generating…,\nmedia_entry_export_checksum_verifying,Wird verifiziert…,Verifying…,\nmedia_entry_export_checksum_generated_at,Erzeugt am,Generated at,\nmedia_entry_export_checksum_verified_at,Geprüft am,Verified at,\nmedia_entry_export_checksum_match,Prüfsumme stimmt überein,Checksum matches,\nmedia_entry_export_checksum_mismatch,Prüfsumme stimmt nicht überein,Checksum does not match,\nmedia_entry_export_checksum_error,Fehler bei der Prüfsummen-Operation,Error during checksum operation,\nmedia_entry_file_format_not_supported_1,\"Wahrscheinlich unterstützt Ihr Browser nicht die Darstellung dieses Dateiformats, aber Sie \",\"Your browser probably does not support the file format, but you can \",\nmedia_entry_file_format_not_supported_2,können die Datei ,download the file,\nmedia_entry_file_format_not_supported_3,exportieren.,0,\nmedia_entry_file_information_title,Datei,File information,\nmedia_entry_media_import_gotodrafts,Medieneinträge vervollständigen,Complete media entries,\nmedia_entry_media_import_gotomediaentries,Weiter zu Meine Medieneinträge,Continue to My media entries,\nmedia_entry_media_import_header,Medien importieren,Media upload,\nmedia_entry_media_import_box_header_a,,,\nmedia_entry_media_import_box_header_b, Upload(s), Upload(s),\nmedia_entry_media_import_box_upload_status_waiting,Warten…,Waiting…,\nmedia_entry_media_import_box_upload_status_error,Fehler!,Error!,\nmedia_entry_media_import_box_upload_status_progress_a,Hochladen… ,Uploading… ,\nmedia_entry_media_import_box_upload_status_progress_b,%,%,\nmedia_entry_media_import_box_upload_status_processing,Verarbeiten…,Processing…,\nmedia_entry_media_import_inside,Dateien auf dieses Feld ziehen oder ,Add files by drag and drop in this field or ,\nmedia_entry_media_import_inside_nojs,Dateien auswählen,Select files,\nmedia_entry_media_import_notes_msg,\"Bilder (TIFF, JPEG, PNG) sowie Audio- und Videofiles in den gängigsten Formaten werden direkt verarbeitet und dargestellt. Bilder im CMYK-Farbraum werden nicht korrekt dargestellt. Wandeln Sie diese vor dem Importieren in RGB um.\",\"Images (TIFF, JPEG, PNG) and audio/video files in the most common formats are processed and displayed directly. Images in the CMYK color model cannot be displayed correctly, please convert to RGB before uploading.\",\nmedia_entry_media_import_notes_title,Hinweise,Hints,\nmedia_entry_media_import_select_media,Medien auswählen,Select media files,\nmedia_entry_media_import_upload_error,überschreitet maximale Grösse von 16000 Pixel,exceeds size limit of 16000 pixel,\nmedia_entry_media_import_title,\"Bilder, Videos, Audio-Dateien oder Dokumente bereitstellen.\",\"Add images, video or audio files, or other documents.\",\nmedia_entry_meta_data_edit_by_context_btn,Metadaten nach Kontexten bearbeiten,Edit metadata by context,\nmedia_entry_meta_data_edit_by_vocab_btn,Metadaten nach Vokabularen bearbeiten,Edit metadata by vocabulary,\nmedia_entry_meta_data_header_prefix,Medieneintrag editieren: ,Edit media entry: ,\nmedia_entry_more_data_title,Verantwortlichkeit und Aktivität,Responsibility and activities,\nmedia_entry_not_published_warning_msg,Bei diesem Medieneintrag fehlen noch Pflichtangaben.,Media entry still needs mandatory data.,\nmedia_entry_relations_current,Aktueller Eintrag,Current entry,\nmedia_entry_relations_hint_text,\"Der ausgewählte Medieneintrag ist mit Sets verknüpft. Diese Zusammenhänge wurden aktiv festgelegt als übergeordnet oder benachbart. Sie sehen hier sowohl eigene Sets, als auch solche, die andere Nutzer/innen mit Ihnen teilen.\",\"The selected media entry is connected to sets. These relations are actively defined as a parent, a sibling or a child relationship. The sets displayed here are your own or are shared with you by other users.\",\nmedia_entry_relations_parents_hint,Der ausgewählte Medieneintrag wurde diesen Sets hinzugefügt.,The selected media entry was added to these sets.,\nmedia_entry_relations_siblings_hint,Diese Sets wurden den gleichen Sets hinzugefügt wie der ausgewählte Medieneintrag.,These sets were added to the same sets as the selected media entry.,\nmedia_entry_select_collection_flash_result,Der Medieneintrag wurde aus %{removed_count} Set(s) entfernt und zu %{added_count} Set(s) hinzugefügt.,Media entry removed from %{removed_count} set(s) and added to %{added_count} set(s).,\nmedia_entry_siblings_section_title,Weitere Medieneinträge im selben Set,Other media entries in the same set,\nmedia_entry_siblings_parent_set,Übergeordnetes Set:,Parent set:,\nmedia_entry_tab_main,Medieneintrag,Media entry,\nmedia_entry_tab_more_data,Alle Metadaten,All metadata,\nmedia_entry_tab_permissions,Berechtigungen,Permissions,\nmedia_entry_tab_relations,Zusammenhänge,Relations,\nmedia_entry_tab_usage_data,Nutzung,Usage,\nmedia_entry_upload_btn,Importieren,Upload,\nmedia_entry_was_disfavored,Der Medieneintrag wurde von den Favoriten entfernt.,Media entry was removed from favorites.,\nmedia_entry_was_favored,Der Medieneintrag wurde zu den Favoriten hinzugefügt.,Media entry was added to favorites.,\nmedia_entry_xmp_import_cancel,Abbrechen,Cancel,\nmedia_entry_xmp_import_flash_failed,\"Folgende Metadaten konnten nicht importiert werden: \",The following metadata could not be imported: ,\nmedia_entry_xmp_import_flash_invalid_file,Bitte eine XMP-Datei (.xmp) auswählen.,Please select an XMP file (.xmp).,\nmedia_entry_xmp_import_flash_nothing,Die XMP-Datei enthält keine importierbaren Metadaten.,The XMP file contains no importable metadata.,\nmedia_entry_xmp_import_flash_success,\"Metadaten aus XMP-Sidecar importiert: \",Metadata imported from XMP sidecar: ,\nmedia_entry_xmp_import_flash_unreadable,\"Die XMP-Datei konnte nicht gelesen werden: \",The XMP file could not be read: ,\nmedia_entry_xmp_import_hint,\"Metadaten aus einer XMP-Sidecar-Datei (.xmp) übernehmen. Nur Felder, die in der XMP-Datei einen Wert haben, werden überschrieben; alle anderen Metadaten bleiben unverändert.\",\"Import metadata from an XMP sidecar file (.xmp). Only fields that have a value in the XMP file will be overwritten; all other metadata remains unchanged.\",\nmedia_entry_xmp_import_submit,Importieren,Import,\nmedia_entry_xmp_import_title,XMP-Sidecar importieren,Import XMP sidecar,\nmedia_entry_xmp_sidecars_title,Importierte XMP-Sidecars,Imported XMP sidecars,\nmeta_data_action_delete_btn,Löschen,Delete,\nmeta_data_action_edit_btn,Bearbeiten,Edit,\nmeta_data_batch_action_remove_meta_data,Werte für alle Inhalte löschen,Delete data for all content,\nmeta_data_batch_failure,Metadaten konnten nicht aktualisiert werden.,Metadata could not be updated.,\nmeta_data_batch_hint_differences,Unterschiedliche Metadaten vorhanden,Different metadata in place.,\nmeta_data_batch_hint_differences_override,\"Achtung: Bestehende Werte werden durch Änderungen überschrieben! Wenn keine Änderungen vorgenommen werden, bleiben die verschiedenen Werte erhalten.\",\"Attention: Changes will replace exiting data. If not changes are made, data will be preserved.\",\nmeta_data_batch_hint_equal_data,Gleiche Metadaten vorhanden,Same metadata in place.,\nmeta_data_batch_hint_no_data,Noch keine Metadaten vorhanden,No metadata available yet.,\nmeta_data_batch_hint_value,Werte oder Text,Values or text,\nmeta_data_batch_item_selected,Medieneintrag selektiert,Media entry selected,\nmeta_data_batch_items_selected,Medieneinträge selektiert,Media entries selected,\nmeta_data_batch_more,weitere,More,\nmeta_data_batch_some_ignored_1,(,(,\nmeta_data_batch_some_ignored_2,\" Medieneinträge wurden ignoriert, da Sie nicht über die nötigen Berechtigungen verfügen)\",\"Media entries were ignored, because you do not have the required permissions.)\",\nmeta_data_batch_success,Metadaten wurden erfolgreich aktualisiert.,metadata have been updated successfully.,\nmeta_data_batch_summary_all_post, Medieneinträge wurden gespeichert., Media entries have been saved.,NACH der Anzahl\nmeta_data_batch_summary_all_pre,Alle ,All ,VOR der Anzahl\nmeta_data_batch_summary_missing, haben fehlende Pflichtangaben, have missing mandatory data,\nmeta_data_batch_summary_published, haben ausgefüllte Pflichtfelder, have mandatory data,\nmeta_data_batch_summary_were_published, hatten bereits ausgefüllte Pflichtfelder, already had mandatory data,\nmeta_data_batch_title_post_collections, Sets gleichzeitig editieren,Edit sets at the same time,\nmeta_data_batch_title_post_media_entries, Medieneinträge gleichzeitig bearbeiten, media entries at once,\nmeta_data_batch_title_pre,Metadaten für ,Edit metadata for ,\nmeta_data_blank_value_for_required_meta_key_post,0,0,\nmeta_data_blank_value_for_required_meta_key_pre,Kein Wert vorhanden für ,No value available for,\nmeta_data_collection_batch_summary_all_post, Sets wurden gespeichert., Sets were saved.,\nmeta_data_collection_batch_summary_all_pre,Alle ,All ,\nmeta_data_delete_confirm_msg,\"Sind Sie sicher, dass Sie diese Werte löschen wollen?\",Are you sure you want to delete these data?,\nmeta_data_edit_collection_saved,Set wurde gespeichert.,Set was saved.,\nmeta_data_edit_media_entry_published,Der Medieneintrag wurde gespeichert und alle Pflichtfelder sind ausgefüllt.,Media entry was saved and mandatory data have been entered.,\nmeta_data_edit_media_entry_saved,Der Medieneintrag wurde gespeichert.,Media entry was saved.,\nmeta_data_edit_media_entry_saved_missing,\"Der Medieneintrag wurde gespeichert, aber es wurden nicht alle Pflichtfelder ausgefüllt.\",Media entry was saved but there some mandatory data are missing.,\nmeta_data_edit_more_data,Weitere Angaben,More data,\nmeta_data_form_all_data,Alle Daten,All metadata,\nmeta_data_form_cancel,Abbrechen,Cancel,\nmeta_data_form_save,Speichern,Save,\nmeta_data_form_saving,Die Metadaten werden gerade gespeichert. Dies kann einige Zeit in Anspruch nehmen. Bitte gedulden Sie sich und schliessen Sie das Fenster nicht.,Meta data are currently being saved. This will take some time. Please be patient and do not close the browser.,\nmeta_data_form_submit_btn,Speichern,Save,\nmeta_data_header_text,Werte,Data,\nmeta_data_input_date_placeholder_duration_from,von,from,\nmeta_data_input_date_placeholder_duration_to,bis,to,\nmeta_data_input_date_placeholder_text,Freie Eingabe,Free text entry,\nmeta_data_input_date_placeholder_timestamp,wird als Text gespeichert,on,\nmeta_data_input_date_type_duration,von/bis,from/to,\nmeta_data_input_date_type_text,Freie Eingabe,Free text entry,\nmeta_data_input_date_type_timestamp,am,on,\nmeta_data_input_keywords_existing,Schlagwort ist bereits vergeben.,Keyword already assigned.,\nmeta_data_input_new_group_add,Arbeitsgruppe einfügen,Add work group,\nmeta_data_input_new_group_name,Name,Name,\nmeta_data_input_new_person_add,Person einfügen,Add person,\nmeta_data_input_new_person_first_name,Vorname,First name,\nmeta_data_input_new_person_last_name,Nachname,Last name,\nmeta_data_input_new_person_pseudonym,Pseudonym,Pseudonym,\nmeta_data_input_new_person_toggle,Neue Person oder Gruppe anlegen,Add new person or work group,\nmeta_data_input_person_save,Übernehmen,Apply,\nmeta_data_input_json_err_prefix,Eingabefehler: ,Input error: ,\nmeta_data_input_json_err_no_object,Wert ist nicht vom Typ 'Object'!,Value is not an 'Object'!,\nmeta_data_meta_key_documentation_url,> Online-Hilfe,click link for details,\nmeta_data_meta_key_label,Schlüssel,Key,\nmeta_data_role_add_another_btn,Weitere Funktion hinzufügen,Add another function,\nmeta_data_role_add_btn,Funktion hinzufügen,Add a function,\nmeta_data_role_add_heading,Funktion hinzufügen zu ,Add a function to,\nmeta_data_role_choose_label,Wählen Sie eine Funktion aus der Liste,Choose a function from the list,\nmeta_data_extensible_role_choose_label,Wählen Sie eine Funktion aus der Liste oder ergänzen Sie die Liste mit der gewünschten Funktion. Mit Enter die Eingabe abschliessen.,Choose a function from the list or enter the function and press Enter,\nmeta_data_role_edit_btn,Funktion bearbeiten,Edit function,\nmeta_data_role_edit_heading,Funktion bearbeiten,Edit the function of,\nmeta_data_role_remove_btn,Funktion entfernen,Remove function,\nmeta_data_type_label,Typ,Type,\nmeta_data_value_label,Wert,Data,\nmeta_datum_media_entry_label_id,Ressourcen-ID:,Resource ID:,\nmeta_datum_media_entry_label_string,Zusatztext:,additional text:,\nmeta_datum_media_entry_err_uuid_invalid,Ungültige UUID!,Invalid UUID!,\nmeta_datum_media_entry_value_unauthorized,Hinweis: Sie haben keinen Zugriff auf diese Ressource!,Notice: You do not have access to this resource!,\nmeta_datum_media_entry_value_not_found,Hinweis: Diese Ressource konnte nicht (mehr) gefunden werden!,Notice: This resource could not be found (anymore)!,\nmeta_key_order_alphabetical,a-z,a-z,\nmeta_key_order_alphabetical_hint,Die Schlagworte dieses Metadatenfeldes sind alphabetisch sortiert.,The keywords of this metakey are sorted alphabetically.,\nmeta_key_order_custom,redaktionell,editorial,\nmeta_key_order_custom_hint,Die Schlagworte dieses Metadatenfeldes sind redaktionell sortiert.,The keywords of this metakey are sorted editorially.,\nno_content_fallback,Keine Inhalte vorhanden.,No items available.,\nno_groups_fallback,Keine Arbeitsgruppen vorhanden.,No work groups available.,\nno_keywords_fallback,Keine Schlagworte vorhanden.,No keywords available.,\nno_relations_title,Es wurden keine Zusammenhänge gefunden.,No relations found.,\nnotifications_title_transfer_responsibility,Verantwortlichkeit übertragen,Transfer responsibility,\nnotifications_message_transfer_responsibility,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{user} an Sie übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{user} to you.\",\nnotifications_message_transfer_responsibility_via_delegation,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{user} an %{viaDelegation} übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{user} to %{viaDelegation}.\",\nnotifications_message_transfer_responsibility_by_user,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{sourceDelegation} durch %{actingUser} an Sie übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{sourceDelegation} by %{actingUser} to you.\",\nnotifications_message_transfer_responsibility_via_delegation_by_user,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{sourceDelegation} durch %{actingUser} an %{viaDelegation} übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{sourceDelegation} by %{actingUser} to %{viaDelegation}.\",\nnotifications_media_entry,Medieneintrag,media entry,\nnotifications_collection,Set,set,\nnotifications_acknowledge_all,Alle Notifikationen löschen,Delete all notifications,\nnotifications_really_acknowledge_all,Wirklich alle löschen?,Really delete all?,\nnotifications_acknowledge,Löschen,Delete,\nnotifications_acknowledge_date_tooltip,Alle Notifikationen vom %{date} löschen,Delete all notifications of %{date},\nnotifications_no_notifications,Keine Einträge vorhanden,No entries present,\nnotifications_section_expand,Alle anzeigen,Show all,\nnotifications_section_collapse,Anzeige reduzieren,Reduce,\nnotifications_section_show_more,Weitere Einträge anzeigen,Show more,\npagination_nav_loadnext,Mehr laden,Load more,\npagination_nav_nextloading,Mehr Inhalte werden geladen.,More items are being loaded.,\npagination_nav_nextpage,Nächste Seite,Next page,Wo: Manuelle Paginierung (ohne Javascript-Auto-Nachladen)\npagination_nav_prevpage,Vorangehende Seite,Previous page,Wo: Manuelle Paginierung (ohne Javascript-Auto-Nachladen)\npagination_nav_thispage,Diese Seite,This page,Wo: Manuelle Paginierung (ohne Javascript-Auto-Nachladen)\npagination_prefix,Seite ,Page ,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npagination_infix, von , of ,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npagination_postfix,,,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npagination_selection_label,Seite auswählen,Select page,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npeople_toolbar_header,Ähnliche Inhalte,Related items,\npermission_entrusted_to_api_client,Sichtbar für API-Applikationen,Visible to API clients,\npermission_entrusted_to_group,Sichtbar für Arbeitsgruppen,Visible to work groups,\npermission_entrusted_to_user,Sichtbar für Nutzer/innen,Visible to users,\npermission_name_edit_metadata,Metadaten editieren,Edit metadata,\npermission_name_edit_metadata_and_relations,Metadaten editieren & Inhalte hinzufügen,Edit metadata and add items,\npermission_name_edit_permissions,Zugriffsberechtigungen ändern,Edit permissions,\npermission_name_get_full_size,Original exportieren & in PDF blättern,Download original & browse PDF,\npermission_name_get_metadata_and_previews,Betrachten,View,\npermission_name_use,Anwenden,Execute,bezieht sich auf Vokabulare!\npermission_name_view,Betrachten,View,bezieht sich auf Vokabulare!\npermission_overridden_by_public,(überschrieben durch die öffentlichen Berechtigungen),(overruled by public permissions),\npermission_subject_name_public,Internet,Internet,\npermission_subject_title_apiapps,API-Applikationen,API clients,\npermission_subject_title_groups,Gruppen,Groups,\npermission_subject_title_public,Öffentlichkeit,Public,\npermission_subject_title_users,Nutzer/innen,Users,\npermission_subject_title_users_or_delegations,Nutzer/innen / Verantwortungs-Gruppen,Users / Responsibility Groups,\npermissions_batch_success,Berechtigungen wurden erfolgreich aktualisiert.,Permissions have been updated succesfully.,\npermissions_batch_title_post, Inhalten., Items.,\npermissions_batch_title_pre,Berechtigungen ändern von ,Edit permissions of ,\npermissions_overview_yours_msg_end,\", haben gegenwärtig als Nutzer/in oder als Mitglied einer Verantwortungs-Gruppe oder Arbeitsgruppe folgende Berechtigungen:\",\", currently have the following permissions (either directly or as a member of a\nresponsibility group or as a member of a work group):\",\npermissions_overview_yours_msg_start,\"Sie, \",\"You, \",\npermissions_overview_yours_title,Ihre Berechtigungen,Your permissions,\npermissions_responsibility_title,Verantwortlichkeit,Responsibility,\npermissions_responsible_user_and_responsibility_group_title,Verantwortliche/r Nutzer/in / Verantwortungs-Gruppe,Responsible user / Responsibility group,\npermissions_responsible_user_and_responsibility_group_msg,Der/die verantwortliche/r Nutzer/in hat alle Berechtigungen zu den ausgewählten Inhalten und kann diese auch löschen.,The responsible user / responsibility group has all permissions for the selected content and can also delete it.,\npermissions_responsible_delegation_title,Verantwortungs-Gruppe,Responsibility group,\npermissions_responsible_user_title,Verantwortliche Person,Responsible user,\npermissions_table_cancel_btn,Abbrechen,Cancel,\npermissions_table_edit_btn,Bearbeiten,Edit,\npermissions_table_remove_subject_btn,Berechtigung entfernen,Remove permission,\npermissions_table_save_btn,Speichern,Save,\npermissions_table_title,Zugriffsberechtigungen,Permissions,\npermissions_transfer_responsibility_link,Verantwortlichkeit übertragen,Transfer responsibility,\nperson_edit_add_uri_btn,URI hinzufügen,Add URL,\nperson_edit_cancel_btn,Abbrechen,Cancel,\nperson_edit_editing_header,Bearbeiten,editing,\nperson_show_external_uris,Links,Links,\nperson_edit_preview,Vorschau,Preview,\nperson_edit_save_btn,Speichern,Save,\nperson_edit_name_readonly_hint,\"Hinweis: Der eigene Name kann nicht geändert werden. Bitte wenden sie sich an den Support.\",\"Notice: Your own name can not be changed .Please contact the support.\"\nperson_show_description,Kurzbiographie,Short biography,\nperson_show_edit_btn,Seite bearbeiten,Edit Page,\nperson_show_external_uris,Links,Links,\nperson_show_external_uris_autority_control,Verzeichnis(se),Register,\nperson_show_first_name,Vorname,First name,\nperson_show_last_name,Nachname,Last name,\nperson_show_only_name,Name,Name,\nperson_show_pseudonym,Pseudonym,Pseudonym,\npicture_alt_fallback,(unbekannt),(unkown),\npicture_alt_prefix,Bild: ,Picture:,Prefix für Titel von Bildern (hover-titel/Screenreader)\nrelations_parents_title,Übergeordnete Sets,Parents,\nrelations_siblings_title,Benachbarte Sets,Siblings,\nrelations_title,Zusammenhänge,Relations,\nrelease_source_history,Source History,Source History,\nrelease_info,Release Info,Release info,\nrelease_local_git_version,Lokale Git Version,Local Git version,\nresource_action_collection_create,Set erstellen,Create set,\nresource_action_collection_destroy,Set löschen,Delete set,\nresource_action_collection_disfavor,Aus Favoriten entfernen,Remove from favorites,\nresource_action_collection_edit_cover,Titelbild festlegen,Define set cover,\nresource_action_collection_edit_custom_urls,Sprechende Adressen verwalten,Manage comprehensible address,\nresource_action_collection_edit_highlight,Inhalte hervorheben,Highlight items,\nresource_action_collection_edit_metadata,Metadaten editieren,Edit metadata,\nresource_action_collection_favor,Zu Favoriten hinzufügen,Add to favorites,\nresource_action_collection_select_collection,Zu Set hinzufügen/entfernen,Add to/remove from set,\nresource_action_collection_share,Set teilen,Share set,\nresource_action_media_entry_destroy,Medieneintrag löschen,Delete media entry,\nresource_action_media_entry_disfavor,Aus Favoriten entfernen,Remove from favorites,\nresource_action_media_entry_edit_custom_urls,Sprechende Adressen verwalten,Manage comprehensible address,\nresource_action_media_entry_edit_metadata,Metadaten editieren,Edit metadata,\nresource_action_media_entry_export,Medieneintrag exportieren,Export media entry,\nresource_action_media_entry_favor,Zu Favoriten hinzufügen,Add to favorites,\nresource_action_media_entry_manage_confidential_links,Vertrauliche Links verwalten,Manage Confidential Links,\nresource_action_media_entry_select_collection,Zu Sets hinzufügen / Aus Sets entfernen,Add to/remove from set,\nresource_action_media_entry_share,Medieneintrag teilen,Share media entry,\nresource_action_media_entry_update_file,Medieneintrag ersetzen,Replace media entry,\nresource_action_media_entry_xmp_import,XMP-Sidecar importieren,Import XMP sidecar,\nresource_action_more_actions,Weitere Aktionen,Further actions,\nresource_action_show_in_admin,Zeige im Admin-Interface,Show in Admin Interface,\nresource_ask_delete_cancel,Abbrechen,Cancel,\nresource_ask_delete_ok,Löschen,Delete,\nresource_ask_delete_question_post,?,?,\nresource_meta_data_copyright_notice,Rechte am geistigen Eigentum,Copyright notice,\nresource_meta_data_date,Datierung,Date,\nresource_meta_data_description,Beschreibung,Description,\nresource_meta_data_document_type,Dokumenttyp,Type of document,\nresource_meta_data_fallback,Es sind keine Metadaten zu diesem Kontext bereitgestellt.,There are no metadata related to this context.,\nresource_meta_data_has_validation_errors,Es gibt fehlerhafte Eingabefelder.,There are erroneously entry fields.,\"Wo: Meldung wenn Metadaten fehlerhaft, z.B. fehlendes Pflichtfeld\"\nresource_meta_data_keywords,Schlagworte,Keywords,\nresource_meta_data_resource_type,Medientyp,Media type,\nresource_meta_data_responsible,Verantwortliche/r Nutzer/in,Responsible user,\nresource_meta_data_saved_filter,Gespeicherter Filter,Saved filter,\nresource_meta_data_title,Titel,Title,\nresource_select_collection_cancel,Abbrechen,Cancel,\nresource_select_collection_clear,Löschen,Clear,\nresource_select_collection_has_more,Es gibt noch weitere Resultate. Bitte Suche verfeinern.,There are more results. Please refine the search.,\nresource_select_collection_hint_more,Es wurden noch weitere Sets gefunden. Bitte verfeinern Sie Ihre Suche.,Additional sets were found. Please refine your search.,\nresource_select_collection_new,Neue,New,\nresource_select_collection_non_assigned,Inhalt ist noch keinem Set zugewiesen.,Item is not yet related to any set.,\nresource_select_collection_non_found,Zu dieser Suche wurde kein Set gefunden.,No set was found.,\nresource_select_collection_save,Speichern,Save,\nresource_select_collection_search,Suchen,Search,\nresource_select_collection_search_placeholder,Suche,Search,\nresource_select_collection_title,Zu Set hinzufügen/entfernen,Add to/remove from set,\nresource_thumbnail_contents,Inhalte,Items,\nresource_thumbnail_sets,Sets,Sets,\nresources_box_batch_actions_addalltoclipboard_1,Alle ,Add all ,\nresources_box_batch_actions_addalltoclipboard_2, zur Stapelverarbeitung hinzufügen, to batch processing,\nresources_box_batch_actions_addselectedtoclipboard,Ausgewählte zur Stapelverarbeitung hinzufügen,Add selected to batch processing,\nresources_box_batch_actions_addtoset,Ausgewählte zu Set hinzufügen,Add selected to set,\nresources_box_batch_actions_clear_clipboard,Stapelverarbeitung leeren,Empty batch processing,\nresources_box_batch_actions_delete,Ausgewählte löschen,Delete selected,\nresources_box_batch_actions_edit,Metadaten von Medieneinträgen editieren,Edit metadata for media entries,\nresources_box_batch_actions_edit_title,Titel von Medieneinträgen editieren,Edit titles of media entries,\nresources_box_batch_actions_edit_all_collections,Metadaten von allen Sets editieren,Edit metadata of all sets at once,\nresources_box_batch_actions_edit_all_media_entries,Metadaten von allen Medieneinträgen editieren,Edit metadata of all media entries at once,\nresources_box_batch_actions_edit_sets,Metadaten von Sets editieren,Edit metadata of sets,\nresources_box_batch_actions_managepermissions,Berechtigungen von Medieneinträgen editieren,Edit permissions for media entries,\nresources_box_batch_actions_menu_title,Aktionen,Actions,\nresources_box_batch_actions_removefromclipboard,Ausgewählte aus der Stapelverarbeitung entfernen,Remove selected from batch processing,\nresources_box_batch_actions_removefromset,Aus Set entfernen,Remove from set,\nresources_box_batch_actions_sets_managepermissions,Berechtigungen von Sets editieren,Edit permissions for sets,\nresources_box_batch_actions_transfer_responsibility_entries,Verantwortlichkeit von Medieneinträgen übertragen,Transfer responsibility of media entries,\nresources_box_batch_actions_transfer_responsibility_sets,Verantwortlichkeit von Sets übertragen,Transfer responsibility of sets,\nresources_box_deselect_all,Alle abwählen,Deselect all,\nresources_box_filter,Filtern,Filter,\nresources_box_filters_note_post,\"aus, um weitere Filterkriterien anwenden zu können.\",\"in the Action bar to see more filter options.\",\nresources_box_filters_note_pre,Wählen Sie in der Aktionsleiste,Please select,\nresources_box_filters_note_or,oder,or,\nresources_box_new_search,Neue Suche,New search,\nresources_box_no_content,Keine Inhalte verfügbar,No items available.,\nresources_box_no_content_but_sets_1,Es gibt keine Medieneinträge für diese Suche. Es wurden aber ,There are no media entries related to this search process. But ,\nresources_box_no_content_but_sets_2,Sets,sets,\nresources_box_no_content_but_sets_3, gefunden., have been found.,\nresources_box_reset_filter,Filter zurücksetzen,Reset filter,\nresources_box_select_all,Alle auswählen,Select all,\nresources_box_selection_limit_ok,Ok,Ok,\nresources_box_selection_limit_page_1,\"Die Seite kann nicht selektiert werden, da sonst die maximale Anzahl von \",This page cannot be selected because otherwise the maximum number of,\nresources_box_selection_limit_page_2, ausgewählten Inhalten überstiegen würde., pages would be exceeded.,\nresources_box_selection_limit_single_1,\"Der Inhalt kann nicht selektiert werden, da sonst die maximale Anzahl von \",\"This item can not be selected, because otherwise the maximum number of\",\nresources_box_selection_limit_single_2, ausgewählten Inhalten überstiegen würde.,selected items would be exceeded.,\nresources_box_selection_remove_selection,Auswahl entfernen,Remove selection,\nresources_box_selection_select,Auswählen,Select,\nresources_box_title_count_post,Inhalte,Items,\nresources_box_info_header_no_system_groups,In dieser Auflistung werden %{system_groups_name} nicht berücksichtigt.,%{system_groups_name} are not taken into account.,\nresources_box_info_header_system_groups_name,Systemgruppen,System groups,\nresources_section_show_all,Alle anzeigen →,Show all →,\nresources_type_all,Alle,All,\nresponsibility_groups,Verantwortungs-Gruppen,Responsibility groups,\nsearch_btn_search,Suchen,Search,\nsearch_filename,Filename,File name,\nsearch_full_text,Volltext,Full text,\nsection_title_collections,Meine Sets,My sets,\nsection_title_groups,Meine Gruppen,My groups,\nsection_title_keywords,Meine Schlagworte,My keywords,\nsection_title_media_entries,Meine Medieneinträge,My media entries,\nsection_title_tokens,Meine Tokens,My tokens,\nsession_expiring_soon,Sie werden in weniger als %{minutes} Minuten ausgeloggt. Speichern Sie Ihre Eingaben und melden sich neu an.,You will be logged out in less than %{minutes} minutes. Save your input and log in again.\nshare_back_to_collection,Zurück zum Set,Back to the set,\nshare_back_to_media_entry,Zurück zum Medieneintrag,Back to the media entry,\nshare_close,Schliessen,Close,\nshare_custom_url_hint_collection,\"Falls eine «sprechende Adresse» definiert wurde und Sie diese nutzen möchten (z.B. …/annas-neueste-arbeiten), dann verwenden Sie folgende URL:\",\"If a \"comprehensible address\" has been defined and you would like to use it (e.g., …/latest-works-by-anna), use the following URL:\",\nshare_custom_url_hint_media_entry,\"Falls eine «sprechende Adresse» definiert wurde und Sie diese nutzen möchten (z.B. …/annas-neueste-arbeit), dann verwenden Sie folgende URL:\",\"If a \"comprehensible address\" has been defined and you would like to use it (e.g., …/latest-work-by-anna), use the following URL:\",\nshare_custom_url_none_available,Es ist keine sprechende Adresse angelegt.,No comprehensible address has been defined.,\nshare_custom_url_subtitle,Sprechende Adresse teilen,Share comprehensible address,\nshare_embed_hint_iframe,\"Falls dies von Ihrem gewünschen System nicht unterstützt wird, kopieren Sie den nachfolgenden iFrame-Code und fügen diesen als HTML-Element in das gewünschte System ein.\",\"If your desired system does not support this, copy the following iFrame code and paste it into the desired system as an HTML element.\",\nshare_embed_hint_iframe_code,\"IFrame-Code\",\"IFrame Code\",\nshare_embed_hint_oembed,\"Viele Content Management Systeme lassen einfaches Einbetten von Inhalten via oEmbed zu. Dazu kopieren Sie die URL oben und fügen sie in ein Inhaltselement ein.\",\"Many content management systems allow easy embedding of content via oEmbed. To do so, copy the URL above and paste it into a content element.\",\nshare_embed_hint_subtitle,\"Medieneintrag einbetten\",\"Embed Media Entry\",\nshare_title_collection,Set teilen,Share set,\nshare_title_media_entry,Medieneintrag teilen,Share media entry,\nshare_uuid_url_hint_collection,\"Möchten Sie dieses Set teilen? Verwenden Sie dazu folgende URL.\",\"Would you like to share this set? Use the following URL.\",\nshare_uuid_url_hint_exporter,Auch für den Export mit dem Madek-Exporter wird diese URL benötigt.,This URL is also required for exporting with the Madek exporter.,\nshare_uuid_url_hint_media_entry,\"Möchten Sie diesen Medieneintrag teilen? Verwenden Sie dazu folgende URL.\",\"Would you like to share this media entry? Use the following URL.\",\nshare_uuid_url_subtitle,URL teilen,Share URL,\n\n\nsettings_notifications_title,Notifikationen,Notifications,\nsettings_notifications_info1,Notifikationen werden unter %{notifications} aufgeführt und optional per E-Mail verschickt.,Notifications are listed under %{notifications} and optionally sent via email.,\nsettings_notifications_info2,Notifikationen werden nach 6 Monaten gelöscht,Notifications will be removed after 6 months,\nsettings_notifications_info3,Die Einstellungen für die E-Mail-Notifikationen finden Sie nachstehend:,Choose your settings for e-mail notifications below:,\nsettings_notifications_email_label,An folgende E-Mail-Adresse bekommen Sie Notifikationen zugestellt:,Notifications will be sent to the following e-mail address:,\nsettings_notifications_locale_label,Die E-Mails werden in folgender Sprache verschickt:,You will receive emails in,\nsettings_notifications_locale_de,Deutsch,German,\nsettings_notifications_locale_en,Englisch,English,\nsettings_notifications_title_transfer_responsibility,Verantwortlichkeit übertragen,Transfer responsibility,\nsettings_notifications_title_weather_report,Wetterbericht,Weather report,\nsettings_notifications_email_frequency_label,In welcher Häufigkeit möchten Sie E-Mails erhalten?,Frequency of email notification:,\nsettings_notifications_email_frequency_immediately,sofort,immediately,\nsettings_notifications_email_frequency_daily,täglich (Zusammenfassung),daily (digest),\nsettings_notifications_email_frequency_weekly,wöchentlich (Zusammenfassung),weekly (digest),\nsettings_notifications_email_frequency_never,keine,none,\nsettings_advanced_functions_title,Erweiterte Funktionen,Advanced functions,\nsettings_show_all_data_tab_in_edit_mode_label,Reiter «Alle Daten» im Bearbeitungsmodus einblenden,Show the «All metadata» Tab in edit mode,\nsettings_save_changes,Einstellungen speichern,Save settings,\nsettings_saved_changes,Einstellungen wurden gespeichert,Settings have been saved,\nsitemap_activities,Aktivitäten,Activities,\nsitemap_notifications,Notifikationen,Notifications,\nsitemap_api,API,API,\nsitemap_clipboard,Stapelverarbeitung,Batch processing,\nsitemap_collections,Sets,Sets,\nsitemap_entries,Medieneinträge,Media entries,\nsitemap_explore,Erkunden,Explore,\nsitemap_filter_sets,Filtersets,Filter sets,\nsitemap_help,Hilfe,Support,\nsitemap_media_entries,Medieneinträge,Media entries,\nsitemap_metakey,Metakey,Metakey,\nsitemap_metakey_id,Metakey-ID,Metakey ID,\nsitemap_my_archive,Mein Archiv,My archive,\nsitemap_my_clipboard,Stapelverarbeitung,Batch processing,\nsitemap_my_content_collections,Sets,Sets,\nsitemap_my_content_media_entries,Medieneinträge,Media entries,\nsitemap_my_delegated_collections,Sets in gemeinsamer Verantwortung,Sets with joint responsibility,\nsitemap_my_delegated_media_entries,Medieneinträge in gemeinsamer Verantwortung,Media entries with joint responsibility,\nsitemap_my_entrusted_collections,Mir anvertraute Sets,My entrusted sets,\nsitemap_my_entrusted_filter_sets,Mir anvertraute Filtersets,My entrusted filter sets,\nsitemap_my_entrusted_media_entries,Mir anvertraute Medieneinträge,My entrusted media entries,\nsitemap_my_favorite_collections,Favoriten-Sets,Favorite sets,\nsitemap_my_favorite_media_entries,Favoriten-Medieneinträge,Favorite media entries,\nsitemap_my_groups,Gruppen,Groups,\nsitemap_my_latest_imports,Letzte Importe,Last imports,\nsitemap_my_unpublished,Unvollständige Medieneinträge,Incomplete media entries,\nsitemap_my_used_keywords,Schlagworte,Keywords,\nsitemap_search,Suche,Search,\nsitemap_tokens,Tokens,Tokens,\nsitemap_settings,Einstellungen,Settings,\nsitemap_vocabularies,Vokabulare,Vocabularies,\nconfidential_links_help_title,Hinweise,Hints,\nsitemap_vocabulary,Vokabular,Vocabulary,\nconfidential_links_help_text,\"Vertrauliche Links ermöglichen den direkten Zugriff auf Medieneinträge, auch wenn sie nicht öffentlich sichtbar sind.\nDiese Links ermöglichen somit auch Benutzern ohne Login einen Zugang zum Medieneintrag. Binden Sie Vertrauliche Links nicht in öffentlich zugängliche Webseiten ein, sonst werden die regulären Zugriffsberechtigungen wirkungslos.\nVertrauliche Links können nur vom Verantwortlichen eines Medieneintrags erstellt und zurückgezogen werden. Die Links können mit einem Verfallsdatum erstellt oder zeitlich unbeschränkt erstellt werden.\",\"Confidential Links can be used to enable access to Entries without making them publicly visible.\nThese Links therefore also make it possible to share Entries with Users that don't have a login. Please do not share or embed Confidential Links onto publicly accessible websites, because it would render the regular permission settings useless.\nConfidential Links can only be created by the responsible user of an Entry. They can be manually revoked at any time, and optionally be set to expire automatically after a set day.\",\nconfidential_links_header,Vertrauliche Links,Confidential Links,\nconfidential_links_title_pre,Vertrauliche Links für ,Confidential Links for ,\nconfidential_links_title_post,Zurück zum Set,Back to the set,\nconfidential_links_back_to_media_entry,Zurück zum Medieneintrag,Back to the media entry,\nconfidential_links_create_title,Neuen Vertraulichen Link erstellen,Create a new Confidential Link,\nconfidential_links_create_description,Beschreibung,Description,\nconfidential_links_create_submit,Vertraulichen Link erstellen,Create Confidential Link,\nconfidential_links_create_set_expiration_date,Ablaufdatum einstellen,Set expiration date,\nconfidential_links_create_cancel,Abbrechen,Cancel,\nconfidential_links_created_title,Neuer Vertraulicher Link erstellt,New Confidential Link created,\nconfidential_links_created_back_btn,Zurück zu allen Vertraulichen Links,Go back to all Confidential Links,\nconfidential_links_created_notice,Vertraulicher Link erstellt!,Confidential Link was created!,\nconfidential_links_show_link_for_copy,Link zum kopieren:,Link to copy:,\nconfidential_links_show_embedcode_for_copy,Embed-Code zum kopieren:,Embed-Code to copy:,\nconfidential_links_show_embed_link,Embed-Link:,Embed-link:,\nconfidential_links_show_embed_code_iframe,HTML-Code/iframe:,HTML-code/iframe:,\nconfidential_links_list_created_hint_pre,Erstellt: ,Created: ,\nconfidential_links_list_expires_hint_pre,Ablaufdatum: ,Expiration date: ,\nconfidential_links_list_no_expiry,Nie,Never,\nconfidential_links_list_new_button,Neuen Vertraulichen Link erstellen,Add a new Confidential Link,\nconfidential_links_list_no_description,(Keine Beschreibung),(No description),\nconfidential_links_list_revoke_btn_hint,Zurückziehen,Revoke,\nconfidential_links_list_revoke_confirm,\"Sind Sie sicher, dass Sie diesen Vertraulichen Link zurückziehen wollen?\",Are you sure you want to revoke this Confidential Link?,\nconfidential_links_list_revoked_title,Abgelaufene und zurückgezogene Vertrauliche Links,Expired and revoked Confidential Links,\nconfidential_links_list_show_url,Link anzeigen,Show Link,\nconfidential_links_list_copy_url,Vertraulichen Link kopieren,Copy Confidential Link,\nconfidential_links_head_id,ID,ID,\nconfidential_links_head_name,Name,Name,\nconfidential_links_head_token,Token,Token,\nconfidential_links_head_valid_since,Erstellt am,Created at,\nconfidential_links_head_valid_until,Läuft ab,Expires at,\nconfidential_links_show_title,Vertraulicher Link,Confidential Link,\nconfidential_links_access_notice,Dieser Medieneintrag wurde über einen Vertraulichen Link aufgerufen. Die URL dieser Seite darf nur einem eingeschränkten Personenkreis zugänglich sein.,This Entry was accessed via a Confidential Link. The URL of this page shall only be made accessible to a limited group of people.,\ntransfer_responsibility_batch_success_collection_1,Sie haben für ,You have successfully transferred responsibility for ,\ntransfer_responsibility_batch_success_collection_1a, Set , set ,\ntransfer_responsibility_batch_success_collection_1b, Sets , sets ,\ntransfer_responsibility_batch_success_collection_2, die Verantwortlichkeit erfolgreich übertragen.,0,\ntransfer_responsibility_batch_success_media_entry_1,Sie haben für ,You have successfully transferred responsibility for ,\ntransfer_responsibility_batch_success_media_entry_1a, Medieneintrag , media entry,\ntransfer_responsibility_batch_success_media_entry_1b, Medieneinträge, media entries,\ntransfer_responsibility_batch_success_media_entry_2, die Verantwortlichkeit erfolgreich übertragen.,0,\ntransfer_responsibility_cancel,Abbrechen,Cancel,\ntransfer_responsibility_currently_responsible,Bisher verantwortlich,Currently responsible,\ntransfer_responsibility_to,Verantwortlichkeit übertragen auf,Transfer responsibility to,\ntransfer_responsibility_for_1_media_entry,für 1 Medieneintrag,for 1 media entry,\ntransfer_responsibility_for_n_media_entries,für %{nofResources} Medieneinträge,for %{nofResources} media entries,\ntransfer_responsibility_for_1_collection,für 1 Set,for %{nofResources} set,\ntransfer_responsibility_for_n_collections,für %{nofResources} Sets,for %{nofResources} sets,\ntransfer_responsibility_multiple_will_receive,Die bisher Verantwortlichen behalten folgende Berechtigungen:,The ones currently responsible are retaining the following permissions:,\ntransfer_responsibility_single_will_receive,%{name} behält folgende Berechtigungen:,%{name} is retaining the following permissions:,\ntransfer_responsibility_submit,Übertragen,Transfer,\ntransfer_responsibility_success_collection,Sie haben die Verantwortlichkeit für das Set erfolgreich übertragen.,You have successfully transferred responsibility for the set.,\ntransfer_responsibility_success_media_entry,Sie haben die Verantwortlichkeit für den Medieneintrag erfolgreich übertragen.,You have successfully transferred responsibility for the media entry.,\ntransfer_responsibility_title_single,Verantwortlichkeit übertragen,Transfer responsibility,\ntransfer_responsibility_title_batch,Verantwortlichkeit %{forNResources} übertragen,Transfer responsibility %{forNResources},\ntransfer_responsibility_you_will_receive,\"Sie, %{name}, behalten folgende Berechtigungen:\",\"You, %{name}, are retaining the following permissions:\",\nusage_data_created_at,Erstellt am,Created on,\nusage_data_import_at,Importiert am,Imported on,\nusage_data_import_by,Importiert durch,Imported by,\nusage_data_last_changes_empty,Es wurden noch keine Änderungen festgehalten.,No changes have been recorded yet.,\nusage_data_last_changes_title,Letzte Änderungen der Metadaten,Last change of metadata,\nusage_data_relations_children,Set enthält,Set is related to,\nusage_data_relations_parents,Übergeordnete Sets,Parent sets,\nusage_data_relations_title,Zusammenhänge,Relations,\nusage_data_responsibility_title,Verantwortlichkeit und Aktivitäten,Responsibility and activities,\nusage_data_responsible,Verantwortliche/r Nutzer/in / Verantwortungs-Gruppe,Responsible user / responsibility group,\nusage_terms_accept_btn,Nutzungsbedingungen akzeptieren,Accept usage terms,\nusage_terms_reject_btn,Ablehnen,Reject usage terms,\nuser_menu_admin_mode_toogle_off,Admin-Modus beenden,Stop admin mode,\nuser_menu_admin_mode_toogle_on,In Admin-Modus wechseln,Switch to admin mode,\nuser_menu_admin_ui,Admin-Interface öffnen,Open admin interface,\nuser_menu_login_btn,Anmelden,Log in,\nuser_menu_logout_btn,Abmelden,Log out,\nuser_menu_my_content_collections,Meine Sets,My sets,\nuser_menu_my_content_media_entries,Meine Medieneinträge,My media entries,\nuser_menu_my_favorite_collections,Favoriten - Sets,Favorites - sets,\nuser_menu_my_favorite_media_entries,Favoriten - Medieneinträge,Favorites - media entries,\nuser_menu_my_groups,Meine Gruppen,My groups,\nuser_menu_my_person,Meine Person,My person,\nuser_menu_upload,Medien importieren,Upload media,\nuser_name_deactivated,[Gelöschter User],[Deleted user],\nvocabularies_all,Alle Vokabulare,All vocabularies,\nvocabularies_contents_hint_1,Alle Inhalte mit Metadaten des Vokabulars ,All items with metadata related to the vocabulary,\nvocabularies_contents_hint_2,\". Sie sehen nur Inhalte, für die Sie berechtigt sind.\",. You can see only items you have permissions for.,\nvocabularies_keywords_hint_1,Alle im Vokabular ,All keywords contained in the vocabulary ,\nvocabularies_keywords_hint_2, enthaltenen Schlagworte und die dazugehörenden Metadatenfelder., and related meta data fields.,\nvocabularies_no_description,(Keine Beschreibung),(No description available),\nvocabularies_no_keywords,Keine Schlagworte vorhanden.,No keywords available.,\nvocabularies_no_people,Keine Personen vorhanden.,Keine Personen vorhanden.,\nvocabularies_people_hint_1,Alle im Vokabular ,Alle im Vokabular ,\nvocabularies_people_hint_2, enthaltenen Personen und die dazugehörenden Metadatenfelder., enthaltenen Personen und die dazugehörenden Metadatenfelder.,\nvocabularies_tabs_contents,Inhalte,Items,\nvocabularies_tabs_keywords,Schlagworte,Keywords,\nvocabularies_tabs_people,Personen,People,\nvocabularies_tabs_permissions,Berechtigungen,Permissions,\nvocabularies_tabs_vocabulary,Vokabular,Vocabulary,\nvocabulary_permissions_hint1,\"Für dieses Vokabular können die Berechtigungen \"\"Betrachten\"\" und \"\"Anwenden\"\" vergeben werden. Wenn Sie Mitglied einer berechtigten Arbeitsgruppe sind, können Sie weitere Personen zu dieser hinzufügen oder daraus entfernen. Bitte überlegen Sie Änderungen gut, da über Arbeitsgruppen auch weitere Berechtigungen gesteuert werden.\",\"This vocabulary can be managed with the permissions \"\"View\"\" and \"\"Execute\"\". If you are member of a work group which owns permissions, you are able to add or remove further users. Think carefully before you make changes to work groups as this may affect other permissions.\",\nvocabulary_permissions_hint2,\"Weitere Berechtigungen für Personen, Arbeitsgruppen, API-Applikationen oder die Öffentlichkeit werden durch den Administrator vergeben – bitte wenden Sie sich an den Support.\",\"Further permissions for persons, work groups, API clients or public usage are granted by the administrator. Please contact  support.\",\nvocabulary_term_info_contents,Inhalte,Items,\nvocabulary_term_info_description,Beschreibung,Description,\nvocabulary_term_info_rdfclass,Typ,Type,\nvocabulary_term_info_term,Begriff,Term,\nvocabulary_term_info_url,URL,URL,\nvocabulary_term_info_urls,URLs,URLs,\nworkgroup_link_to_contents_text,Inhalte,Items,\nworkgroup_link_to_contents_title,Inhalte dieser Arbeitsgruppe anzeigen,Show items of this work group,\nworkgroup_members_table_is_member,Mitglied?,Member?,\nworkgroup_members_table_login,Login,Login,\nworkgroup_members_table_title,Mitglieder,Members,\nmedia_entry_notice_new_versions,Für diesen Medieneintrag sind neuere Versionen vorhanden:,Newer versions are available for this media entry:,\nread_more_button,\"Mehr anzeigen\",\"Show more\",\nread_less_button,\"Weniger anzeigen\",\"Show less\",\n");
+		translationsList = readTranslationsFromCSV("key,de,en,comment\najax_form_connection_error,Verbindungsfehler. Bitte versuchen Sie es noch einmal.,Connection error. Please try again.,\najax_form_no_longer_authorized,Sie sind für diese Aktion nicht mehr authorisiert.,You are no longer authorized to do this.,\najax_form_unexpected_error,Es gab einen unerwarteten Server-Fehler.,There was an unexpected server error.,\najax_form_validation_error_unparsable,Validation error with unparsable errors.,Validation error with unparsable errors.,\"Formular speichern, Edge case: Server gibt Fehlermeldung UND sie kann nicht gelesen werden.\"\najax_form_validation_error_without_any_data,Validation error without any data.,Validation error without any data.,\"Formular speichern, Edge case: Server gibt Fehlermeldungs-Code aber sonst keinen Inhalt\"\najax_form_validation_error_without_error_data,Validation error without error data.,Validation error without error data.,\"Formular speichern, Edge case: Server gibt Fehlermeldung, aber keine Details\"\napi_tokens_callback_description,Token wird für eine externe Applikation erstellt.,Token is being created for an external application.,\napi_tokens_create_cancel,Abbrechen,Cancel,\napi_tokens_create_description,Beschreibung,Description,\napi_tokens_create_submit,Token anlegen,Create token,\napi_tokens_create_title,Neuen Token hinzufügen,Add new token,\napi_tokens_created_back_btn,Zurück zu allen Tokens.,Back to all tokens.,\napi_tokens_created_callback_btn,Weiter zur Applikation,Continue to the application,\napi_tokens_created_callback_description,\"Falls die Weiterleitung nicht funktioniert, kann der Token auch manuell kopiert werden:\",\"If the redirect does not work, the token can also be copied manually:\",\napi_tokens_created_notice,Dieser Token wird nur einmal angezeigt. Bitte speichern Sie ihn jetzt.,This token is displayed only once. Please save it now.,\napi_tokens_created_title,Es wurde ein neuer Token erstellt.,A new token was created.,\napi_tokens_head_id,ID,ID,\napi_tokens_head_name,Name,Name,\napi_tokens_head_permissions,Berechtigungen,Permissions,\napi_tokens_head_valid_since,Gültig seit,Valid from,\napi_tokens_head_valid_until,Gültig bis,Valid to,\napi_tokens_list_created_hint_pre,Erstellt: ,Created: ,\"Tooltip auf dem Datum in der Tokens-Tabelle, wird vor einem Zeitstempel angezeigt\"\napi_tokens_list_expires_hint_pre,Ablaufdatum: ,Expiration date: ,\"Tooltip auf dem Datum in der Tokens-Tabelle, wird vor einem Zeitstempel angezeigt\"\napi_tokens_list_new_button,Neuen Token erstellen,Create new token,\napi_tokens_list_no_description,(Keine Beschreibung),No description),\"Platzhalter-Text, falls ein Token keine Beschreibung hat.\"\napi_tokens_list_revoke_btn_hint,Token zurückziehen.,Revoke token.,\napi_tokens_list_revoke_confirm,\"Sind Sie sicher, dass Sie diesen Token zurückziehen wollen?\",Are you sure you want to revoke the token?,\napi_tokens_list_revoked_title,Abgelaufene und zurückgezogene Tokens,Expired and revoked tokens,\napi_tokens_list_scope_off,Nein,No,\napi_tokens_list_scope_on,Ja,Yes,\napi_tokens_list_scope_read,Lesen,Read,\napi_tokens_list_scope_write,Schreiben,Write,\napp_autocomplete_displayname_users,Nutzer/innen,Users,\napp_autocomplete_displayname_delegations,Verantwortungs-Gruppen,Responsibility groups,\napp_autocomplete_no_results,Keine Ergebnisse.,No results.,\napp_autocomplete_user_delegation_postfix, (Verantwortungs-Gruppe), (Responsibility group)\napp_autocomplete_enter_term,Suchbegriff eingeben für weitere Ergebnisse,Enter search term for further results,\napp_autocomplete_extend_term,Suchbegriff erweitern für weitere Ergebnisse,Extend search term for further results,\napp_confirm_form_leave_msg,\"Diese Seite bittet Sie zu bestätigen, dass Sie die Seite verlassen möchten. Daten, die Sie eingegeben haben, werden unter Umständen nicht gespeichert.\",Please confirm that you wish to leave this page – entered data might not be saved.,NOTE: German version copied from Firefox default message\napp_notice_admin_mode_on,Admin-Modus aktiviert!,Admin mode activated!,\napp_notice_admin_mode_off,Admin-Modus deaktiviert!,Admin mode deactivated!,\napp_notice_logged_in,Sie haben sich angemeldet.,You have logged in.,\napp_notice_logged_out,Sie haben sich abgemeldet.,You have logged out.,\napp_notice_wrong_credentials,Falscher Benutzername/Passwort.,Incorrect username/password.,\napp_notice_shibboleth_not_enabled,Die Anmeldung mittels Shibboleth ist nicht aktiviert!,Shibboleth sign in is not enabled!,\napp_notice_shibboleth_missing_fields,\"Die Authentifizierungsdaten von Shibboleth sind unvollständig. SURNAME, GIVENNAME und EMAIL sind Pflichtfelder!\",\"Shibboleth authentication data is incomplete. SURNAME, GIVENNAME and EMAIL are required fields!\",\napp_warning_jsonly,\"Diese Funktion erfordert JavaScript, aber es ist nicht aktiviert.\",\"This feature requires Javascript, but it is not activated.\",\nauthentication_groups,Systemgruppen,System groups,\nbatch_add_to_collection_hint,\"Nach Sets suchen, zu denen Sie die Medieneinträge hinzufügen möchten.\",Seach for sets to add media entries.,\nbatch_add_to_collection_post, Medieneinträge zu Set hinzufügen,Add media entries to set,(nach der Anzahl)\nbatch_add_to_collection_pre, ,,(vor der Anzahl)\nbatch_destroy_resources_ask_1,Möchten Sie folgende Inhalte löschen:,Do you want to delete the following items:,\nbatch_destroy_resources_ask_2, Medieneinträge, Media entries,\nbatch_destroy_resources_ask_3, Sets, Sets,\nbatch_destroy_resources_ask_4,(Die Inhalte von Sets werden nicht automatisch mit dem Set gelöscht.),\"(When a set is deleted, the items of this set are not deleted at the same time.)\",\nbatch_destroy_resources_cancel,Abbrechen,Cancel,\nbatch_destroy_resources_ok,OK,OK,\nbatch_destroy_resources_success,Inhalte wurden erfolgreich gelöscht.,Items are deleted successfully.,\nbatch_meta_data_edit,Metadaten für %{media_entry_count} Medieneinträge gleichzeitig editieren.,Edit metadata for %{media_entry_count} media entries at the same time.,\nbatch_remove_from_collection_cancel,Abbrechen,Cancel,\nbatch_remove_from_collection_question_part_1,Möchten Sie die ausgewählten ,Do you want to remove the selected ,\nbatch_remove_from_collection_question_part_2, Medieneinträge und , media entries and ,\nbatch_remove_from_collection_question_part_3, Sets aus dem Set entfernen?, sets from this set?,\nbatch_remove_from_collection_remove,Entfernen,Remove,\nbatch_remove_from_collection_title,Medieinträge/Sets aus Set entfernen,Remove media entries/sets from sets,\nbatch_warning_no_authorized_contents_collection,Sie haben für keines der Sets die nötige Berechtigung.,You have no permissions for these sets.,\nbatch_warning_no_authorized_contents_media_entry,Sie haben für keinen der Medieneinträge die nötige Berechtigung.,You have no permissions for these media entries.,\nbatch_warning_no_contents_collection,Sie haben keine Sets.,You have no sets.,\nbatch_warning_no_contents_media_entry,Sie haben keine Medieneinträge.,You have no media entries.,\nbatch_edit_title_title,Titel von Medieneinträgen editieren,Edit titles of media entries,\nbatch_edit_title_th_filename,Dateiname,File name,\nbatch_edit_title_th_title,Titel,Title,\nbatch_edit_title_save,Speichern,Save,\nbatch_edit_title_cancel,Abbrechen,Cancel,\nbrowse_entries_browse_link_title,In diese Richtung weiterstöbern,Browse further in this direction,\nbrowse_entries_filter_link,Weiter filtern →,Apply additional filter →,\nbrowse_entries_loading_error,Ladefehler,Loading error,\nbrowse_entries_title,Nach ähnlichen Inhalten stöbern,Browse similar items,\nbubble_batch_label,Stapel,Batch,Wo: Labels in der Stapelverarbeitung\nbubble_draft_label,Entwurf,Draft,Wo: Labels in der Stapelverarbeitung\nclipboard_add_hint,Zur Stapelverarbeitung hinzufügen,Add to batch processing,\nclipboard_adding_all_resources_cancelled,\"Das Hinzufügen zur Stapelverarbeitung wurde abgebrochen. Ein Teil der Inhalte wurde schon hinzugefügt. Wenn Sie alle hinzufügen möchten, versuchen Sie es noch einmal. Schon hinzugefügte Inhalte werden nicht dupliziert.\",\"The process of adding items to batch processing was interrupted. Some items were successfully added to batch processing. If you wish to add all items, please try again.Those items already added will not be duplicated.\",\nclipboard_adding_all_resources_error,Es konnten nicht alle Inhalte zur Stapelverarbeitung hinzugefügt werden. Bitte versuchen Sie es noch einmal. Schon hinzugefügte Inhalte werden nicht dupliziert.,It was not possible to add all items to batch processing. Please try again. Those items already added will not be duplicated.,\nclipboard_adding_all_resources_retry,Nochmals, Again,\nclipboard_adding_resources,Füge Inhalte zur Stapelverarbeitung hinzu …,Add items to batch processing …,\nclipboard_ask_add_all_1,Möchten sie alle ,Would you like to add all ,\nclipboard_ask_add_all_2, Inhalte zur Stapelverarbeitung hinzufügen?, items to batch processing?,\nclipboard_ask_add_all_cancel,Abbrechen,Cancel,\nclipboard_ask_add_all_ok,Ok,OK,\nclipboard_batch_add_success,Die Inhalte wurden der Stapelverarbeitung hinzugefügt.,Items were added to batch processing.,\nclipboard_batch_remove_success,Die Inhalte wurden aus der Stapelverarbeitung entfernt.,Items wer removed from batch processing.,\nclipboard_empty_message,Sie haben keine Inhalte für die Stapelverarbeitung ausgewählt.,Batch processing is empty,\nclipboard_fetching_resources,Lade Inhalte …,Items loading …,\"Wieso sind da Pünktchen? -> Ist eine Zustandsanzeige, Nutzer wartet.\"\nclipboard_removing_resources,Entferne Inhalte aus Stapelverarbeitung...,Remove items from batch processing ...,\ncollection_ask_delete_question_pre,\"Sind Sie sicher, dass Sie folgendes Set löschen möchten: \",Are you sure you want to delete the following set:,\ncollection_ask_delete_title,Set löschen,Delete set,\ncollection_deleted,Dieses Set wurde gelöscht und ist für Benutzer nicht mehr sichtbar.,This set has been deleted and is no longer visible to users.\ncollection_delete_success,Set wurde gelöscht.,Set deleted.,\ncollection_does_not_exist,Dieses Set existiert nicht.,This set does not exist.,\ncollection_edit_cover_submit_btn,Speichern,Submit,\ncollection_edit_cover_title,Titelbild für Set festlegen,Define set cover,\ncollection_edit_highlights_btn,Auswahl speichern,Submit selection,\ncollection_edit_highlights_empty,Dieses Set hat noch keine Inhalte.,This set has no items yet.,\ncollection_edit_highlights_title,Inhalte hervorheben,Highlight items,\ncollection_edit_permissions_btn,Speichern,Submit,\ncollection_highlighted_contents,Hervorgehobene Inhalte,Highlighted items,\ncollection_layout_save,Darstellung festlegen,Save type of display,\ncollection_layout_saved,Darstellung gespeichert,Type of display saved,\ncollection_meta_data_header_prefix,Set editieren: ,Edit set:,\ncollection_new_cancel,Abbrechen,Cancel,\ncollection_new_create_set,Set erstellen,Create set,\ncollection_new_dialog_title,Set erstellen,Create set,\ncollection_new_dialog_parent_warning,The new created set will be added as a child to:,The new created set will be added as a child to:,\ncollection_new_flash_successful,Set wurde erstellt.,Set was created.,\ncollection_new_flash_title_needed,Titel ist ein Pflichtfeld.,Title is a mandatory field.,\ncollection_new_header,Neues Set,New set,\ncollection_new_label_title,Titel,Title,\ncollection_permissions_btn,Zugriffsberechtigungen ändern,Change permissions,\ncollection_relations_child_sets,Untergeordnete Sets,Child sets,\ncollection_relations_children_hint,Diese Sets wurden dem ausgewählten Set hinzugefügt.,These sets are now related to the selected set.,\ncollection_relations_current,Aktuelles Set,Current set,\ncollection_relations_hint_text,\"Das ausgewählte Set ist mit anderen Sets verknüpft. Diese Zusammenhänge wurden aktiv durch Sie oder eine/n andere/n Nutzer/in festgelegt als übergeordnet, benachbart oder untergeordnet. Sie sehen hier sowohl eigene Sets, als auch solche, die andere Nutzer/innen mit Ihnen teilen.\",\"The selected set is related to other sets. The relationship between these sets was actively defined by you or another user. The type of relationship to the other sets could be described as parent, siblings or children relationship. The displayed sets are owned by yourself or shared by other users with you.\",\ncollection_relations_no_child_sets, , ,\"Optionaler Hinweis, falls Zusammenhänge leer\"\ncollection_relations_no_parent_sets, , ,\"Optionaler Hinweis, falls Zusammenhänge leer\"\ncollection_relations_no_sibling_sets, , ,\"Optionaler Hinweis, falls Zusammenhänge leer\"\ncollection_relations_parent_sets,Übergeordnete Sets,Parent sets,\ncollection_relations_parents_hint,Das ausgewählte Set wurde diesen Sets hinzugefügt.,The selected set is now related to this set.,\ncollection_relations_show_all,Alle anzeigen →,Show all →,\ncollection_relations_show_all_relations,Alle Zusammenhänge anzeigen,Show all relations,\ncollection_relations_sibling_sets,Benachbarte Sets,Sibling sets,\ncollection_relations_siblings_hint,Diese Sets wurden den gleichen Sets hinzugefügt wie das ausgewählte Set.,This set is related to the same sets as the selected set.,Wo: Zusammenhänge eines Sets\ncollection_resource_selection_cancel,Abbrechen,Cancel,\ncollection_resource_selection_h_author,Autor/in,Author,\ncollection_resource_selection_h_date,Datierung,Dating,\ncollection_resource_selection_h_keywords,Schlagworte,Keywords,\ncollection_resource_selection_h_responsible,Rechteinhaber,Holder of rights,\ncollection_resource_selection_h_selection,Auswahl,Selection,\ncollection_resource_selection_h_subtitle,Untertitel,Subtitle,\ncollection_resource_selection_h_title,Titel,Title,\ncollection_resource_selection_save,Auswahl speichern,Save selection,\ncollection_select_collection_flash_result,Set aus %{removed_count} Set(s) entfernt. Zu %{added_count} Set(s) hinzugefügt.,Removed set from %{removed_count} set(s). Added set to %{added_count} set(s).,\ncollection_sorting_created_at_asc,Sortieren nach Importierdatum aufsteigend,Sort by import date ascending,\ncollection_sorting_created_at_desc,Sortieren nach Importierdatum absteigend,Sort by import date descending,\ncollection_sorting_manual_asc,Sortieren manuell aufsteigend,Sort manually ascending,\ncollection_sorting_manual_desc,Sortieren manuell absteigend,Sort manually descending,\ncollection_sorting_last_change_desc,Sortieren nach letzter Änderung absteigend,Sort by date of update descending,\ncollection_sorting_last_change_asc,Sortieren nach letzter Änderung aufsteigend,Sort by date of update ascending,\ncollection_sorting_title_asc,Sortieren nach Titel alphabetisch,Sort by title alphabetically,\ncollection_sorting_title_desc,Sortieren nach Titel absteigend,\"Sort by title alphabetically, but descending\",\ncollection_tab_main,Set,Set,\ncollection_was_disfavored,Das Set wurde von den Favoriten entfernt.,Set was removed from favorites.,\ncollection_was_favored,Das Set wurde zu den Favoriten hinzugefügt.,Set was added to favorites.,\ncontents_privacy_private,Diese Inhalte sind nur für Sie zugänglich.,These items are only accessible to you.,\ncontents_privacy_public,Diese Inhalte sind öffentlich zugänglich.,These items are accessible to the public.,\ncustom_urls_canonical_hint,\"Jeder Inhalt hat eine automatisch erzeugte, kanonische Adresse bestehend aus Zahlen und Buchstaben, eine sog. UUID (Universally Unique Identifier). Diese Adresse kann nicht übertragen oder entfernt werden und ist deshalb immer an erster Stelle aufgelistet.\",\"Every item has a canonical address consisting of numbers und letters which is created automatically, a so- called UUID (Universally Unique Identifier). This address can not be transferred or deleted. For this reason it is always listed first.\",\ncustom_urls_canonical_title,Kanonische Adresse (UUID),Canonical address (UUID),\ncustom_urls_flash_create_successful_1,Adresse ,Address ,\ncustom_urls_flash_create_successful_2, wurde erstellt., was created.,\ncustom_urls_flash_empty,Adresse darf nicht leer sein.,Address is not allowed to be empty.,\ncustom_urls_flash_exists_on_itself_collection_1,Die Adresse ,The address ,\ncustom_urls_flash_exists_on_itself_collection_2, existiert bereits für dieses Set., already exists for this set.,\ncustom_urls_flash_exists_on_itself_media_entry_1,Die Adresse ,The address ,\ncustom_urls_flash_exists_on_itself_media_entry_2, existiert bereits für diesen Medieneintrag., already exists for this media entry.,\ncustom_urls_flash_not_allowed_collection_1,Die Adresse ,The address ,\ncustom_urls_flash_not_allowed_collection_2,\" kann nicht übertragen werden. Sie haben nicht die Berechtigung das Set zu verwalten, auf welches die Adresse \", can not be transferred. You do not have permission to manage the set to which the address ,\ncustom_urls_flash_not_allowed_collection_3, im Moment verweist., is related to.,\ncustom_urls_flash_not_allowed_media_entry_1,Die Adresse ,The address ,\ncustom_urls_flash_not_allowed_media_entry_2,\" kann nicht übertragen werden. Sie haben nicht die Berechtigung den Medieneintrag zu verwalten, auf welchen die Adresse \", cannot be transferred. You do not have  permission to manage the media entry to which the address ,\ncustom_urls_flash_not_allowed_media_entry_3, im Moment verweist., is related to.,\ncustom_urls_flash_not_same_type_collection_1,Adresse ,The address ,\ncustom_urls_flash_not_same_type_collection_2, kann nicht übertragen werden. Adressen von Medieneinträgen können nicht auf Sets übertragen werden., can not be transferred. Addresses from media entries can not be transferred to sets.,\ncustom_urls_flash_not_same_type_media_entry_1,Adresse ,The address ,\ncustom_urls_flash_not_same_type_media_entry_2, kann nicht übertragen werden. Adressen von Sets können nicht auf Medieneinträge übertragen werden., cannot be transferred. Addresses from sets cannot be transferred to media entries.,\ncustom_urls_flash_primary_url_set_1,,,\"Wo: Bestätigung CustomURL, vor der Adresse\"\ncustom_urls_flash_primary_url_set_2, wurde als primäre Adresse gesetzt., was set as primary address.,\"Wo: Bestätigung CustomURL, nach der Adresse\"\ncustom_urls_flash_transfer_confirmation_collection_1,Die Adresse ,The address ,\ncustom_urls_flash_transfer_confirmation_collection_2, ist gegenwärtig dem Set , is currently related to the set  ,\ncustom_urls_flash_transfer_confirmation_collection_3, zugewiesen. Wollen Sie diese Adresse auf das Set ,. Would you like to transfer this address to the set ,\ncustom_urls_flash_transfer_confirmation_collection_4, übertragen?,?,\ncustom_urls_flash_transfer_confirmation_media_entry_1,Die Adresse ,The address ,\ncustom_urls_flash_transfer_confirmation_media_entry_2, ist gegenwärtig dem Medieneintrag , is currently related to the media entry  ,\ncustom_urls_flash_transfer_confirmation_media_entry_3, zugewiesen. Wollen Sie diese Adresse auf den Medieneintrag ,. Would you like to transfer this address to the media entry ,\ncustom_urls_flash_transfer_confirmation_media_entry_4, übertragen?,?,\ncustom_urls_flash_transfer_successful_1,Adresse ,Address  ,\ncustom_urls_flash_transfer_successful_2, wurde von , was transferred from  ,\ncustom_urls_flash_transfer_successful_3, auf , to ,\ncustom_urls_flash_transfer_successful_4, übertragen.,0,\ncustom_urls_flash_wrong_format_1,Adresse ,Address ,\ncustom_urls_flash_wrong_format_2, erfüllt die Anforderungen nicht., does not meet the requirements.,\ncustom_urls_manage_address_title,Adressverwaltung,Address administration,\ncustom_urls_new,Adresse anlegen / übertragen,Create / transfer address,\ncustom_urls_no_addresses_defined,Noch keine Adressen definiert.,No address defined yet.,\ncustom_urls_primary_hint,\"Für jeden Inhalt (egal ob Medieneintrag oder Set) gibt es immer genau eine primäre Adresse. Diese ist in der Adressleiste des Browsers sichtbar, wenn der Inhalt angezeigt wird. Neben der primären Adresse können weitere gesetzt werden, die auf die primäre Adresse weiterleiten.\",Each item (media entry or set) has exactly one primary address. This address is displayed in the browsersaddress bar when the item is accessed.You have the option to create other addresses which are forwarded to the primary address.,\ncustom_urls_primary_title,Primäre Adresse,Primary address,\ncustom_urls_table_header_actions,Aktionen,Actions,\ncustom_urls_table_header_address,Adresse,Address ,\ncustom_urls_table_header_created_by,Erstellt durch,Created by,\ncustom_urls_table_header_date,Datum,Date,\ncustom_urls_table_header_type,Typ,Type,\ncustom_urls_title,Adressen für ,Addresses for ,\ndashboard_create_collection,Set erstellen,Create set,\ndashboard_create_collection_btn,Set erstellen,Create set,\ndashboard_create_media_entry_btn,Medien importieren,Upload media,\ndashboard_none_exist,Keine vorhanden.,There are none.,\ndashboard_show_all,Alle anzeigen,Show all,\ndashboard_title_head,Mein Archiv,My archive,\ndeleted,gelöscht,deleted,\ndynamic_filters_any_values_title,Jegliche Werte,Any values,\ndynamic_filters_authorization,Berechtigung,Authorization,\ndynamic_filters_visibility,Sichtbarkeit,Accessability,\ndynamic_filters_visibility_private,Nur für mich,Only for me,\ndynamic_filters_visibility_user_or_group,Geteilt mit Personen und Arbeitsgruppen,Shared with people and work groups,\ndynamic_filters_person_header,Personen,Persons,\ndynamic_filters_remove_all_title,Alle entfernen,Remove all,\ndynamic_filters_role_header,Funktionen,Functions,\ndynamic_filters_search_for_api_client_placeholder,Suche nach API-Applikation,Search for API client...,\ndynamic_filters_search_for_delegation_placeholder,Suche nach Gruppe...,Search for group...,\ndynamic_filters_search_for_group_placeholder,Suche nach Gruppe...,Search for group...,\ndynamic_filters_search_for_user_placeholder,Suche nach User...,Search for user...,\ndynamic_filters_search_for,Suche nach,Search for,\nedit_custom_urls_back_to_collection,Zurück zum Set,Back to the set,\nedit_custom_urls_back_to_media_entry,Zurück zum Medieneintrag,Back to the media entry,\nedit_custom_urls_cancel,Abbrechen,Cancel,\nedit_custom_urls_confirmation,Bestätigung,Confirmation,\nedit_custom_urls_create_or_transfer,Adresse anlegen / übertragen,Create / transfer address,\nedit_custom_urls_preferred_address,Gewünschte Adresse:,Preferred address:,\nedit_custom_urls_requirements_hint,\"Eine Adresse darf nur genau einmal im System vorkommen – entweder für einen Medieneintrag oder für ein Set. Sie beginnt immer mit einem Kleinbuchstaben, gefolgt von (mindestens einem) weiteren Zeichen aus Kleinbuchstaben, Nummern, Bindestrichen ( - ) und Grundstrichen ( _ ) in beliebiger Reihenfolge.\",\"Each comprehensible address is unique in the system – either for a media entry or for a set. The address always begins with a lower case letter, followed by at least one other character. The following characters can bei lower case letters, numbers, hyphens ( - ) or low lines ( _ ) in any order.\",\nedit_custom_urls_requirements_title,Anforderungen,Requirements,\nedit_custom_urls_set_primary,Als primäre Adresse setzen,Set as primary address,\nedit_custom_urls_state_primary,Primäre Adresse,Primary address,\nedit_custom_urls_state_transfer,Weiterleitung,Forwarding,\nedit_custom_urls_title,Anforderungen,Requirements,\nedit_custom_urls_transfer,Übertragen,Transfer,\nedit_custom_urls_transfer_hint,\"Eine bereits bestehende Adresse kann von einem Medieneintrag auf einen anderen oder von einem Set auf ein anderes übertragen werden. Bestehende Adressen können nicht von einem Medieneintrag auf ein Set und umgekehrt übertragen werden. Wollen Sie eine Adresse übertragen, dann geben Sie diese hier ein. Sie müssen für beide Inhalte über die Zugriffsberechtigung 'Verwalten' verfügen.\",\"An existing address can be transferred from one media entry to another or from one set to another. Existing addresses cannfot be transferred from a media entry to a set or vice versa. If you want to transfer an address, please enter this address here. You have to have manage permissions for both items.\",\nedit_custom_urls_transfer_title,Übertragen,Transfer,\nembed_error_title,\"Fehler!\",\"Error!\",\nembed_error_context_pre,\"Angeforderte URL: \",\"Requested URL: \",\nembed_error_context_post,\"\",\"\",\nembed_error_help_pre,\"Hilfe: \",\"Help: \",\nembed_error_help_post,\"\",\"\",\nembed_error_msg,\"Dieser Inhalt kann nicht eingebettet werden.\",\"This content cannot be embedded.\",\nembed_error_msg_403,\"Dieser Inhalt kann nicht eingebettet werden, weil die nötigen Berechtigungen fehlen.\",\"This content cannot be embedded because the necessary permissions are missing.\",\nembed_error_msg_404,\"Der gewünschte Inhalt konnte nicht gefunden werden.\",\"The requested content could not be found.\",\nerror_401_title,\"Um Zugang zu diesem Bereich zu erhalten, melden Sie sich bitte an.\",To get access please login below with your user data.,\nerror_403_message,Bitte kontaktieren Sie die für die Ressource verantwortliche Person.,Please contact the responsible user for this resource.,\nerror_403_title,Sie haben keine Zugriffsrechte für diesen Inhalt.,You don’t have the necessary permissions to access this resource.,\nerror_404_title,Die gesuchte Seite kann nicht gefunden werden.,The requested page cannot be found.,\nerror_500_message,\"Benötigen Sie diesbezüglich Hilfe, dann kontaktieren Sie bitte den Support (%{support_email}) mit einer Beschreibung Ihrer letzten Arbeitsschritte sowie einem Screenshot dieser Seite.\",\"If you require help in this matter, please contact the support (%{support_email}) with a description of your last working steps and a screen shot of this page.\",\nerror_500_message_pre,\"Benötigen Sie diesbezüglich Hilfe, dann kontaktieren Sie bitte den Support (\",\"If you require help in this matter, please contact the support (\",\nerror_500_message_post,\") mit einer Beschreibung Ihrer letzten Arbeitsschritte sowie einem Screenshot dieser Seite.\",\") with a description of your last working steps and a screen shot of this page.\",\nerror_500_title,Es ist ein Server-Fehler aufgetreten.,A server error occurred.,\nexplore_keywords_section_title,Häufige Schlagworte,Frequent keywords,\nexplore_show_more,Weitere anzeigen,Show more,\nexplore_vocabulary_section_show_details,Details anzeigen,View details,\nexplore_vovabulary_section_title,Vokabulare,Vocabularies,\nexternal_groups,Abteilungsgruppen,Division groups,\nfooter_choose_language,Sprache wählen,Choose language,\ngroup_ask_delete_cancel,Abbrechen,Cancel,\ngroup_ask_delete_delete,Löschen,Delete,\ngroup_ask_delete_question_post, löschen?,?,\ngroup_ask_delete_question_pre,Möchten Sie die Arbeitsgruppe ,Would you like to delete work group ,\ngroup_ask_delete_title,Arbeitsgruppe löschen,Delete work group,\ngroup_delete_confirm_msg,\"Sind Sie sicher, dass Sie diese Arbeitsgruppe löschen wollen?\",Are you sure you want to delete this work group?,\ngroup_edit_at_least_one_member_delete,löschen,delete,VERB\ngroup_edit_at_least_one_member_post,0,0,NACH dem Verb und Namen der Gruppe\ngroup_edit_at_least_one_member_pre,Eine Arbeitsgruppe muss mindestens eine Person enthalten. Ganze Arbeitsgruppe ,A work group has at least one member. Whole work group,VOR dem Verb und Namen der Gruppe\ngroup_edit_btn,Bearbeiten,Edit,\ngroup_edit_cancel,Abbrechen,Cancel,\ngroup_edit_form_new_member_login_hint,Login des neuen Mitglieds dieser Arbeitsgruppe,New work group member login,\ngroup_edit_form_new_member_login_label,User hinzufügen,Add a member,\ngroup_edit_form_save_btn,Speichern,Save,\ngroup_edit_form_title_pre,Arbeitsgruppe bearbeiten: ,Edit work group: ,\ngroup_edit_hint_remove_yourself,Achtung: Sie entfernen sich selbst aus der Arbeitsgruppe!,Attention: You are about to remove yourself from the work group!,\ngroup_edit_member,Mitglieder,Members,\ngroup_edit_name,Name,Name,\ngroup_edit_person,Person,Person,\ngroup_edit_save,Speichern,Save,\ngroup_edit_username,Benutzername,Username,\ngroup_meta_data_institutional_name,Name der Abteilungsgruppe,Division group name,\ngroup_meta_data_name,Name,Name,\ngroup_new_form_title,Neue Arbeitsgruppe erstellen,Create group,\ngroup_new_group_btn,Neue Arbeitsgruppe,New work group,\ngroup_show_edit_button,Arbeitsgruppe bearbeiten,Edit work group,\ngroup_show_members,Mitglieder,Members,\ngroup_show_permissions_use,(anwenden),(execute),\ngroup_show_permissions_view,(betrachten),(view),\ngroup_show_permissions_view_use,(betrachten und anwenden),(view and execute),\ngroup_show_vocabulary_permissions,Berechtigungen Vokabulare,Permissions vocabularies,\ngroup_toolbar_header_entrusted_resources,Mir anvertraute Medieneinträge,Entrusted media entries,\ngroup_was_deleted,Arbeitsgruppe wurde gelöscht.,Work group has been deleted.,\nhome_page_new_contents,Neue Inhalte,New items,\ninternal_groups,Arbeitsgruppen,Work groups,\nlayout_mode_grid,Raster-Ansicht,Grid view,\nlayout_mode_list,Listen-Ansicht,List view,\nlayout_mode_miniature,Miniatur-Ansicht,Miniature view,\nlayout_mode_tiles,Kachel-Ansicht,Tile view,\nlogin_box_internal,Externe,External users,\nlogin_box_title,Anmelden,Log in,\nlogin_box_login_btn,Anmelden,Log in,\nlogin_box_email_or_login,E-Mail,Email,\nlogin_box_password,Passwort,Password,\nlogin_box_rememberme,Login merken,Remember me,\nlogin_box_username,Benutzername,User name,\nmedia_entry_all_metadata_title,Alle Metadaten nach Vokabularen,All metadata by vocabulary,\nmedia_entry_ask_delete_question_pre,\"Sind Sie sicher, dass Sie folgenden Medienintrag löschen möchten: \",Are you sure you want to delete the following media entry:,\nmedia_entry_ask_delete_title,Medieneintrag löschen,Delete media entry,\nmedia_entry_back_btn,Zurück,Back,\nmedia_entry_conversion_hint,\"Diese Datei wird gerade für eine Vorschau konvertiert. Sobald dies abgeschlossen ist, finden Sie hier eine abspielbare Version.\",\"Currently the system is converting this file to a preview. As soon as the conversion is finished, you will be able to play the file here.\",\nmedia_entry_conversion_progress_post,% abgeschlossen.,% completed.,\nmedia_entry_conversion_progress_pre,Konvertierung zu ,Conversion ,\nmedia_entry_conversion_reload,\"Laden Sie diese Seite neu, um den aktuellen Stand der Konvertierung zu erfahren.\",Reload this page to display the current state of conversion.,\nmedia_entry_conversion_status_failed,Die Konvertierung ist fehlgeschlagen. Bitte wenden Sie sich an den Support.,The file conversion has failed. Please contact support.,\nmedia_entry_conversion_status_initialized,Die Konvertierung läuft. Bitte versuchen Sie es später noch einmal.,The media file is converting. Please try later.,\nmedia_entry_conversion_status_submitted,Die Konvertierung läuft. Bitte versuchen Sie es später noch einmal.,The media file is converting. Please try later.,\nmedia_entry_deleted,Dieser Medieneintrag wurde gelöscht und ist für Benutzer nicht mehr sichtbar.,This media entry has been deleted and is no longer visible to users.\nmedia_entry_delete_success,Der Medieneintrag wurde gelöscht.,Media entry has been deleted.,\nmedia_entry_duplicator_configuration_annotate_as_new_version_of_post,erstellen,,\nmedia_entry_duplicator_configuration_annotate_as_new_version_of_pre,(Experte) Hinweis zu neuer Version inkl. Verlinkung zu,(Expert) Add annotation «new version of» and link to,\nmedia_entry_duplicator_configuration_copy_meta_data,Metadaten übertragen,Copy meta data,\nmedia_entry_duplicator_configuration_copy_permissions,Zugriffsberechtigungen übertragen,Copy permissions,\nmedia_entry_duplicator_configuration_copy_relations,Zusammenhänge übertragen (übergeordnete Sets und Favoriten),Copy relations (parent collections & favorites),\nmedia_entry_duplicator_configuration_move_custom_urls,(Experte) Sprechende Adresse (URL) übernehmen,(Expert) Move comprehensible Address (URL),\nmedia_entry_duplicator_configuration_instructions,Folgende Optionen können gewählt werden:,Choose options below:,\nmedia_entry_duplicator_custom_urls_already_moved,moved to the first successful upload!,moved to the first successful upload!,\nmedia_entry_duplicator_desc_post,zugewiesen.,by selected options.,\nmedia_entry_duplicator_desc_pre,\"Die unten importierten Mediendateien bekommen die den nachfolgend gewählten Optionen entsprechenden Metadaten, Zugriffsberechtigungen, Beziehungen und weitere Einstellungen des aktuellen Medieneintrags\",\"The media file to be imported below will get assigned meta data, permissions, relations and further settings from the actual media entry\",\nmedia_entry_duplicator_md_title_suffix,(updated),(updated),\nmedia_entry_duplicator_new_version_of_label,Updated file,Updated file,\nmedia_entry_export_close,Schliessen,Close,\nmedia_entry_export_download,Exportieren,Download,\nmedia_entry_export_has_no_original,Sie verfügen für den Export der Originaldatei nicht über die notwendige Berechtigung.,You are not allowed to download the original file.,\nmedia_entry_export_no_content,Sie haben keine Zugriffsberechtigung für die Originaldatei und es steht keine Vorschau zur Verfügung.,You do not have permission to access the original file and there is no preview available.,\nmedia_entry_export_original,Original,Original,\nmedia_entry_export_original_hint,Originaldatei herunterladen.,Download original file.,\nmedia_entry_export_subtitle_audios,Audio-Dateien,Audio files,\nmedia_entry_export_subtitle_documents,Dokumente,Documents,\nmedia_entry_export_subtitle_images,Bilder,Images,\nmedia_entry_export_subtitle_videos,Video-Dateien,Video files,\nmedia_entry_export_title,Medieneintrag exportieren,Download media entry,\nmedia_entry_export_rdf_title,RDF-Export Metadaten,RDF export metadata,\nmedia_entry_export_rdf_title_hint,(experimentell),(experimental),\nmedia_entry_export_rdf_experiment_footnote,\"Struktur und Format der Daten können sich ändern. Bitte geben sie eine Rückmeldung, falls Sie diese verwenden!\",\"Data structure and format is subject to change. Please send feedback if you are using this!\",\nmedia_entry_export_checksum_title,Prüfsumme,Checksum,\nmedia_entry_export_checksum_generate,Erzeugen,Generate,\nmedia_entry_export_checksum_verify,Prüfen,Verify,\nmedia_entry_export_checksum_empty,Prüfsumme erzeugen,Generate checksum,\nmedia_entry_export_checksum_generating,Wird erzeugt…,Generating…,\nmedia_entry_export_checksum_verifying,Wird verifiziert…,Verifying…,\nmedia_entry_export_checksum_generated_at,Erzeugt am,Generated at,\nmedia_entry_export_checksum_verified_at,Geprüft am,Verified at,\nmedia_entry_export_checksum_match,Prüfsumme stimmt überein,Checksum matches,\nmedia_entry_export_checksum_mismatch,Prüfsumme stimmt nicht überein,Checksum does not match,\nmedia_entry_export_checksum_error,Fehler bei der Prüfsummen-Operation,Error during checksum operation,\nmedia_entry_file_format_not_supported_1,\"Wahrscheinlich unterstützt Ihr Browser nicht die Darstellung dieses Dateiformats, aber Sie \",\"Your browser probably does not support the file format, but you can \",\nmedia_entry_file_format_not_supported_2,können die Datei ,download the file,\nmedia_entry_file_format_not_supported_3,exportieren.,0,\nmedia_entry_file_information_title,Datei,File information,\nmedia_entry_media_import_gotodrafts,Medieneinträge vervollständigen,Complete media entries,\nmedia_entry_media_import_gotomediaentries,Weiter zu Meine Medieneinträge,Continue to My media entries,\nmedia_entry_media_import_header,Medien importieren,Media upload,\nmedia_entry_media_import_box_header_a,,,\nmedia_entry_media_import_box_header_b, Upload(s), Upload(s),\nmedia_entry_media_import_box_upload_status_waiting,Warten…,Waiting…,\nmedia_entry_media_import_box_upload_status_error,Fehler!,Error!,\nmedia_entry_media_import_box_upload_status_progress_a,Hochladen… ,Uploading… ,\nmedia_entry_media_import_box_upload_status_progress_b,%,%,\nmedia_entry_media_import_box_upload_status_processing,Verarbeiten…,Processing…,\nmedia_entry_media_import_inside,Dateien auf dieses Feld ziehen oder ,Add files by drag and drop in this field or ,\nmedia_entry_media_import_inside_nojs,Dateien auswählen,Select files,\nmedia_entry_media_import_notes_msg,\"Bilder (TIFF, JPEG, PNG) sowie Audio- und Videofiles in den gängigsten Formaten werden direkt verarbeitet und dargestellt. Bilder im CMYK-Farbraum werden nicht korrekt dargestellt. Wandeln Sie diese vor dem Importieren in RGB um.\",\"Images (TIFF, JPEG, PNG) and audio/video files in the most common formats are processed and displayed directly. Images in the CMYK color model cannot be displayed correctly, please convert to RGB before uploading.\",\nmedia_entry_media_import_notes_title,Hinweise,Hints,\nmedia_entry_media_import_select_media,Medien auswählen,Select media files,\nmedia_entry_media_import_upload_error,überschreitet maximale Grösse von 16000 Pixel,exceeds size limit of 16000 pixel,\nmedia_entry_media_import_title,\"Bilder, Videos, Audio-Dateien oder Dokumente bereitstellen.\",\"Add images, video or audio files, or other documents.\",\nmedia_entry_meta_data_edit_by_context_btn,Metadaten nach Kontexten bearbeiten,Edit metadata by context,\nmedia_entry_meta_data_edit_by_vocab_btn,Metadaten nach Vokabularen bearbeiten,Edit metadata by vocabulary,\nmedia_entry_meta_data_header_prefix,Medieneintrag editieren: ,Edit media entry: ,\nmedia_entry_more_data_title,Verantwortlichkeit und Aktivität,Responsibility and activities,\nmedia_entry_not_published_warning_msg,Bei diesem Medieneintrag fehlen noch Pflichtangaben.,Media entry still needs mandatory data.,\nmedia_entry_relations_current,Aktueller Eintrag,Current entry,\nmedia_entry_relations_hint_text,\"Der ausgewählte Medieneintrag ist mit Sets verknüpft. Diese Zusammenhänge wurden aktiv festgelegt als übergeordnet oder benachbart. Sie sehen hier sowohl eigene Sets, als auch solche, die andere Nutzer/innen mit Ihnen teilen.\",\"The selected media entry is connected to sets. These relations are actively defined as a parent, a sibling or a child relationship. The sets displayed here are your own or are shared with you by other users.\",\nmedia_entry_relations_parents_hint,Der ausgewählte Medieneintrag wurde diesen Sets hinzugefügt.,The selected media entry was added to these sets.,\nmedia_entry_relations_siblings_hint,Diese Sets wurden den gleichen Sets hinzugefügt wie der ausgewählte Medieneintrag.,These sets were added to the same sets as the selected media entry.,\nmedia_entry_select_collection_flash_result,Der Medieneintrag wurde aus %{removed_count} Set(s) entfernt und zu %{added_count} Set(s) hinzugefügt.,Media entry removed from %{removed_count} set(s) and added to %{added_count} set(s).,\nmedia_entry_siblings_section_title,Weitere Medieneinträge im selben Set,Other media entries in the same set,\nmedia_entry_siblings_parent_set,Übergeordnetes Set:,Parent set:,\nmedia_entry_tab_main,Medieneintrag,Media entry,\nmedia_entry_tab_more_data,Alle Metadaten,All metadata,\nmedia_entry_tab_permissions,Berechtigungen,Permissions,\nmedia_entry_tab_relations,Zusammenhänge,Relations,\nmedia_entry_tab_usage_data,Nutzung,Usage,\nmedia_entry_upload_btn,Importieren,Upload,\nmedia_entry_was_disfavored,Der Medieneintrag wurde von den Favoriten entfernt.,Media entry was removed from favorites.,\nmedia_entry_was_favored,Der Medieneintrag wurde zu den Favoriten hinzugefügt.,Media entry was added to favorites.,\nmedia_entry_xmp_import_cancel,Abbrechen,Cancel,\nmedia_entry_xmp_import_flash_failed,\"Folgende Metadaten konnten nicht importiert werden: \",The following metadata could not be imported: ,\nmedia_entry_xmp_import_flash_invalid_file,Bitte eine XMP-Datei (.xmp) auswählen.,Please select an XMP file (.xmp).,\nmedia_entry_xmp_import_flash_nothing,Die XMP-Datei enthält keine importierbaren Metadaten.,The XMP file contains no importable metadata.,\nmedia_entry_xmp_import_flash_success,\"Metadaten aus XMP-Sidecar importiert: \",Metadata imported from XMP sidecar: ,\nmedia_entry_xmp_import_flash_unreadable,\"Die XMP-Datei konnte nicht gelesen werden: \",The XMP file could not be read: ,\nmedia_entry_xmp_import_hint,\"Metadaten aus einer XMP-Sidecar-Datei (.xmp) übernehmen. Nur Felder, die in der XMP-Datei einen Wert haben, werden überschrieben; alle anderen Metadaten bleiben unverändert.\",\"Import metadata from an XMP sidecar file (.xmp). Only fields that have a value in the XMP file will be overwritten; all other metadata remains unchanged.\",\nmedia_entry_xmp_import_submit,Importieren,Import,\nmedia_entry_xmp_import_title,XMP-Sidecar importieren,Import XMP sidecar,\nmedia_entry_xmp_sidecars_title,Importierte XMP-Sidecars,Imported XMP sidecars,\nmeta_data_action_delete_btn,Löschen,Delete,\nmeta_data_action_edit_btn,Bearbeiten,Edit,\nmeta_data_batch_action_remove_meta_data,Werte für alle Inhalte löschen,Delete data for all content,\nmeta_data_batch_failure,Metadaten konnten nicht aktualisiert werden.,Metadata could not be updated.,\nmeta_data_batch_hint_differences,Unterschiedliche Metadaten vorhanden,Different metadata in place.,\nmeta_data_batch_hint_differences_override,\"Achtung: Bestehende Werte werden durch Änderungen überschrieben! Wenn keine Änderungen vorgenommen werden, bleiben die verschiedenen Werte erhalten.\",\"Attention: Changes will replace exiting data. If not changes are made, data will be preserved.\",\nmeta_data_batch_hint_equal_data,Gleiche Metadaten vorhanden,Same metadata in place.,\nmeta_data_batch_hint_no_data,Noch keine Metadaten vorhanden,No metadata available yet.,\nmeta_data_batch_hint_value,Werte oder Text,Values or text,\nmeta_data_batch_item_selected,Medieneintrag selektiert,Media entry selected,\nmeta_data_batch_items_selected,Medieneinträge selektiert,Media entries selected,\nmeta_data_batch_more,weitere,More,\nmeta_data_batch_some_ignored_1,(,(,\nmeta_data_batch_some_ignored_2,\" Medieneinträge wurden ignoriert, da Sie nicht über die nötigen Berechtigungen verfügen)\",\"Media entries were ignored, because you do not have the required permissions.)\",\nmeta_data_batch_success,Metadaten wurden erfolgreich aktualisiert.,metadata have been updated successfully.,\nmeta_data_batch_summary_all_post, Medieneinträge wurden gespeichert., Media entries have been saved.,NACH der Anzahl\nmeta_data_batch_summary_all_pre,Alle ,All ,VOR der Anzahl\nmeta_data_batch_summary_missing, haben fehlende Pflichtangaben, have missing mandatory data,\nmeta_data_batch_summary_published, haben ausgefüllte Pflichtfelder, have mandatory data,\nmeta_data_batch_summary_were_published, hatten bereits ausgefüllte Pflichtfelder, already had mandatory data,\nmeta_data_batch_title_post_collections, Sets gleichzeitig editieren,Edit sets at the same time,\nmeta_data_batch_title_post_media_entries, Medieneinträge gleichzeitig bearbeiten, media entries at once,\nmeta_data_batch_title_pre,Metadaten für ,Edit metadata for ,\nmeta_data_blank_value_for_required_meta_key_post,0,0,\nmeta_data_blank_value_for_required_meta_key_pre,Kein Wert vorhanden für ,No value available for,\nmeta_data_collection_batch_summary_all_post, Sets wurden gespeichert., Sets were saved.,\nmeta_data_collection_batch_summary_all_pre,Alle ,All ,\nmeta_data_delete_confirm_msg,\"Sind Sie sicher, dass Sie diese Werte löschen wollen?\",Are you sure you want to delete these data?,\nmeta_data_edit_collection_saved,Set wurde gespeichert.,Set was saved.,\nmeta_data_edit_media_entry_published,Der Medieneintrag wurde gespeichert und alle Pflichtfelder sind ausgefüllt.,Media entry was saved and mandatory data have been entered.,\nmeta_data_edit_media_entry_saved,Der Medieneintrag wurde gespeichert.,Media entry was saved.,\nmeta_data_edit_media_entry_saved_missing,\"Der Medieneintrag wurde gespeichert, aber es wurden nicht alle Pflichtfelder ausgefüllt.\",Media entry was saved but there some mandatory data are missing.,\nmeta_data_edit_more_data,Weitere Angaben,More data,\nmeta_data_form_all_data,Alle Daten,All metadata,\nmeta_data_form_cancel,Abbrechen,Cancel,\nmeta_data_form_save,Speichern,Save,\nmeta_data_form_saving,Die Metadaten werden gerade gespeichert. Dies kann einige Zeit in Anspruch nehmen. Bitte gedulden Sie sich und schliessen Sie das Fenster nicht.,Meta data are currently being saved. This will take some time. Please be patient and do not close the browser.,\nmeta_data_form_submit_btn,Speichern,Save,\nmeta_data_header_text,Werte,Data,\nmeta_data_input_date_placeholder_duration_from,von,from,\nmeta_data_input_date_placeholder_duration_to,bis,to,\nmeta_data_input_date_placeholder_text,Freie Eingabe,Free text entry,\nmeta_data_input_date_placeholder_timestamp,wird als Text gespeichert,on,\nmeta_data_input_date_type_duration,von/bis,from/to,\nmeta_data_input_date_type_text,Freie Eingabe,Free text entry,\nmeta_data_input_date_type_timestamp,am,on,\nmeta_data_input_keywords_existing,Schlagwort ist bereits vergeben.,Keyword already assigned.,\nmeta_data_input_new_group_add,Arbeitsgruppe einfügen,Add work group,\nmeta_data_input_new_group_name,Name,Name,\nmeta_data_input_new_person_add,Person einfügen,Add person,\nmeta_data_input_new_person_first_name,Vorname,First name,\nmeta_data_input_new_person_last_name,Nachname,Last name,\nmeta_data_input_new_person_pseudonym,Pseudonym,Pseudonym,\nmeta_data_input_new_person_toggle,Neue Person oder Gruppe anlegen,Add new person or work group,\nmeta_data_input_person_save,Übernehmen,Apply,\nmeta_data_input_json_err_prefix,Eingabefehler: ,Input error: ,\nmeta_data_input_json_err_no_object,Wert ist nicht vom Typ 'Object'!,Value is not an 'Object'!,\nmeta_data_meta_key_documentation_url,> Online-Hilfe,click link for details,\nmeta_data_meta_key_label,Schlüssel,Key,\nmeta_data_person_has_namesakes,Mehrere Einträge mit diesem Wert möglich,Multiple entries with this value possible,\nmeta_data_role_add_another_btn,Weitere Funktion hinzufügen,Add another function,\nmeta_data_role_add_btn,Funktion hinzufügen,Add a function,\nmeta_data_role_add_heading,Funktion hinzufügen zu ,Add a function to,\nmeta_data_role_choose_label,Wählen Sie eine Funktion aus der Liste,Choose a function from the list,\nmeta_data_extensible_role_choose_label,Wählen Sie eine Funktion aus der Liste oder ergänzen Sie die Liste mit der gewünschten Funktion. Mit Enter die Eingabe abschliessen.,Choose a function from the list or enter the function and press Enter,\nmeta_data_role_edit_btn,Funktion bearbeiten,Edit function,\nmeta_data_role_edit_heading,Funktion bearbeiten,Edit the function of,\nmeta_data_role_remove_btn,Funktion entfernen,Remove function,\nmeta_data_type_label,Typ,Type,\nmeta_data_value_label,Wert,Data,\nmeta_datum_media_entry_label_id,Ressourcen-ID:,Resource ID:,\nmeta_datum_media_entry_label_string,Zusatztext:,additional text:,\nmeta_datum_media_entry_err_uuid_invalid,Ungültige UUID!,Invalid UUID!,\nmeta_datum_media_entry_value_unauthorized,Hinweis: Sie haben keinen Zugriff auf diese Ressource!,Notice: You do not have access to this resource!,\nmeta_datum_media_entry_value_not_found,Hinweis: Diese Ressource konnte nicht (mehr) gefunden werden!,Notice: This resource could not be found (anymore)!,\nmeta_key_order_alphabetical,a-z,a-z,\nmeta_key_order_alphabetical_hint,Die Schlagworte dieses Metadatenfeldes sind alphabetisch sortiert.,The keywords of this metakey are sorted alphabetically.,\nmeta_key_order_custom,redaktionell,editorial,\nmeta_key_order_custom_hint,Die Schlagworte dieses Metadatenfeldes sind redaktionell sortiert.,The keywords of this metakey are sorted editorially.,\nno_content_fallback,Keine Inhalte vorhanden.,No items available.,\nno_groups_fallback,Keine Arbeitsgruppen vorhanden.,No work groups available.,\nno_keywords_fallback,Keine Schlagworte vorhanden.,No keywords available.,\nno_relations_title,Es wurden keine Zusammenhänge gefunden.,No relations found.,\nnotifications_title_transfer_responsibility,Verantwortlichkeit übertragen,Transfer responsibility,\nnotifications_message_transfer_responsibility,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{user} an Sie übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{user} to you.\",\nnotifications_message_transfer_responsibility_via_delegation,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{user} an %{viaDelegation} übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{user} to %{viaDelegation}.\",\nnotifications_message_transfer_responsibility_by_user,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{sourceDelegation} durch %{actingUser} an Sie übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{sourceDelegation} by %{actingUser} to you.\",\nnotifications_message_transfer_responsibility_via_delegation_by_user,\"Verantwortlichkeit für %{resourceType} %{resource} wurde von %{sourceDelegation} durch %{actingUser} an %{viaDelegation} übertragen.\",\"The responsibility for %{resourceType} %{resource} was transferred from %{sourceDelegation} by %{actingUser} to %{viaDelegation}.\",\nnotifications_media_entry,Medieneintrag,media entry,\nnotifications_collection,Set,set,\nnotifications_acknowledge_all,Alle Notifikationen löschen,Delete all notifications,\nnotifications_really_acknowledge_all,Wirklich alle löschen?,Really delete all?,\nnotifications_acknowledge,Löschen,Delete,\nnotifications_acknowledge_date_tooltip,Alle Notifikationen vom %{date} löschen,Delete all notifications of %{date},\nnotifications_no_notifications,Keine Einträge vorhanden,No entries present,\nnotifications_section_expand,Alle anzeigen,Show all,\nnotifications_section_collapse,Anzeige reduzieren,Reduce,\nnotifications_section_show_more,Weitere Einträge anzeigen,Show more,\npagination_nav_loadnext,Mehr laden,Load more,\npagination_nav_nextloading,Mehr Inhalte werden geladen.,More items are being loaded.,\npagination_nav_nextpage,Nächste Seite,Next page,Wo: Manuelle Paginierung (ohne Javascript-Auto-Nachladen)\npagination_nav_prevpage,Vorangehende Seite,Previous page,Wo: Manuelle Paginierung (ohne Javascript-Auto-Nachladen)\npagination_nav_thispage,Diese Seite,This page,Wo: Manuelle Paginierung (ohne Javascript-Auto-Nachladen)\npagination_prefix,Seite ,Page ,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npagination_infix, von , of ,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npagination_postfix,,,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npagination_selection_label,Seite auswählen,Select page,Wo: Paginierung - Seitenanzeige (Zwischenbalken)\npeople_toolbar_header,Ähnliche Inhalte,Related items,\npermission_entrusted_to_api_client,Sichtbar für API-Applikationen,Visible to API clients,\npermission_entrusted_to_group,Sichtbar für Arbeitsgruppen,Visible to work groups,\npermission_entrusted_to_user,Sichtbar für Nutzer/innen,Visible to users,\npermission_name_edit_metadata,Metadaten editieren,Edit metadata,\npermission_name_edit_metadata_and_relations,Metadaten editieren & Inhalte hinzufügen,Edit metadata and add items,\npermission_name_edit_permissions,Zugriffsberechtigungen ändern,Edit permissions,\npermission_name_get_full_size,Original exportieren & in PDF blättern,Download original & browse PDF,\npermission_name_get_metadata_and_previews,Betrachten,View,\npermission_name_use,Anwenden,Execute,bezieht sich auf Vokabulare!\npermission_name_view,Betrachten,View,bezieht sich auf Vokabulare!\npermission_overridden_by_public,(überschrieben durch die öffentlichen Berechtigungen),(overruled by public permissions),\npermission_subject_name_public,Internet,Internet,\npermission_subject_title_apiapps,API-Applikationen,API clients,\npermission_subject_title_groups,Gruppen,Groups,\npermission_subject_title_public,Öffentlichkeit,Public,\npermission_subject_title_users,Nutzer/innen,Users,\npermission_subject_title_users_or_delegations,Nutzer/innen / Verantwortungs-Gruppen,Users / Responsibility Groups,\npermissions_batch_success,Berechtigungen wurden erfolgreich aktualisiert.,Permissions have been updated succesfully.,\npermissions_batch_title_post, Inhalten., Items.,\npermissions_batch_title_pre,Berechtigungen ändern von ,Edit permissions of ,\npermissions_overview_yours_msg_end,\", haben gegenwärtig als Nutzer/in oder als Mitglied einer Verantwortungs-Gruppe oder Arbeitsgruppe folgende Berechtigungen:\",\", currently have the following permissions (either directly or as a member of a\nresponsibility group or as a member of a work group):\",\npermissions_overview_yours_msg_start,\"Sie, \",\"You, \",\npermissions_overview_yours_title,Ihre Berechtigungen,Your permissions,\npermissions_responsibility_title,Verantwortlichkeit,Responsibility,\npermissions_responsible_user_and_responsibility_group_title,Verantwortliche/r Nutzer/in / Verantwortungs-Gruppe,Responsible user / Responsibility group,\npermissions_responsible_user_and_responsibility_group_msg,Der/die verantwortliche/r Nutzer/in hat alle Berechtigungen zu den ausgewählten Inhalten und kann diese auch löschen.,The responsible user / responsibility group has all permissions for the selected content and can also delete it.,\npermissions_responsible_delegation_title,Verantwortungs-Gruppe,Responsibility group,\npermissions_responsible_user_title,Verantwortliche Person,Responsible user,\npermissions_table_cancel_btn,Abbrechen,Cancel,\npermissions_table_edit_btn,Bearbeiten,Edit,\npermissions_table_remove_subject_btn,Berechtigung entfernen,Remove permission,\npermissions_table_save_btn,Speichern,Save,\npermissions_table_title,Zugriffsberechtigungen,Permissions,\npermissions_transfer_responsibility_link,Verantwortlichkeit übertragen,Transfer responsibility,\nperson_edit_add_uri_btn,URI hinzufügen,Add URL,\nperson_edit_cancel_btn,Abbrechen,Cancel,\nperson_edit_editing_header,Bearbeiten,editing,\nperson_show_external_uris,Links,Links,\nperson_edit_preview,Vorschau,Preview,\nperson_edit_save_btn,Speichern,Save,\nperson_edit_name_readonly_hint,\"Hinweis: Der eigene Name kann nicht geändert werden. Bitte wenden sie sich an den Support.\",\"Notice: Your own name can not be changed .Please contact the support.\"\nperson_show_description,Kurzbiographie,Short biography,\nperson_show_edit_btn,Seite bearbeiten,Edit Page,\nperson_show_external_uris,Links,Links,\nperson_show_external_uris_autority_control,Verzeichnis(se),Register,\nperson_show_first_name,Vorname,First name,\nperson_show_last_name,Nachname,Last name,\nperson_show_only_name,Name,Name,\nperson_show_pseudonym,Pseudonym,Pseudonym,\npicture_alt_fallback,(unbekannt),(unkown),\npicture_alt_prefix,Bild: ,Picture:,Prefix für Titel von Bildern (hover-titel/Screenreader)\nrelations_parents_title,Übergeordnete Sets,Parents,\nrelations_siblings_title,Benachbarte Sets,Siblings,\nrelations_title,Zusammenhänge,Relations,\nrelease_source_history,Source History,Source History,\nrelease_info,Release Info,Release info,\nrelease_local_git_version,Lokale Git Version,Local Git version,\nresource_action_collection_create,Set erstellen,Create set,\nresource_action_collection_destroy,Set löschen,Delete set,\nresource_action_collection_disfavor,Aus Favoriten entfernen,Remove from favorites,\nresource_action_collection_edit_cover,Titelbild festlegen,Define set cover,\nresource_action_collection_edit_custom_urls,Sprechende Adressen verwalten,Manage comprehensible address,\nresource_action_collection_edit_highlight,Inhalte hervorheben,Highlight items,\nresource_action_collection_edit_metadata,Metadaten editieren,Edit metadata,\nresource_action_collection_favor,Zu Favoriten hinzufügen,Add to favorites,\nresource_action_collection_select_collection,Zu Set hinzufügen/entfernen,Add to/remove from set,\nresource_action_collection_share,Set teilen,Share set,\nresource_action_media_entry_destroy,Medieneintrag löschen,Delete media entry,\nresource_action_media_entry_disfavor,Aus Favoriten entfernen,Remove from favorites,\nresource_action_media_entry_edit_custom_urls,Sprechende Adressen verwalten,Manage comprehensible address,\nresource_action_media_entry_edit_metadata,Metadaten editieren,Edit metadata,\nresource_action_media_entry_export,Medieneintrag exportieren,Export media entry,\nresource_action_media_entry_favor,Zu Favoriten hinzufügen,Add to favorites,\nresource_action_media_entry_manage_confidential_links,Vertrauliche Links verwalten,Manage Confidential Links,\nresource_action_media_entry_select_collection,Zu Sets hinzufügen / Aus Sets entfernen,Add to/remove from set,\nresource_action_media_entry_share,Medieneintrag teilen,Share media entry,\nresource_action_media_entry_update_file,Medieneintrag ersetzen,Replace media entry,\nresource_action_media_entry_xmp_import,XMP-Sidecar importieren,Import XMP sidecar,\nresource_action_more_actions,Weitere Aktionen,Further actions,\nresource_action_show_in_admin,Zeige im Admin-Interface,Show in Admin Interface,\nresource_ask_delete_cancel,Abbrechen,Cancel,\nresource_ask_delete_ok,Löschen,Delete,\nresource_ask_delete_question_post,?,?,\nresource_meta_data_copyright_notice,Rechte am geistigen Eigentum,Copyright notice,\nresource_meta_data_date,Datierung,Date,\nresource_meta_data_description,Beschreibung,Description,\nresource_meta_data_document_type,Dokumenttyp,Type of document,\nresource_meta_data_fallback,Es sind keine Metadaten zu diesem Kontext bereitgestellt.,There are no metadata related to this context.,\nresource_meta_data_has_validation_errors,Es gibt fehlerhafte Eingabefelder.,There are erroneously entry fields.,\"Wo: Meldung wenn Metadaten fehlerhaft, z.B. fehlendes Pflichtfeld\"\nresource_meta_data_keywords,Schlagworte,Keywords,\nresource_meta_data_resource_type,Medientyp,Media type,\nresource_meta_data_responsible,Verantwortliche/r Nutzer/in,Responsible user,\nresource_meta_data_saved_filter,Gespeicherter Filter,Saved filter,\nresource_meta_data_title,Titel,Title,\nresource_select_collection_cancel,Abbrechen,Cancel,\nresource_select_collection_clear,Löschen,Clear,\nresource_select_collection_has_more,Es gibt noch weitere Resultate. Bitte Suche verfeinern.,There are more results. Please refine the search.,\nresource_select_collection_hint_more,Es wurden noch weitere Sets gefunden. Bitte verfeinern Sie Ihre Suche.,Additional sets were found. Please refine your search.,\nresource_select_collection_new,Neue,New,\nresource_select_collection_non_assigned,Inhalt ist noch keinem Set zugewiesen.,Item is not yet related to any set.,\nresource_select_collection_non_found,Zu dieser Suche wurde kein Set gefunden.,No set was found.,\nresource_select_collection_save,Speichern,Save,\nresource_select_collection_search,Suchen,Search,\nresource_select_collection_search_placeholder,Suche,Search,\nresource_select_collection_title,Zu Set hinzufügen/entfernen,Add to/remove from set,\nresource_thumbnail_contents,Inhalte,Items,\nresource_thumbnail_sets,Sets,Sets,\nresources_box_batch_actions_addalltoclipboard_1,Alle ,Add all ,\nresources_box_batch_actions_addalltoclipboard_2, zur Stapelverarbeitung hinzufügen, to batch processing,\nresources_box_batch_actions_addselectedtoclipboard,Ausgewählte zur Stapelverarbeitung hinzufügen,Add selected to batch processing,\nresources_box_batch_actions_addtoset,Ausgewählte zu Set hinzufügen,Add selected to set,\nresources_box_batch_actions_clear_clipboard,Stapelverarbeitung leeren,Empty batch processing,\nresources_box_batch_actions_delete,Ausgewählte löschen,Delete selected,\nresources_box_batch_actions_edit,Metadaten von Medieneinträgen editieren,Edit metadata for media entries,\nresources_box_batch_actions_edit_title,Titel von Medieneinträgen editieren,Edit titles of media entries,\nresources_box_batch_actions_edit_all_collections,Metadaten von allen Sets editieren,Edit metadata of all sets at once,\nresources_box_batch_actions_edit_all_media_entries,Metadaten von allen Medieneinträgen editieren,Edit metadata of all media entries at once,\nresources_box_batch_actions_edit_sets,Metadaten von Sets editieren,Edit metadata of sets,\nresources_box_batch_actions_managepermissions,Berechtigungen von Medieneinträgen editieren,Edit permissions for media entries,\nresources_box_batch_actions_menu_title,Aktionen,Actions,\nresources_box_batch_actions_removefromclipboard,Ausgewählte aus der Stapelverarbeitung entfernen,Remove selected from batch processing,\nresources_box_batch_actions_removefromset,Aus Set entfernen,Remove from set,\nresources_box_batch_actions_sets_managepermissions,Berechtigungen von Sets editieren,Edit permissions for sets,\nresources_box_batch_actions_transfer_responsibility_entries,Verantwortlichkeit von Medieneinträgen übertragen,Transfer responsibility of media entries,\nresources_box_batch_actions_transfer_responsibility_sets,Verantwortlichkeit von Sets übertragen,Transfer responsibility of sets,\nresources_box_deselect_all,Alle abwählen,Deselect all,\nresources_box_filter,Filtern,Filter,\nresources_box_filters_note_post,\"aus, um weitere Filterkriterien anwenden zu können.\",\"in the Action bar to see more filter options.\",\nresources_box_filters_note_pre,Wählen Sie in der Aktionsleiste,Please select,\nresources_box_filters_note_or,oder,or,\nresources_box_new_search,Neue Suche,New search,\nresources_box_no_content,Keine Inhalte verfügbar,No items available.,\nresources_box_no_content_but_sets_1,Es gibt keine Medieneinträge für diese Suche. Es wurden aber ,There are no media entries related to this search process. But ,\nresources_box_no_content_but_sets_2,Sets,sets,\nresources_box_no_content_but_sets_3, gefunden., have been found.,\nresources_box_reset_filter,Filter zurücksetzen,Reset filter,\nresources_box_select_all,Alle auswählen,Select all,\nresources_box_selection_limit_ok,Ok,Ok,\nresources_box_selection_limit_page_1,\"Die Seite kann nicht selektiert werden, da sonst die maximale Anzahl von \",This page cannot be selected because otherwise the maximum number of,\nresources_box_selection_limit_page_2, ausgewählten Inhalten überstiegen würde., pages would be exceeded.,\nresources_box_selection_limit_single_1,\"Der Inhalt kann nicht selektiert werden, da sonst die maximale Anzahl von \",\"This item can not be selected, because otherwise the maximum number of\",\nresources_box_selection_limit_single_2, ausgewählten Inhalten überstiegen würde.,selected items would be exceeded.,\nresources_box_selection_remove_selection,Auswahl entfernen,Remove selection,\nresources_box_selection_select,Auswählen,Select,\nresources_box_title_count_post,Inhalte,Items,\nresources_box_info_header_no_system_groups,In dieser Auflistung werden %{system_groups_name} nicht berücksichtigt.,%{system_groups_name} are not taken into account.,\nresources_box_info_header_system_groups_name,Systemgruppen,System groups,\nresources_section_show_all,Alle anzeigen →,Show all →,\nresources_type_all,Alle,All,\nresponsibility_groups,Verantwortungs-Gruppen,Responsibility groups,\nsearch_btn_search,Suchen,Search,\nsearch_filename,Filename,File name,\nsearch_full_text,Volltext,Full text,\nsection_title_collections,Meine Sets,My sets,\nsection_title_groups,Meine Gruppen,My groups,\nsection_title_keywords,Meine Schlagworte,My keywords,\nsection_title_media_entries,Meine Medieneinträge,My media entries,\nsection_title_tokens,Meine Tokens,My tokens,\nsession_expiring_soon,Sie werden in weniger als %{minutes} Minuten ausgeloggt. Speichern Sie Ihre Eingaben und melden sich neu an.,You will be logged out in less than %{minutes} minutes. Save your input and log in again.\nshare_back_to_collection,Zurück zum Set,Back to the set,\nshare_back_to_media_entry,Zurück zum Medieneintrag,Back to the media entry,\nshare_close,Schliessen,Close,\nshare_custom_url_hint_collection,\"Falls eine «sprechende Adresse» definiert wurde und Sie diese nutzen möchten (z.B. …/annas-neueste-arbeiten), dann verwenden Sie folgende URL:\",\"If a \"comprehensible address\" has been defined and you would like to use it (e.g., …/latest-works-by-anna), use the following URL:\",\nshare_custom_url_hint_media_entry,\"Falls eine «sprechende Adresse» definiert wurde und Sie diese nutzen möchten (z.B. …/annas-neueste-arbeit), dann verwenden Sie folgende URL:\",\"If a \"comprehensible address\" has been defined and you would like to use it (e.g., …/latest-work-by-anna), use the following URL:\",\nshare_custom_url_none_available,Es ist keine sprechende Adresse angelegt.,No comprehensible address has been defined.,\nshare_custom_url_subtitle,Sprechende Adresse teilen,Share comprehensible address,\nshare_embed_hint_iframe,\"Falls dies von Ihrem gewünschen System nicht unterstützt wird, kopieren Sie den nachfolgenden iFrame-Code und fügen diesen als HTML-Element in das gewünschte System ein.\",\"If your desired system does not support this, copy the following iFrame code and paste it into the desired system as an HTML element.\",\nshare_embed_hint_iframe_code,\"IFrame-Code\",\"IFrame Code\",\nshare_embed_hint_oembed,\"Viele Content Management Systeme lassen einfaches Einbetten von Inhalten via oEmbed zu. Dazu kopieren Sie die URL oben und fügen sie in ein Inhaltselement ein.\",\"Many content management systems allow easy embedding of content via oEmbed. To do so, copy the URL above and paste it into a content element.\",\nshare_embed_hint_subtitle,\"Medieneintrag einbetten\",\"Embed Media Entry\",\nshare_title_collection,Set teilen,Share set,\nshare_title_media_entry,Medieneintrag teilen,Share media entry,\nshare_uuid_url_hint_collection,\"Möchten Sie dieses Set teilen? Verwenden Sie dazu folgende URL.\",\"Would you like to share this set? Use the following URL.\",\nshare_uuid_url_hint_exporter,Auch für den Export mit dem Madek-Exporter wird diese URL benötigt.,This URL is also required for exporting with the Madek exporter.,\nshare_uuid_url_hint_media_entry,\"Möchten Sie diesen Medieneintrag teilen? Verwenden Sie dazu folgende URL.\",\"Would you like to share this media entry? Use the following URL.\",\nshare_uuid_url_subtitle,URL teilen,Share URL,\n\n\nsettings_notifications_title,Notifikationen,Notifications,\nsettings_notifications_info1,Notifikationen werden unter %{notifications} aufgeführt und optional per E-Mail verschickt.,Notifications are listed under %{notifications} and optionally sent via email.,\nsettings_notifications_info2,Notifikationen werden nach 6 Monaten gelöscht,Notifications will be removed after 6 months,\nsettings_notifications_info3,Die Einstellungen für die E-Mail-Notifikationen finden Sie nachstehend:,Choose your settings for e-mail notifications below:,\nsettings_notifications_email_label,An folgende E-Mail-Adresse bekommen Sie Notifikationen zugestellt:,Notifications will be sent to the following e-mail address:,\nsettings_notifications_locale_label,Die E-Mails werden in folgender Sprache verschickt:,You will receive emails in,\nsettings_notifications_locale_de,Deutsch,German,\nsettings_notifications_locale_en,Englisch,English,\nsettings_notifications_title_transfer_responsibility,Verantwortlichkeit übertragen,Transfer responsibility,\nsettings_notifications_title_weather_report,Wetterbericht,Weather report,\nsettings_notifications_email_frequency_label,In welcher Häufigkeit möchten Sie E-Mails erhalten?,Frequency of email notification:,\nsettings_notifications_email_frequency_immediately,sofort,immediately,\nsettings_notifications_email_frequency_daily,täglich (Zusammenfassung),daily (digest),\nsettings_notifications_email_frequency_weekly,wöchentlich (Zusammenfassung),weekly (digest),\nsettings_notifications_email_frequency_never,keine,none,\nsettings_advanced_functions_title,Erweiterte Funktionen,Advanced functions,\nsettings_show_all_data_tab_in_edit_mode_label,Reiter «Alle Daten» im Bearbeitungsmodus einblenden,Show the «All metadata» Tab in edit mode,\nsettings_save_changes,Einstellungen speichern,Save settings,\nsettings_saved_changes,Einstellungen wurden gespeichert,Settings have been saved,\nsitemap_activities,Aktivitäten,Activities,\nsitemap_notifications,Notifikationen,Notifications,\nsitemap_api,API,API,\nsitemap_clipboard,Stapelverarbeitung,Batch processing,\nsitemap_collections,Sets,Sets,\nsitemap_entries,Medieneinträge,Media entries,\nsitemap_explore,Erkunden,Explore,\nsitemap_filter_sets,Filtersets,Filter sets,\nsitemap_help,Hilfe,Support,\nsitemap_media_entries,Medieneinträge,Media entries,\nsitemap_metakey,Metakey,Metakey,\nsitemap_metakey_id,Metakey-ID,Metakey ID,\nsitemap_my_archive,Mein Archiv,My archive,\nsitemap_my_clipboard,Stapelverarbeitung,Batch processing,\nsitemap_my_content_collections,Sets,Sets,\nsitemap_my_content_media_entries,Medieneinträge,Media entries,\nsitemap_my_delegated_collections,Sets in gemeinsamer Verantwortung,Sets with joint responsibility,\nsitemap_my_delegated_media_entries,Medieneinträge in gemeinsamer Verantwortung,Media entries with joint responsibility,\nsitemap_my_entrusted_collections,Mir anvertraute Sets,My entrusted sets,\nsitemap_my_entrusted_filter_sets,Mir anvertraute Filtersets,My entrusted filter sets,\nsitemap_my_entrusted_media_entries,Mir anvertraute Medieneinträge,My entrusted media entries,\nsitemap_my_favorite_collections,Favoriten-Sets,Favorite sets,\nsitemap_my_favorite_media_entries,Favoriten-Medieneinträge,Favorite media entries,\nsitemap_my_groups,Gruppen,Groups,\nsitemap_my_latest_imports,Letzte Importe,Last imports,\nsitemap_my_unpublished,Unvollständige Medieneinträge,Incomplete media entries,\nsitemap_my_used_keywords,Schlagworte,Keywords,\nsitemap_search,Suche,Search,\nsitemap_tokens,Tokens,Tokens,\nsitemap_settings,Einstellungen,Settings,\nsitemap_vocabularies,Vokabulare,Vocabularies,\nconfidential_links_help_title,Hinweise,Hints,\nsitemap_vocabulary,Vokabular,Vocabulary,\nconfidential_links_help_text,\"Vertrauliche Links ermöglichen den direkten Zugriff auf Medieneinträge, auch wenn sie nicht öffentlich sichtbar sind.\nDiese Links ermöglichen somit auch Benutzern ohne Login einen Zugang zum Medieneintrag. Binden Sie Vertrauliche Links nicht in öffentlich zugängliche Webseiten ein, sonst werden die regulären Zugriffsberechtigungen wirkungslos.\nVertrauliche Links können nur vom Verantwortlichen eines Medieneintrags erstellt und zurückgezogen werden. Die Links können mit einem Verfallsdatum erstellt oder zeitlich unbeschränkt erstellt werden.\",\"Confidential Links can be used to enable access to Entries without making them publicly visible.\nThese Links therefore also make it possible to share Entries with Users that don't have a login. Please do not share or embed Confidential Links onto publicly accessible websites, because it would render the regular permission settings useless.\nConfidential Links can only be created by the responsible user of an Entry. They can be manually revoked at any time, and optionally be set to expire automatically after a set day.\",\nconfidential_links_header,Vertrauliche Links,Confidential Links,\nconfidential_links_title_pre,Vertrauliche Links für ,Confidential Links for ,\nconfidential_links_title_post,Zurück zum Set,Back to the set,\nconfidential_links_back_to_media_entry,Zurück zum Medieneintrag,Back to the media entry,\nconfidential_links_create_title,Neuen Vertraulichen Link erstellen,Create a new Confidential Link,\nconfidential_links_create_description,Beschreibung,Description,\nconfidential_links_create_submit,Vertraulichen Link erstellen,Create Confidential Link,\nconfidential_links_create_set_expiration_date,Ablaufdatum einstellen,Set expiration date,\nconfidential_links_create_cancel,Abbrechen,Cancel,\nconfidential_links_created_title,Neuer Vertraulicher Link erstellt,New Confidential Link created,\nconfidential_links_created_back_btn,Zurück zu allen Vertraulichen Links,Go back to all Confidential Links,\nconfidential_links_created_notice,Vertraulicher Link erstellt!,Confidential Link was created!,\nconfidential_links_show_link_for_copy,Link zum kopieren:,Link to copy:,\nconfidential_links_show_embedcode_for_copy,Embed-Code zum kopieren:,Embed-Code to copy:,\nconfidential_links_show_embed_link,Embed-Link:,Embed-link:,\nconfidential_links_show_embed_code_iframe,HTML-Code/iframe:,HTML-code/iframe:,\nconfidential_links_list_created_hint_pre,Erstellt: ,Created: ,\nconfidential_links_list_expires_hint_pre,Ablaufdatum: ,Expiration date: ,\nconfidential_links_list_no_expiry,Nie,Never,\nconfidential_links_list_new_button,Neuen Vertraulichen Link erstellen,Add a new Confidential Link,\nconfidential_links_list_no_description,(Keine Beschreibung),(No description),\nconfidential_links_list_revoke_btn_hint,Zurückziehen,Revoke,\nconfidential_links_list_revoke_confirm,\"Sind Sie sicher, dass Sie diesen Vertraulichen Link zurückziehen wollen?\",Are you sure you want to revoke this Confidential Link?,\nconfidential_links_list_revoked_title,Abgelaufene und zurückgezogene Vertrauliche Links,Expired and revoked Confidential Links,\nconfidential_links_list_show_url,Link anzeigen,Show Link,\nconfidential_links_list_copy_url,Vertraulichen Link kopieren,Copy Confidential Link,\nconfidential_links_head_id,ID,ID,\nconfidential_links_head_name,Name,Name,\nconfidential_links_head_token,Token,Token,\nconfidential_links_head_valid_since,Erstellt am,Created at,\nconfidential_links_head_valid_until,Läuft ab,Expires at,\nconfidential_links_show_title,Vertraulicher Link,Confidential Link,\nconfidential_links_access_notice,Dieser Medieneintrag wurde über einen Vertraulichen Link aufgerufen. Die URL dieser Seite darf nur einem eingeschränkten Personenkreis zugänglich sein.,This Entry was accessed via a Confidential Link. The URL of this page shall only be made accessible to a limited group of people.,\ntransfer_responsibility_batch_success_collection_1,Sie haben für ,You have successfully transferred responsibility for ,\ntransfer_responsibility_batch_success_collection_1a, Set , set ,\ntransfer_responsibility_batch_success_collection_1b, Sets , sets ,\ntransfer_responsibility_batch_success_collection_2, die Verantwortlichkeit erfolgreich übertragen.,0,\ntransfer_responsibility_batch_success_media_entry_1,Sie haben für ,You have successfully transferred responsibility for ,\ntransfer_responsibility_batch_success_media_entry_1a, Medieneintrag , media entry,\ntransfer_responsibility_batch_success_media_entry_1b, Medieneinträge, media entries,\ntransfer_responsibility_batch_success_media_entry_2, die Verantwortlichkeit erfolgreich übertragen.,0,\ntransfer_responsibility_cancel,Abbrechen,Cancel,\ntransfer_responsibility_currently_responsible,Bisher verantwortlich,Currently responsible,\ntransfer_responsibility_to,Verantwortlichkeit übertragen auf,Transfer responsibility to,\ntransfer_responsibility_for_1_media_entry,für 1 Medieneintrag,for 1 media entry,\ntransfer_responsibility_for_n_media_entries,für %{nofResources} Medieneinträge,for %{nofResources} media entries,\ntransfer_responsibility_for_1_collection,für 1 Set,for %{nofResources} set,\ntransfer_responsibility_for_n_collections,für %{nofResources} Sets,for %{nofResources} sets,\ntransfer_responsibility_multiple_will_receive,Die bisher Verantwortlichen behalten folgende Berechtigungen:,The ones currently responsible are retaining the following permissions:,\ntransfer_responsibility_single_will_receive,%{name} behält folgende Berechtigungen:,%{name} is retaining the following permissions:,\ntransfer_responsibility_submit,Übertragen,Transfer,\ntransfer_responsibility_success_collection,Sie haben die Verantwortlichkeit für das Set erfolgreich übertragen.,You have successfully transferred responsibility for the set.,\ntransfer_responsibility_success_media_entry,Sie haben die Verantwortlichkeit für den Medieneintrag erfolgreich übertragen.,You have successfully transferred responsibility for the media entry.,\ntransfer_responsibility_title_single,Verantwortlichkeit übertragen,Transfer responsibility,\ntransfer_responsibility_title_batch,Verantwortlichkeit %{forNResources} übertragen,Transfer responsibility %{forNResources},\ntransfer_responsibility_you_will_receive,\"Sie, %{name}, behalten folgende Berechtigungen:\",\"You, %{name}, are retaining the following permissions:\",\nusage_data_created_at,Erstellt am,Created on,\nusage_data_import_at,Importiert am,Imported on,\nusage_data_import_by,Importiert durch,Imported by,\nusage_data_last_changes_empty,Es wurden noch keine Änderungen festgehalten.,No changes have been recorded yet.,\nusage_data_last_changes_title,Letzte Änderungen der Metadaten,Last change of metadata,\nusage_data_relations_children,Set enthält,Set is related to,\nusage_data_relations_parents,Übergeordnete Sets,Parent sets,\nusage_data_relations_title,Zusammenhänge,Relations,\nusage_data_responsibility_title,Verantwortlichkeit und Aktivitäten,Responsibility and activities,\nusage_data_responsible,Verantwortliche/r Nutzer/in / Verantwortungs-Gruppe,Responsible user / responsibility group,\nusage_terms_accept_btn,Nutzungsbedingungen akzeptieren,Accept usage terms,\nusage_terms_reject_btn,Ablehnen,Reject usage terms,\nuser_menu_admin_mode_toogle_off,Admin-Modus beenden,Stop admin mode,\nuser_menu_admin_mode_toogle_on,In Admin-Modus wechseln,Switch to admin mode,\nuser_menu_admin_ui,Admin-Interface öffnen,Open admin interface,\nuser_menu_login_btn,Anmelden,Log in,\nuser_menu_logout_btn,Abmelden,Log out,\nuser_menu_my_content_collections,Meine Sets,My sets,\nuser_menu_my_content_media_entries,Meine Medieneinträge,My media entries,\nuser_menu_my_favorite_collections,Favoriten - Sets,Favorites - sets,\nuser_menu_my_favorite_media_entries,Favoriten - Medieneinträge,Favorites - media entries,\nuser_menu_my_groups,Meine Gruppen,My groups,\nuser_menu_my_person,Meine Person,My person,\nuser_menu_upload,Medien importieren,Upload media,\nuser_name_deactivated,[Gelöschter User],[Deleted user],\nvocabularies_all,Alle Vokabulare,All vocabularies,\nvocabularies_contents_hint_1,Alle Inhalte mit Metadaten des Vokabulars ,All items with metadata related to the vocabulary,\nvocabularies_contents_hint_2,\". Sie sehen nur Inhalte, für die Sie berechtigt sind.\",. You can see only items you have permissions for.,\nvocabularies_keywords_hint_1,Alle im Vokabular ,All keywords contained in the vocabulary ,\nvocabularies_keywords_hint_2, enthaltenen Schlagworte und die dazugehörenden Metadatenfelder., and related meta data fields.,\nvocabularies_no_description,(Keine Beschreibung),(No description available),\nvocabularies_no_keywords,Keine Schlagworte vorhanden.,No keywords available.,\nvocabularies_no_people,Keine Personen vorhanden.,Keine Personen vorhanden.,\nvocabularies_people_hint_1,Alle im Vokabular ,Alle im Vokabular ,\nvocabularies_people_hint_2, enthaltenen Personen und die dazugehörenden Metadatenfelder., enthaltenen Personen und die dazugehörenden Metadatenfelder.,\nvocabularies_tabs_contents,Inhalte,Items,\nvocabularies_tabs_keywords,Schlagworte,Keywords,\nvocabularies_tabs_people,Personen,People,\nvocabularies_tabs_permissions,Berechtigungen,Permissions,\nvocabularies_tabs_vocabulary,Vokabular,Vocabulary,\nvocabulary_permissions_hint1,\"Für dieses Vokabular können die Berechtigungen \"\"Betrachten\"\" und \"\"Anwenden\"\" vergeben werden. Wenn Sie Mitglied einer berechtigten Arbeitsgruppe sind, können Sie weitere Personen zu dieser hinzufügen oder daraus entfernen. Bitte überlegen Sie Änderungen gut, da über Arbeitsgruppen auch weitere Berechtigungen gesteuert werden.\",\"This vocabulary can be managed with the permissions \"\"View\"\" and \"\"Execute\"\". If you are member of a work group which owns permissions, you are able to add or remove further users. Think carefully before you make changes to work groups as this may affect other permissions.\",\nvocabulary_permissions_hint2,\"Weitere Berechtigungen für Personen, Arbeitsgruppen, API-Applikationen oder die Öffentlichkeit werden durch den Administrator vergeben – bitte wenden Sie sich an den Support.\",\"Further permissions for persons, work groups, API clients or public usage are granted by the administrator. Please contact  support.\",\nvocabulary_term_info_contents,Inhalte,Items,\nvocabulary_term_info_description,Beschreibung,Description,\nvocabulary_term_info_rdfclass,Typ,Type,\nvocabulary_term_info_term,Begriff,Term,\nvocabulary_term_info_url,URL,URL,\nvocabulary_term_info_urls,URLs,URLs,\nworkgroup_link_to_contents_text,Inhalte,Items,\nworkgroup_link_to_contents_title,Inhalte dieser Arbeitsgruppe anzeigen,Show items of this work group,\nworkgroup_members_table_is_member,Mitglied?,Member?,\nworkgroup_members_table_login,Login,Login,\nworkgroup_members_table_title,Mitglieder,Members,\nmedia_entry_notice_new_versions,Für diesen Medieneintrag sind neuere Versionen vorhanden:,Newer versions are available for this media entry:,\nread_more_button,\"Mehr anzeigen\",\"Show more\",\nread_less_button,\"Weniger anzeigen\",\"Show less\",\n");
 		translations = Object.fromEntries(translationsList.map(function(item) {
 			return [item.lang, item.mapping];
 		}));
 	}));
 	//#endregion
 	//#region app/javascript/react/lib/ui.js
-	var import_dedupe$7, parseModsfromProps, parseMods, cx$40, t$6, ui_default;
+	var import_dedupe$7, parseModsfromProps, parseMods, cx$41, t$6, ui_default;
 	var init_ui = __esmMin((() => {
 		import_dedupe$7 = /* @__PURE__ */ __toESM(require_dedupe());
 		init_i18n_translate();
@@ -30679,7 +30679,7 @@ viewBox='0 0 255 255'> \
 			return [mods, className];
 		};
 		parseMods = parseModsfromProps;
-		cx$40 = import_dedupe$7.default;
+		cx$41 = import_dedupe$7.default;
 		t$6 = I18nTranslate;
 		ui_default = {
 			parseMods: parseModsfromProps,
@@ -30766,26 +30766,26 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$31.apply(null, arguments);
 	}
-	var import_react$197, Preloader$1;
+	var import_react$198, Preloader$1;
 	var init_Preloader = __esmMin((() => {
-		import_react$197 = /* @__PURE__ */ __toESM(require_react$1());
+		import_react$198 = /* @__PURE__ */ __toESM(require_react$1());
 		init_ui();
 		init_utils();
 		Preloader$1 = (props) => {
 			const restProps = omit(props, ["mods"]);
-			return /*#__PURE__*/ import_react$197.createElement("div", _extends$31({}, restProps, { className: ui_default.cx(ui_default.parseMods(props), "ui-preloader") }));
+			return /*#__PURE__*/ import_react$198.createElement("div", _extends$31({}, restProps, { className: ui_default.cx(ui_default.parseMods(props), "ui-preloader") }));
 		};
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/Modal.jsx
 	var Modal_exports = /* @__PURE__ */ __exportAll({ default: () => Modal });
-	var import_react$196, Modal;
+	var import_react$197, Modal;
 	var init_Modal = __esmMin((() => {
-		import_react$196 = /* @__PURE__ */ __toESM(require_react$1());
+		import_react$197 = /* @__PURE__ */ __toESM(require_react$1());
 		init_Preloader();
 		Modal = ({ widthInPixel, loading, children }) => {
-			const [active, setActive] = (0, import_react$196.useState)(false);
-			(0, import_react$196.useEffect)(() => {
+			const [active, setActive] = (0, import_react$197.useState)(false);
+			(0, import_react$197.useEffect)(() => {
 				setActive(true);
 				document.body.style.overflow = "hidden";
 				return () => {
@@ -30828,14 +30828,14 @@ viewBox='0 0 255 255'> \
 				modalStyle.width = widthInPixel + "px";
 				modalStyle.marginLeft = `-${widthInPixel / 2}px`;
 			} else modalStyle.width = widthInPixel + "px";
-			return /*#__PURE__*/ import_react$196.createElement("div", { style: {
+			return /*#__PURE__*/ import_react$197.createElement("div", { style: {
 				position: "absolute",
 				top: "0px",
 				bottom: "0px",
 				left: "0px",
 				right: "0px",
 				zIndex: "100000"
-			} }, /*#__PURE__*/ import_react$196.createElement("div", { className: "modal-backdrop" }), loading ? /*#__PURE__*/ import_react$196.createElement(Preloader$1, null) : /*#__PURE__*/ import_react$196.createElement("div", { style: fixedStyle }, /*#__PURE__*/ import_react$196.createElement("div", { style: staticStyle }, /*#__PURE__*/ import_react$196.createElement("div", {
+			} }, /*#__PURE__*/ import_react$197.createElement("div", { className: "modal-backdrop" }), loading ? /*#__PURE__*/ import_react$197.createElement(Preloader$1, null) : /*#__PURE__*/ import_react$197.createElement("div", { style: fixedStyle }, /*#__PURE__*/ import_react$197.createElement("div", { style: staticStyle }, /*#__PURE__*/ import_react$197.createElement("div", {
 				className: "modal",
 				style: modalStyle
 			}, children))));
@@ -30844,14 +30844,14 @@ viewBox='0 0 255 255'> \
 	//#endregion
 	//#region app/javascript/react/ui-components/AskModal.jsx
 	var AskModal_exports = /* @__PURE__ */ __exportAll({ default: () => AskModal });
-	var import_react$195, AskModal;
+	var import_react$196, AskModal;
 	var init_AskModal = __esmMin((() => {
-		import_react$195 = /* @__PURE__ */ __toESM(require_react$1());
+		import_react$196 = /* @__PURE__ */ __toESM(require_react$1());
 		init_FormButton();
 		init_Modal();
 		init_Preloader();
 		AskModal = ({ title, error, onOk, onCancel, okText, cancelText, loading, children }) => {
-			return /*#__PURE__*/ import_react$195.createElement(Modal, { widthInPixel: "400" }, /*#__PURE__*/ import_react$195.createElement("div", { className: "ui-modal-head" }, /*#__PURE__*/ import_react$195.createElement("a", {
+			return /*#__PURE__*/ import_react$196.createElement(Modal, { widthInPixel: "400" }, /*#__PURE__*/ import_react$196.createElement("div", { className: "ui-modal-head" }, /*#__PURE__*/ import_react$196.createElement("a", {
 				onClick: onCancel,
 				"aria-hidden": "true",
 				className: "ui-modal-close",
@@ -30863,15 +30863,15 @@ viewBox='0 0 255 255'> \
 					float: "right",
 					paddingTop: "5px"
 				}
-			}, /*#__PURE__*/ import_react$195.createElement("i", { className: "icon-close" })), /*#__PURE__*/ import_react$195.createElement("h3", { className: "title-l" }, title)), /*#__PURE__*/ import_react$195.createElement("div", {
+			}, /*#__PURE__*/ import_react$196.createElement("i", { className: "icon-close" })), /*#__PURE__*/ import_react$196.createElement("h3", { className: "title-l" }, title)), /*#__PURE__*/ import_react$196.createElement("div", {
 				className: "ui-modal-body",
 				style: { maxHeight: "none" }
-			}, loading && /*#__PURE__*/ import_react$195.createElement(Preloader$1, null), error && !loading && /*#__PURE__*/ import_react$195.createElement("div", { className: "ui-alerts" }, /*#__PURE__*/ import_react$195.createElement("div", { className: "error ui-alert" }, error)), !loading && children), /*#__PURE__*/ import_react$195.createElement("div", { className: "ui-modal-footer" }, /*#__PURE__*/ import_react$195.createElement("div", { className: "ui-actions" }, /*#__PURE__*/ import_react$195.createElement("a", {
+			}, loading && /*#__PURE__*/ import_react$196.createElement(Preloader$1, null), error && !loading && /*#__PURE__*/ import_react$196.createElement("div", { className: "ui-alerts" }, /*#__PURE__*/ import_react$196.createElement("div", { className: "error ui-alert" }, error)), !loading && children), /*#__PURE__*/ import_react$196.createElement("div", { className: "ui-modal-footer" }, /*#__PURE__*/ import_react$196.createElement("div", { className: "ui-actions" }, /*#__PURE__*/ import_react$196.createElement("a", {
 				onClick: onCancel,
 				"aria-hidden": "true",
 				className: "link weak",
 				"data-dismiss": "modal"
-			}, cancelText), /*#__PURE__*/ import_react$195.createElement(FormButton, {
+			}, cancelText), /*#__PURE__*/ import_react$196.createElement(FormButton, {
 				onClick: onOk,
 				text: okText
 			}))));
@@ -52067,11 +52067,11 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$30.apply(null, arguments);
 	}
-	var import_react$194, import_prop_types$56, import_classnames$34, videojs, defaultProps$5, propTypes$8, VideoJS;
+	var import_react$195, import_prop_types$57, import_classnames$35, videojs, defaultProps$5, propTypes$8, VideoJS;
 	var init_VideoJs = __esmMin((() => {
-		import_react$194 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$56 = /* @__PURE__ */ __toESM(require_prop_types());
-		import_classnames$34 = /* @__PURE__ */ __toESM(require_classnames());
+		import_react$195 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$57 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_classnames$35 = /* @__PURE__ */ __toESM(require_classnames());
 		init_lodash();
 		init_videojs_title_bar_plugin();
 		videojs = null;
@@ -52083,35 +52083,35 @@ viewBox='0 0 255 255'> \
 			onReady: () => ({})
 		};
 		propTypes$8 = {
-			options: import_prop_types$56.default.shape({
-				fluid: import_prop_types$56.default.bool,
-				width: import_prop_types$56.default.number,
-				height: import_prop_types$56.default.number,
-				ratio: import_prop_types$56.default.string,
-				controlBar: import_prop_types$56.default.shape({ children: import_prop_types$56.default.arrayOf(import_prop_types$56.default.string) })
+			options: import_prop_types$57.default.shape({
+				fluid: import_prop_types$57.default.bool,
+				width: import_prop_types$57.default.number,
+				height: import_prop_types$57.default.number,
+				ratio: import_prop_types$57.default.string,
+				controlBar: import_prop_types$57.default.shape({ children: import_prop_types$57.default.arrayOf(import_prop_types$57.default.string) })
 			}),
-			captionConf: import_prop_types$56.default.any,
-			isInternal: import_prop_types$56.default.bool,
-			mode: import_prop_types$56.default.oneOf(["audio", "video"]),
-			onReady: import_prop_types$56.default.func,
-			onMount: import_prop_types$56.default.func,
-			sources: import_prop_types$56.default.arrayOf(import_prop_types$56.default.shape({
-				key: import_prop_types$56.default.string,
-				src: import_prop_types$56.default.string,
-				type: import_prop_types$56.default.string
+			captionConf: import_prop_types$57.default.any,
+			isInternal: import_prop_types$57.default.bool,
+			mode: import_prop_types$57.default.oneOf(["audio", "video"]),
+			onReady: import_prop_types$57.default.func,
+			onMount: import_prop_types$57.default.func,
+			sources: import_prop_types$57.default.arrayOf(import_prop_types$57.default.shape({
+				key: import_prop_types$57.default.string,
+				src: import_prop_types$57.default.string,
+				type: import_prop_types$57.default.string
 			})),
-			type: import_prop_types$56.default.oneOf(["audio", "video"]),
+			type: import_prop_types$57.default.oneOf(["audio", "video"]),
 			/** e.g. "500px" */
-			width: import_prop_types$56.default.string,
+			width: import_prop_types$57.default.string,
 			/** e.g. "200px" */
-			height: import_prop_types$56.default.string,
+			height: import_prop_types$57.default.string,
 			/** URL of a poster image */
-			poster: import_prop_types$56.default.string,
-			preload: import_prop_types$56.default.string,
-			controls: import_prop_types$56.default.bool,
-			className: import_prop_types$56.default.string
+			poster: import_prop_types$57.default.string,
+			preload: import_prop_types$57.default.string,
+			controls: import_prop_types$57.default.bool,
+			className: import_prop_types$57.default.string
 		};
-		VideoJS = class extends import_react$194.Component {
+		VideoJS = class extends import_react$195.Component {
 			constructor() {
 				super();
 				this.state = { active: typeof window !== "undefined" && !!(window && window.document) };
@@ -52171,13 +52171,13 @@ viewBox='0 0 255 255'> \
 					preload,
 					controls
 				};
-				const classes = (0, import_classnames$34.default)(className, "videojs", "video-js", "video-fluid", "vjs-default-skin");
-				const playerContent = /*#__PURE__*/ import_react$194.createElement(MediaTag, _extends$30({ ref: "videojs" }, mediaProps, {
+				const classes = (0, import_classnames$35.default)(className, "videojs", "video-js", "video-fluid", "vjs-default-skin");
+				const playerContent = /*#__PURE__*/ import_react$195.createElement(MediaTag, _extends$30({ ref: "videojs" }, mediaProps, {
 					height: options.height,
 					width: options.width,
 					className: classes
-				}), sources.map((src) => /*#__PURE__*/ import_react$194.createElement("source", _extends$30({ key: src.key }, omit$1(src, "res"), { "data-resolution": src.res }))));
-				return /*#__PURE__*/ import_react$194.createElement("div", { "data-vjs-player": true }, playerContent);
+				}), sources.map((src) => /*#__PURE__*/ import_react$195.createElement("source", _extends$30({ key: src.key }, omit$1(src, "res"), { "data-resolution": src.res }))));
+				return /*#__PURE__*/ import_react$195.createElement("div", { "data-vjs-player": true }, playerContent);
 			}
 		};
 		VideoJS.propTypes = propTypes$8;
@@ -52195,10 +52195,10 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$29.apply(null, arguments);
 	}
-	var import_react$193, import_prop_types$55, VIDEOJS_OPTIONS$1, propTypes$7, AudioPlayer;
+	var import_react$194, import_prop_types$56, VIDEOJS_OPTIONS$1, propTypes$7, AudioPlayer;
 	var init_AudioPlayer = __esmMin((() => {
-		import_react$193 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$55 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$194 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$56 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_VideoJs();
 		VIDEOJS_OPTIONS$1 = {
 			height: 500,
@@ -52218,20 +52218,20 @@ viewBox='0 0 255 255'> \
 		};
 		propTypes$7 = {
 			/** Soures of different type and quality (e.g. ogg, mp3) */
-			sources: import_prop_types$55.default.arrayOf(import_prop_types$55.default.shape({
-				url: import_prop_types$55.default.string,
-				content_type: import_prop_types$55.default.string,
-				profile: import_prop_types$55.default.string
+			sources: import_prop_types$56.default.arrayOf(import_prop_types$56.default.shape({
+				url: import_prop_types$56.default.string,
+				content_type: import_prop_types$56.default.string,
+				profile: import_prop_types$56.default.string
 			})),
 			/** Options (geometry) */
-			options: import_prop_types$55.default.shape({
-				fluid: import_prop_types$55.default.bool,
-				width: import_prop_types$55.default.number,
-				height: import_prop_types$55.default.number,
-				ratio: import_prop_types$55.default.string
+			options: import_prop_types$56.default.shape({
+				fluid: import_prop_types$56.default.bool,
+				width: import_prop_types$56.default.number,
+				height: import_prop_types$56.default.number,
+				ratio: import_prop_types$56.default.string
 			})
 		};
-		AudioPlayer = class extends import_react$193.Component {
+		AudioPlayer = class extends import_react$194.Component {
 			constructor() {
 				super();
 			}
@@ -52241,10 +52241,10 @@ viewBox='0 0 255 255'> \
 					type: source.content_type,
 					key: `${source.url}${source.content_type}`
 				}));
-				return /*#__PURE__*/ import_react$193.createElement("div", { style: {
+				return /*#__PURE__*/ import_react$194.createElement("div", { style: {
 					margin: "0px",
 					padding: "0px"
-				} }, /*#__PURE__*/ import_react$193.createElement(VideoJS, _extends$29({}, props, {
+				} }, /*#__PURE__*/ import_react$194.createElement(VideoJS, _extends$29({}, props, {
 					mode: "audio",
 					className: "ui-audio-player",
 					sources: videoSources,
@@ -52269,10 +52269,10 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$28.apply(null, arguments);
 	}
-	var import_react$192, import_prop_types$54, Button$3;
+	var import_react$193, import_prop_types$55, Button$3;
 	var init_Button = __esmMin((() => {
-		import_react$192 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$54 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$193 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$55 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_ui();
 		init_utils();
 		Button$3 = (props) => {
@@ -52281,71 +52281,71 @@ viewBox='0 0 255 255'> \
 			const baseClass = className ? className : mod ? `${mod}-button` : "button";
 			const isDisabled = disabled || !(href || onClick || type);
 			const classes = ui_default.cx({ disabled: isDisabled }, ui_default.parseMods(props), baseClass);
-			if (href || onClick) return /*#__PURE__*/ import_react$192.createElement("a", _extends$28({}, cleanProps, {
+			if (href || onClick) return /*#__PURE__*/ import_react$193.createElement("a", _extends$28({}, cleanProps, {
 				href,
 				onClick,
 				className: classes
 			}), children);
-			else if (type) return /*#__PURE__*/ import_react$192.createElement("button", _extends$28({}, cleanProps, {
+			else if (type) return /*#__PURE__*/ import_react$193.createElement("button", _extends$28({}, cleanProps, {
 				type,
 				onClick,
 				className: classes
 			}), children);
-			else return /*#__PURE__*/ import_react$192.createElement("span", _extends$28({}, cleanProps, { className: classes }), children);
+			else return /*#__PURE__*/ import_react$193.createElement("span", _extends$28({}, cleanProps, { className: classes }), children);
 		};
 		Button$3.propTypes = {
-			href: import_prop_types$54.default.string,
-			type: import_prop_types$54.default.string,
-			className: import_prop_types$54.default.string,
-			style: import_prop_types$54.default.object,
-			onClick: import_prop_types$54.default.func,
-			mod: import_prop_types$54.default.oneOf(["primary", "tertiary"]),
-			disabled: import_prop_types$54.default.bool,
-			children: import_prop_types$54.default.node.isRequired
+			href: import_prop_types$55.default.string,
+			type: import_prop_types$55.default.string,
+			className: import_prop_types$55.default.string,
+			style: import_prop_types$55.default.object,
+			onClick: import_prop_types$55.default.func,
+			mod: import_prop_types$55.default.oneOf(["primary", "tertiary"]),
+			disabled: import_prop_types$55.default.bool,
+			children: import_prop_types$55.default.node.isRequired
 		};
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/propTypes.js
 	var propTypes_exports = /* @__PURE__ */ __exportAll({ default: () => propTypes_default });
-	var import_prop_types$53, propTypes_default;
+	var import_prop_types$54, propTypes_default;
 	var init_propTypes = __esmMin((() => {
-		import_prop_types$53 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_prop_types$54 = /* @__PURE__ */ __toESM(require_prop_types());
 		propTypes_default = {
-			Clickable: import_prop_types$53.default.shape({
-				name: import_prop_types$53.default.node.isRequired,
-				isActive: import_prop_types$53.default.bool,
-				href: import_prop_types$53.default.string,
-				onClick: import_prop_types$53.default.func
+			Clickable: import_prop_types$54.default.shape({
+				name: import_prop_types$54.default.node.isRequired,
+				isActive: import_prop_types$54.default.bool,
+				href: import_prop_types$54.default.string,
+				onClick: import_prop_types$54.default.func
 			}),
-			Toggleable: import_prop_types$53.default.shape({
-				isActive: import_prop_types$53.default.bool.isRequired,
-				isDirty: import_prop_types$53.default.bool,
-				active: import_prop_types$53.default.string,
-				inactive: import_prop_types$53.default.string,
-				href: import_prop_types$53.default.string,
-				onClick: import_prop_types$53.default.func
+			Toggleable: import_prop_types$54.default.shape({
+				isActive: import_prop_types$54.default.bool.isRequired,
+				isDirty: import_prop_types$54.default.bool,
+				active: import_prop_types$54.default.string,
+				inactive: import_prop_types$54.default.string,
+				href: import_prop_types$54.default.string,
+				onClick: import_prop_types$54.default.func
 			})
 		};
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/ButtonGroup.jsx
 	var ButtonGroup_exports = /* @__PURE__ */ __exportAll({ default: () => ButtonGroup });
-	var import_react$191, import_prop_types$52, ButtonGroup;
+	var import_react$192, import_prop_types$53, ButtonGroup;
 	var init_ButtonGroup = __esmMin((() => {
-		import_react$191 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$52 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$192 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$53 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_ui();
 		init_propTypes();
 		ButtonGroup = (props) => {
 			const { children } = props;
 			const classes = ui_default.cx(ui_default.parseMods(props), "button-group");
 			if (!children) return null;
-			return /*#__PURE__*/ import_react$191.createElement("div", {
+			return /*#__PURE__*/ import_react$192.createElement("div", {
 				className: classes,
 				"data-test-id": props["data-test-id"]
 			}, children);
 		};
-		ButtonGroup.proptypes = { list: import_prop_types$52.default.arrayOf(propTypes_default.Clickable) };
+		ButtonGroup.proptypes = { list: import_prop_types$53.default.arrayOf(propTypes_default.Clickable) };
 	}));
 	//#endregion
 	//#region node_modules/babel-runtime/helpers/objectWithoutProperties.js
@@ -60597,10 +60597,10 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$27.apply(null, arguments);
 	}
-	var import_react$190, import_prop_types$51, import_Overlay$1, import_moment$11, import_DayPicker$1, import_moment$12, LOCALE, lazyDate, propTypeLazyDate, DatePicker, parseDate;
+	var import_react$191, import_prop_types$52, import_Overlay$1, import_moment$11, import_DayPicker$1, import_moment$12, LOCALE, lazyDate, propTypeLazyDate, DatePicker, parseDate;
 	var init_DatePicker = __esmMin((() => {
-		import_react$190 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$51 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$191 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$52 = /* @__PURE__ */ __toESM(require_prop_types());
 		import_Overlay$1 = /* @__PURE__ */ __toESM(require_Overlay());
 		import_moment$11 = /* @__PURE__ */ __toESM(require_moment$1());
 		require_de();
@@ -60613,8 +60613,8 @@ viewBox='0 0 255 255'> \
 			const d = isDate(strOrDate) ? strOrDate : (0, import_moment$11.default)(strOrDate, "L", true).toDate();
 			if (!isNaN(d)) return d;
 		});
-		propTypeLazyDate = import_prop_types$51.default.oneOfType([import_prop_types$51.default.string, import_prop_types$51.default.instanceOf(Date)]);
-		DatePicker = class extends import_react$190.Component {
+		propTypeLazyDate = import_prop_types$52.default.oneOfType([import_prop_types$52.default.string, import_prop_types$52.default.instanceOf(Date)]);
+		DatePicker = class extends import_react$191.Component {
 			constructor(props) {
 				super(props);
 				this.state = {
@@ -60694,10 +60694,10 @@ viewBox='0 0 255 255'> \
 			}
 			render({ props, state } = this) {
 				const { id, className, placeholder, laterThan, initialDate, ...restProps } = props;
-				return /*#__PURE__*/ import_react$190.createElement("div", {
+				return /*#__PURE__*/ import_react$191.createElement("div", {
 					id: `${id}.DatePicker`,
 					className: "ui-datepicker"
-				}, /*#__PURE__*/ import_react$190.createElement("input", {
+				}, /*#__PURE__*/ import_react$191.createElement("input", {
 					type: "text",
 					className,
 					placeholder,
@@ -60708,15 +60708,15 @@ viewBox='0 0 255 255'> \
 					ref: (el) => {
 						this.inputEl = el;
 					}
-				}), /*#__PURE__*/ import_react$190.createElement(import_Overlay$1.default, {
+				}), /*#__PURE__*/ import_react$191.createElement(import_Overlay$1.default, {
 					placement: "bottom",
 					show: this.inputEl && this.state.isFocused,
 					container: this,
 					target: () => this.inputEl
-				}, /*#__PURE__*/ import_react$190.createElement("div", {
+				}, /*#__PURE__*/ import_react$191.createElement("div", {
 					className: "ui-datepicker--overlay",
 					onMouseDown: this._onPickerClick
-				}, /*#__PURE__*/ import_react$190.createElement(import_DayPicker$1.default, _extends$27({}, restProps, {
+				}, /*#__PURE__*/ import_react$191.createElement(import_DayPicker$1.default, _extends$27({}, restProps, {
 					locale: LOCALE,
 					localeUtils: import_moment$12.default,
 					onDayClick: this._onDaySelect,
@@ -60734,11 +60734,11 @@ viewBox='0 0 255 255'> \
 			}
 		};
 		DatePicker.propTypes = {
-			value: import_prop_types$51.default.string,
-			onChange: import_prop_types$51.default.func.isRequired,
-			onSelect: import_prop_types$51.default.func,
-			className: import_prop_types$51.default.string,
-			placeholder: import_prop_types$51.default.string,
+			value: import_prop_types$52.default.string,
+			onChange: import_prop_types$52.default.func.isRequired,
+			onSelect: import_prop_types$52.default.func,
+			className: import_prop_types$52.default.string,
+			placeholder: import_prop_types$52.default.string,
 			initialDate: propTypeLazyDate,
 			laterThan: propTypeLazyDate
 		};
@@ -60757,10 +60757,10 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$26.apply(null, arguments);
 	}
-	var import_react$189, import_prop_types$50, FONT_AWESOME_ICONS, Icon$4;
+	var import_react$190, import_prop_types$51, FONT_AWESOME_ICONS, Icon$4;
 	var init_Icon = __esmMin((() => {
-		import_react$189 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$50 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$190 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$51 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_ui();
 		init_utils();
 		FONT_AWESOME_ICONS = [
@@ -60772,9 +60772,9 @@ viewBox='0 0 255 255'> \
 			const { i, ...restProps } = omit(props, ["mods"]);
 			const iconClass = FONT_AWESOME_ICONS.includes(i) ? `fa fa-${i}` : `icon-${i}`;
 			const classes = ui_default.cx(ui_default.parseMods(props), iconClass);
-			return /*#__PURE__*/ import_react$189.createElement("i", _extends$26({}, restProps, { className: classes }));
+			return /*#__PURE__*/ import_react$190.createElement("i", _extends$26({}, restProps, { className: classes }));
 		};
-		Icon$4.propTypes = { i: import_prop_types$50.default.string.isRequired };
+		Icon$4.propTypes = { i: import_prop_types$51.default.string.isRequired };
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/Link.jsx
@@ -60788,10 +60788,10 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$25.apply(null, arguments);
 	}
-	var import_react$188, import_prop_types$49, Link$5;
+	var import_react$189, import_prop_types$50, Link$5;
 	var init_Link = __esmMin((() => {
-		import_react$188 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$49 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$189 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$50 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_ui();
 		init_utils();
 		Link$5 = (props) => {
@@ -60800,16 +60800,16 @@ viewBox='0 0 255 255'> \
 			const isLink = !!(href || onClick);
 			const className = ui_default.cx({ link: isLink }, ui_default.parseMods(props), "ui-link");
 			const isDisabled = !isLink ? true : disabled;
-			return /*#__PURE__*/ import_react$188.createElement("a", _extends$25({}, restProps, {
+			return /*#__PURE__*/ import_react$189.createElement("a", _extends$25({}, restProps, {
 				className,
 				disabled: isDisabled
 			}), children);
 		};
 		Link$5.propTypes = {
-			href: import_prop_types$49.default.string,
-			onClick: import_prop_types$49.default.func,
-			children: import_prop_types$49.default.node,
-			disabled: import_prop_types$49.default.bool
+			href: import_prop_types$50.default.string,
+			onClick: import_prop_types$50.default.func,
+			children: import_prop_types$50.default.node,
+			disabled: import_prop_types$50.default.bool
 		};
 	}));
 	//#endregion
@@ -62670,49 +62670,49 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$24.apply(null, arguments);
 	}
-	var import_react$187, import_prop_types$48, import_Dropdown, import_MenuItem, UIDropdown, Menu, UIMenuItem;
+	var import_react$188, import_prop_types$49, import_Dropdown, import_MenuItem, UIDropdown, Menu, UIMenuItem;
 	var init_Dropdown = __esmMin((() => {
-		import_react$187 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$48 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$188 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$49 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_ui();
 		init_Icon();
 		init_Link();
 		import_Dropdown = /* @__PURE__ */ __toESM(require_Dropdown());
 		import_MenuItem = /* @__PURE__ */ __toESM(require_MenuItem());
 		UIDropdown = ({ toggle, toggleProps, children, id, mods, testId }) => {
-			const [isClient, setIsClient] = (0, import_react$187.useState)(false);
-			(0, import_react$187.useEffect)(() => {
+			const [isClient, setIsClient] = (0, import_react$188.useState)(false);
+			(0, import_react$188.useEffect)(() => {
 				setIsClient(true);
 			}, []);
 			const fallbackStyles = () => {
-				return /*#__PURE__*/ import_react$187.createElement("style", { type: "text/css" }, `\
+				return /*#__PURE__*/ import_react$188.createElement("style", { type: "text/css" }, `\
 .ui-dropdown .dropdown-toggle { padding-bottom: 7px }
 .dropdown:hover .dropdown-menu { display: block }\
 `);
 			};
 			if (children.props.bsRole !== "menu") throw new Error("Missing or invalid Menu!");
 			const dropdownId = id || `${toggle}_menu`;
-			return /*#__PURE__*/ import_react$187.createElement(import_Dropdown.default, {
+			return /*#__PURE__*/ import_react$188.createElement(import_Dropdown.default, {
 				id: dropdownId,
 				className: ui_default.cx(mods, "ui-dropdown"),
 				"data-test-id": testId
-			}, !isClient && fallbackStyles(), /*#__PURE__*/ import_react$187.createElement(import_Dropdown.default.Toggle, _extends$24({
+			}, !isClient && fallbackStyles(), /*#__PURE__*/ import_react$188.createElement(import_Dropdown.default.Toggle, _extends$24({
 				componentClass: Link$5,
 				bsClass: "dropdown-toggle ui-drop-toggle"
-			}, toggleProps), toggle, /*#__PURE__*/ import_react$187.createElement(Icon$4, { i: "arrow-down stand-alone small" })), children);
+			}, toggleProps), toggle, /*#__PURE__*/ import_react$188.createElement(Icon$4, { i: "arrow-down stand-alone small" })), children);
 		};
 		UIDropdown.propTypes = {
-			toggle: import_prop_types$48.default.string.isRequired,
-			toggleProps: import_prop_types$48.default.object,
-			children: import_prop_types$48.default.node,
-			disabled: import_prop_types$48.default.bool,
-			startOpen: import_prop_types$48.default.bool
+			toggle: import_prop_types$49.default.string.isRequired,
+			toggleProps: import_prop_types$49.default.object,
+			children: import_prop_types$49.default.node,
+			disabled: import_prop_types$49.default.bool,
+			startOpen: import_prop_types$49.default.bool
 		};
 		UIDropdown.Menu = import_Dropdown.default.Menu;
 		UIDropdown.MenuItem = (props) => {
 			const hasLink = props.href || props.onClick;
 			const isDisabled = props.disabled !== void 0 ? props.disabled : !hasLink;
-			return /*#__PURE__*/ import_react$187.createElement(import_MenuItem.default, _extends$24({
+			return /*#__PURE__*/ import_react$188.createElement(import_MenuItem.default, _extends$24({
 				componentClass: Link$5,
 				className: "ui-drop-item",
 				disabled: isDisabled
@@ -62725,15 +62725,15 @@ viewBox='0 0 255 255'> \
 	//#endregion
 	//#region app/javascript/react/ui-components/Keyword.jsx
 	var Keyword_exports = /* @__PURE__ */ __exportAll({ default: () => Keyword });
-	var import_react$186, Keyword;
+	var import_react$187, Keyword;
 	var init_Keyword = __esmMin((() => {
-		import_react$186 = /* @__PURE__ */ __toESM(require_react$1());
+		import_react$187 = /* @__PURE__ */ __toESM(require_react$1());
 		Keyword = ({ label, count, hrefUrl }) => {
-			return /*#__PURE__*/ import_react$186.createElement("li", { className: "ui-tag-cloud-item" }, /*#__PURE__*/ import_react$186.createElement("a", {
+			return /*#__PURE__*/ import_react$187.createElement("li", { className: "ui-tag-cloud-item" }, /*#__PURE__*/ import_react$187.createElement("a", {
 				className: "ui-tag-button",
 				href: hrefUrl,
 				title: label
-			}, /*#__PURE__*/ import_react$186.createElement("i", { className: "icon-tag-mini ui-tag-icon" }), label, /*#__PURE__*/ import_react$186.createElement("small", { className: "ui-tag-counter" }, count)));
+			}, /*#__PURE__*/ import_react$187.createElement("i", { className: "icon-tag-mini ui-tag-icon" }), label, /*#__PURE__*/ import_react$187.createElement("small", { className: "ui-tag-counter" }, count)));
 		};
 	}));
 	//#endregion
@@ -62748,24 +62748,24 @@ viewBox='0 0 255 255'> \
 			return n;
 		}, _extends$23.apply(null, arguments);
 	}
-	var import_react$185, import_prop_types$47, propTypes$6, VIDEOJS_OPTIONS, sourceLabel, VideoPlayer;
+	var import_react$186, import_prop_types$48, propTypes$6, VIDEOJS_OPTIONS, sourceLabel, VideoPlayer;
 	var init_VideoPlayer = __esmMin((() => {
-		import_react$185 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$47 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$186 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$48 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_lodash();
 		init_VideoJs();
 		propTypes$6 = {
-			sources: import_prop_types$47.default.arrayOf(import_prop_types$47.default.shape({
-				url: import_prop_types$47.default.string,
-				content_type: import_prop_types$47.default.string,
-				profile: import_prop_types$47.default.string
+			sources: import_prop_types$48.default.arrayOf(import_prop_types$48.default.shape({
+				url: import_prop_types$48.default.string,
+				content_type: import_prop_types$48.default.string,
+				profile: import_prop_types$48.default.string
 			})),
 			/** Options (geometry) */
-			options: import_prop_types$47.default.shape({
-				fluid: import_prop_types$47.default.bool,
-				width: import_prop_types$47.default.number,
-				height: import_prop_types$47.default.number,
-				ratio: import_prop_types$47.default.string
+			options: import_prop_types$48.default.shape({
+				fluid: import_prop_types$48.default.bool,
+				width: import_prop_types$48.default.number,
+				height: import_prop_types$48.default.number,
+				ratio: import_prop_types$48.default.string
 			})
 		};
 		VIDEOJS_OPTIONS = { controlBar: { children: [
@@ -62783,7 +62783,7 @@ viewBox='0 0 255 255'> \
 			"fullscreenToggle"
 		] } };
 		sourceLabel = ({ profile }) => endsWith(profile, "_HD") ? "HD" : "SD";
-		VideoPlayer = class extends import_react$185.Component {
+		VideoPlayer = class extends import_react$186.Component {
 			render({ sources, options, ...props } = this.props) {
 				const videoSources = sources.map((source) => ({
 					src: source.url,
@@ -62803,7 +62803,7 @@ viewBox='0 0 255 255'> \
 					return 0;
 				});
 				const sortedSources = mp4s.concat(webms);
-				return /*#__PURE__*/ import_react$185.createElement(VideoJS, _extends$23({}, props, {
+				return /*#__PURE__*/ import_react$186.createElement(VideoJS, _extends$23({}, props, {
 					sources: sortedSources,
 					options: {
 						...VIDEOJS_OPTIONS,
@@ -62817,18 +62817,18 @@ viewBox='0 0 255 255'> \
 	//#endregion
 	//#region app/javascript/react/ui-components/MediaPlayer.jsx
 	var MediaPlayer_exports = /* @__PURE__ */ __exportAll({ default: () => MediaPlayer });
-	var import_react$184, import_prop_types$46, MediaPlayer;
+	var import_react$185, import_prop_types$47, MediaPlayer;
 	var init_MediaPlayer = __esmMin((() => {
-		import_react$184 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$46 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$185 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$47 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_utils();
 		init_i18n_translate();
 		init_AudioPlayer();
 		init_VideoPlayer();
 		MediaPlayer = ({ type, poster, sources, getUrl, ...props }) => {
-			const [active, setActive] = (0, import_react$184.useState)(false);
-			const [showHint] = (0, import_react$184.useState)(false);
-			(0, import_react$184.useEffect)(() => {
+			const [active, setActive] = (0, import_react$185.useState)(false);
+			const [showHint] = (0, import_react$185.useState)(false);
+			(0, import_react$185.useEffect)(() => {
 				setActive(true);
 			}, []);
 			const mediaProps = omit({
@@ -62838,422 +62838,26 @@ viewBox='0 0 255 255'> \
 				getUrl,
 				...props
 			}, ["originalUrl"]);
-			if (type === "audio") return /*#__PURE__*/ import_react$184.createElement("div", { style: {
+			if (type === "audio") return /*#__PURE__*/ import_react$185.createElement("div", { style: {
 				margin: "0px",
 				padding: "0px"
-			} }, /*#__PURE__*/ import_react$184.createElement(AudioPlayer, mediaProps), showHint && /*#__PURE__*/ import_react$184.createElement("p", { style: { marginTop: "40px" } }, I18nTranslate("media_entry_file_format_not_supported_1"), /*#__PURE__*/ import_react$184.createElement("a", { href: getUrl + "/export" }, I18nTranslate("media_entry_file_format_not_supported_2")), I18nTranslate("media_entry_file_format_not_supported_3")));
-			else if (!active) return /*#__PURE__*/ import_react$184.createElement("div", null, /*#__PURE__*/ import_react$184.createElement("div", { className: "no-js" }, /*#__PURE__*/ import_react$184.createElement(VideoPlayer, mediaProps)), /*#__PURE__*/ import_react$184.createElement("div", { className: "js-only" }, /*#__PURE__*/ import_react$184.createElement("img", {
+			} }, /*#__PURE__*/ import_react$185.createElement(AudioPlayer, mediaProps), showHint && /*#__PURE__*/ import_react$185.createElement("p", { style: { marginTop: "40px" } }, I18nTranslate("media_entry_file_format_not_supported_1"), /*#__PURE__*/ import_react$185.createElement("a", { href: getUrl + "/export" }, I18nTranslate("media_entry_file_format_not_supported_2")), I18nTranslate("media_entry_file_format_not_supported_3")));
+			else if (!active) return /*#__PURE__*/ import_react$185.createElement("div", null, /*#__PURE__*/ import_react$185.createElement("div", { className: "no-js" }, /*#__PURE__*/ import_react$185.createElement(VideoPlayer, mediaProps)), /*#__PURE__*/ import_react$185.createElement("div", { className: "js-only" }, /*#__PURE__*/ import_react$185.createElement("img", {
 				src: poster,
 				style: {
 					height: "100%",
 					width: "100%"
 				}
 			})));
-			else return /*#__PURE__*/ import_react$184.createElement(VideoPlayer, mediaProps);
+			else return /*#__PURE__*/ import_react$185.createElement(VideoPlayer, mediaProps);
 		};
 		MediaPlayer.propTypes = {
-			type: import_prop_types$46.default.oneOf(["audio", "video"]).isRequired,
-			sources: import_prop_types$46.default.arrayOf(import_prop_types$46.default.shape({
-				url: import_prop_types$46.default.string.isRequired,
-				content_type: import_prop_types$46.default.string.isRequired
+			type: import_prop_types$47.default.oneOf(["audio", "video"]).isRequired,
+			sources: import_prop_types$47.default.arrayOf(import_prop_types$47.default.shape({
+				url: import_prop_types$47.default.string.isRequired,
+				content_type: import_prop_types$47.default.string.isRequired
 			}).isRequired).isRequired,
-			poster: import_prop_types$46.default.string
-		};
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/SectionLabels.jsx
-	var SectionLabels_exports = /* @__PURE__ */ __exportAll({ default: () => SectionLabels });
-	function SectionLabels({ items = [] }) {
-		return /*#__PURE__*/ import_react$183.createElement("div", {
-			className: "section-labels",
-			"data-test-id": "section-labels"
-		}, items.map((item, index) => {
-			const El = item.href ? "a" : "div";
-			return /*#__PURE__*/ import_react$183.createElement(El, {
-				key: index,
-				href: item.href,
-				className: "section-labels__item",
-				style: {
-					backgroundColor: item.color,
-					left: `${index * 28}px`
-				}
-			}, item.label);
-		}));
-	}
-	var import_react$183;
-	var init_SectionLabels = __esmMin((() => {
-		import_react$183 = /* @__PURE__ */ __toESM(require_react$1());
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/PageHeader.jsx
-	var PageHeader_exports = /* @__PURE__ */ __exportAll({ default: () => PageHeader });
-	var import_react$182, import_prop_types$45, import_classnames$33, PageHeader;
-	var init_PageHeader = __esmMin((() => {
-		import_react$182 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$45 = /* @__PURE__ */ __toESM(require_prop_types());
-		import_classnames$33 = /* @__PURE__ */ __toESM(require_classnames());
-		init_SectionLabels();
-		PageHeader = ({ icon, fa, title, actions, banner, sectionLabels }) => {
-			return /*#__PURE__*/ import_react$182.createElement("div", null, sectionLabels && /*#__PURE__*/ import_react$182.createElement(SectionLabels, { items: sectionLabels }), banner, /*#__PURE__*/ import_react$182.createElement("div", { className: "ui-body-title" }, /*#__PURE__*/ import_react$182.createElement("div", { className: "ui-body-title-label" }, /*#__PURE__*/ import_react$182.createElement("h1", { className: "title-xl" }, !!icon && /*#__PURE__*/ import_react$182.createElement("span", null, /*#__PURE__*/ import_react$182.createElement("i", { className: "icon-" + icon }), " "), !!fa && /*#__PURE__*/ import_react$182.createElement("span", null, /*#__PURE__*/ import_react$182.createElement("span", { className: (0, import_classnames$33.default)("fa fa-share", "title-xl") }), " "), title)), !!actions && /*#__PURE__*/ import_react$182.createElement("div", { className: "ui-body-title-actions" }, /*#__PURE__*/ import_react$182.createElement("span", { data: "spacer-gif" }, "\xA0"), actions)));
-		};
-		PageHeader.propTypes = {
-			title: import_prop_types$45.default.string.isRequired,
-			children: import_prop_types$45.default.node,
-			icon: import_prop_types$45.default.string
-		};
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/Picture.jsx
-	var Picture_exports = /* @__PURE__ */ __exportAll({ default: () => Picture });
-	function _extends$22() {
-		return _extends$22 = Object.assign ? Object.assign.bind() : function(n) {
-			for (var e = 1; e < arguments.length; e++) {
-				var t = arguments[e];
-				for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-			}
-			return n;
-		}, _extends$22.apply(null, arguments);
-	}
-	var import_react$181, import_prop_types$44, Picture;
-	var init_Picture = __esmMin((() => {
-		import_react$181 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$44 = /* @__PURE__ */ __toESM(require_prop_types());
-		init_ui();
-		init_i18n_translate();
-		init_utils();
-		Picture = (props) => {
-			const { title, alt, className, mods } = props;
-			const restProps = omit(props, ["mods"]);
-			const classes = ui_default.cx(className, mods, "ui_picture");
-			const titleTxt = title || alt || I18nTranslate("picture_alt_fallback");
-			const altTxt = `${I18nTranslate("picture_alt_prefix")} ${titleTxt}`;
-			return /*#__PURE__*/ import_react$181.createElement("img", _extends$22({}, restProps, {
-				className: classes,
-				title: titleTxt,
-				alt: altTxt
-			}));
-		};
-		Picture.propTypes = {
-			src: import_prop_types$44.default.string.isRequired,
-			title: import_prop_types$44.default.string,
-			alt: import_prop_types$44.default.string
-		};
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/ResourceIcon.jsx
-	var ResourceIcon_exports = /* @__PURE__ */ __exportAll({ default: () => ResourceIcon });
-	var import_react$180, import_prop_types$43, import_classnames$32, ResourceIcon;
-	var init_ResourceIcon = __esmMin((() => {
-		import_react$180 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$43 = /* @__PURE__ */ __toESM(require_prop_types());
-		init_Icon();
-		import_classnames$32 = /* @__PURE__ */ __toESM(require_classnames());
-		ResourceIcon = ({ type, mediaType, thumbnail, tiles, flyout, overrideClasses }) => {
-			const mediaTypeIconMapping = (mediaType) => {
-				const map = {
-					image: "fa fa-file-image-o",
-					audio: "fa fa-file-audio-o",
-					video: "fa fa-file-video-o",
-					document: "fa fa-file-o",
-					other: "fa fa-file-o"
-				};
-				return map[mediaType] || map["other"];
-			};
-			let style = {};
-			if (thumbnail) style = {};
-			else if (tiles) style = {
-				padding: "64px 0px",
-				fontSize: "104px",
-				color: "#9a9a9a",
-				textAlign: "center",
-				backgroundColor: "#fff"
-			};
-			else if (flyout) style = {
-				fontSize: "26px",
-				padding: "26px",
-				textAlign: "center",
-				display: "inline-block"
-			};
-			else style = {
-				fontSize: "104px",
-				padding: "64px",
-				color: "#9a9a9a"
-			};
-			if (type === "MediaEntry") {
-				const mediaTypeIcon = mediaTypeIconMapping(mediaType);
-				return /*#__PURE__*/ import_react$180.createElement("i", {
-					className: (0, import_classnames$32.default)("ui_media-type-icon", mediaTypeIcon, overrideClasses),
-					style
-				});
-			} else if (type === "Collection") return /*#__PURE__*/ import_react$180.createElement(Icon$4, {
-				i: "set",
-				mods: (0, import_classnames$32.default)("ui_media-type-icon", overrideClasses),
-				style
-			});
-			else return /*#__PURE__*/ import_react$180.createElement(Icon$4, {
-				i: "bang",
-				mods: (0, import_classnames$32.default)("ui_media-type-icon", overrideClasses),
-				style
-			});
-		};
-		ResourceIcon.propTypes = {
-			type: import_prop_types$43.default.oneOf(["MediaEntry", "Collection"]).isRequired,
-			mediaType: import_prop_types$43.default.string
-		};
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/SubSection.jsx
-	var SubSection_exports = /* @__PURE__ */ __exportAll({ default: () => SubSection });
-	function _extends$21() {
-		return _extends$21 = Object.assign ? Object.assign.bind() : function(n) {
-			for (var e = 1; e < arguments.length; e++) {
-				var t = arguments[e];
-				for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-			}
-			return n;
-		}, _extends$21.apply(null, arguments);
-	}
-	function splitTitleFromContent(children) {
-		const { titles, content } = import_react$179.Children.toArray(children).reduce((res, child) => {
-			if (child.type === SubSection.Title) res.titles.push(child);
-			else res.content.push(child);
-			return res;
-		}, {
-			titles: [],
-			content: []
-		});
-		if (titles.length > 1) throw new Error("Given too many titles!");
-		return {
-			title: titles[0],
-			content
-		};
-	}
-	var import_react$179, SubSection, SubSectionTitle;
-	var init_SubSection = __esmMin((() => {
-		import_react$179 = /* @__PURE__ */ __toESM(require_react$1());
-		SubSection = class extends import_react$179.Component {
-			constructor(props) {
-				super(props);
-				this.toggleOpen = this.toggleOpen.bind(this);
-			}
-			toggleOpen(event) {
-				if (this.props.isBlocked) event.preventDefault();
-			}
-			render({ children, startOpen } = this.props) {
-				const { title, content } = splitTitleFromContent(children);
-				return /*#__PURE__*/ import_react$179.createElement("details", {
-					className: "ui-subsection",
-					open: startOpen,
-					onClick: this.toggleOpen
-				}, !!title && title, content);
-			}
-		};
-		SubSection.defaultProps = {
-			startOpen: true,
-			isBlocked: false
-		};
-		SubSectionTitle = ({ tag, ...props }) => {
-			const Tag = tag;
-			return /*#__PURE__*/ import_react$179.createElement("summary", null, /*#__PURE__*/ import_react$179.createElement(Tag, _extends$21({}, props, { style: {
-				display: "inline-block",
-				...props.style
-			} })));
-		};
-		SubSectionTitle.displayName = "SubSection.Title";
-		SubSection.Title = SubSectionTitle;
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/TagCloud.jsx
-	var TagCloud_exports = /* @__PURE__ */ __exportAll({ default: () => TagCloud });
-	var import_react$178, import_prop_types$42, import_classnames$31, TagCloud;
-	var init_TagCloud = __esmMin((() => {
-		import_react$178 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$42 = /* @__PURE__ */ __toESM(require_prop_types());
-		import_classnames$31 = /* @__PURE__ */ __toESM(require_classnames());
-		init_ui();
-		init_utils();
-		init_Link();
-		init_Icon();
-		TagCloud = (props) => {
-			const { list, mod, mods } = props;
-			const baseClass = (0, import_classnames$31.default)(parseMods(props), "ui-tag-cloud");
-			const itemClass = (0, import_classnames$31.default)("ui-tag-cloud-item", { block: mod === "role" });
-			return /*#__PURE__*/ import_react$178.createElement("ul", {
-				className: baseClass,
-				style: mods && mods.includes("inline") ? { display: "inline-block" } : {}
-			}, list.map((listItem) => {
-				const itemProps = {
-					...omit(props, "list"),
-					...listItem
-				};
-				const { count, children, mod, tag, href, disabled, onClick } = itemProps;
-				const linkProps = {
-					href,
-					disabled,
-					onClick,
-					className: (0, import_classnames$31.default)("ui-tag-button", parseMods(itemProps))
-				};
-				const key = itemProps.key || JSON.stringify(listItem);
-				let tagIcon;
-				switch (mod) {
-					case "label":
-						tagIcon = "tag";
-						break;
-					case "person":
-						tagIcon = "user";
-						break;
-					case "role":
-						tagIcon = "user";
-						break;
-					case "group":
-						tagIcon = "group";
-						break;
-				}
-				if (tagIcon && !(mods && mods.includes("large"))) tagIcon = `${tagIcon}-mini`;
-				const TagElm = tag || Link$5;
-				return /*#__PURE__*/ import_react$178.createElement("li", {
-					key,
-					className: itemClass
-				}, /*#__PURE__*/ import_react$178.createElement(TagElm, linkProps, tagIcon && /*#__PURE__*/ import_react$178.createElement(Icon$4, {
-					i: tagIcon,
-					mods: "ui-tag-icon"
-				}), children, count && /*#__PURE__*/ import_react$178.createElement("span", { className: "ui-tag-counter" }, count)));
-			}));
-		};
-		TagCloud.propTypes = {
-			list: import_prop_types$42.default.arrayOf(import_prop_types$42.default.shape({
-				children: import_prop_types$42.default.node.isRequired,
-				key: import_prop_types$42.default.string,
-				href: import_prop_types$42.default.string,
-				title: import_prop_types$42.default.string,
-				count: import_prop_types$42.default.oneOfType([import_prop_types$42.default.number, import_prop_types$42.default.string]),
-				disabled: import_prop_types$42.default.bool
-			})).isRequired,
-			mod: import_prop_types$42.default.oneOf([
-				"label",
-				"person",
-				"group",
-				"role"
-			])
-		};
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/Thumbnail.jsx
-	var Thumbnail_exports = /* @__PURE__ */ __exportAll({ default: () => Thumbnail$1 });
-	var import_react$177, import_prop_types$41, flyoutProps, Thumbnail$1;
-	var init_Thumbnail = __esmMin((() => {
-		import_react$177 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$41 = /* @__PURE__ */ __toESM(require_prop_types());
-		init_utils();
-		init_ui();
-		init_Link();
-		init_Picture();
-		init_ResourceIcon();
-		init_i18n_translate();
-		flyoutProps = import_prop_types$41.default.shape({
-			title: import_prop_types$41.default.string.isRequired,
-			caption: import_prop_types$41.default.string.isRequired,
-			children: import_prop_types$41.default.node
-		});
-		Thumbnail$1 = ({ type, src, alt, meta, badgeRight: badgeRightProp, badgeLeft: badgeLeftProp, actionsLeft, actionsRight, flyoutTop: flyoutTopProp, flyoutBottom: flyoutBottomProp, mediaType, mods, className, draft, editMetaDataByContextUrl, onClipboard, clipboardUrl, disableLink, pictureLinkStyle, href, onPictureClick }) => {
-			const classes = ui_default.cx(kebabCase(type.replace(/Collection/, "MediaSet")), [mods, className], "ui-thumbnail");
-			const innerImage = src ? /*#__PURE__*/ import_react$177.createElement(Picture, {
-				mods: "ui-thumbnail-image",
-				src,
-				alt
-			}) : /*#__PURE__*/ import_react$177.createElement(ResourceIcon, {
-				mediaType,
-				thumbnail: true,
-				type
-			});
-			const flyoutTop = present$1(flyoutTopProp) ? /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-level-up-items" }, /*#__PURE__*/ import_react$177.createElement("h3", { className: "ui-thumbnail-level-notes" }, flyoutTopProp.title), /*#__PURE__*/ import_react$177.createElement("ul", { className: "ui-thumbnail-level-items" }, flyoutTopProp.children), /*#__PURE__*/ import_react$177.createElement("span", { className: "ui-thumbnail-level-notes" }, flyoutTopProp.caption)) : void 0;
-			const flyoutBottom = present$1(flyoutBottomProp) ? /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-level-down-items" }, /*#__PURE__*/ import_react$177.createElement("h3", { className: "ui-thumbnail-level-notes" }, flyoutBottomProp.title), /*#__PURE__*/ import_react$177.createElement("ul", { className: "ui-thumbnail-level-items" }, flyoutBottomProp.children), /*#__PURE__*/ import_react$177.createElement("span", { className: "ui-thumbnail-level-notes" }, flyoutBottomProp.caption)) : void 0;
-			const badgeLeft = badgeLeftProp ? /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-privacy" }, badgeLeftProp) : void 0;
-			const bubbles = [];
-			if (draft) bubbles.push({
-				key: "draft",
-				label: I18nTranslate("bubble_draft_label"),
-				color: "#f99",
-				href: editMetaDataByContextUrl
-			});
-			if (onClipboard) bubbles.push({
-				key: "batch",
-				label: I18nTranslate("bubble_batch_label"),
-				color: "#99f",
-				href: clipboardUrl
-			});
-			bubbles.map((bubble, index) => {
-				const style = { backgroundColor: bubble.color };
-				return /*#__PURE__*/ import_react$177.createElement("a", {
-					href: bubble.href,
-					key: index
-				}, /*#__PURE__*/ import_react$177.createElement("div", {
-					className: "ui-bubble",
-					style
-				}, bubble.label));
-			});
-			const badgeRight = badgeRightProp ? /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-filterset-flag" }, badgeRightProp) : void 0;
-			const metaElement = meta ? /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-meta" }, /*#__PURE__*/ import_react$177.createElement("h3", { className: "ui-thumbnail-meta-title" }, meta.title), /*#__PURE__*/ import_react$177.createElement("h4", { className: "ui-thumbnail-meta-subtitle" }, meta.subtitle)) : void 0;
-			const actions = /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-actions" }, /*#__PURE__*/ import_react$177.createElement("ul", { className: "left by-left" }, actionsLeft), /*#__PURE__*/ import_react$177.createElement("ul", { className: "right by-right" }, actionsRight));
-			const innerPart = /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-image-holder" }, /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-table-image-holder" }, /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-cell-image-holder" }, /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-inner-image-holder" }, innerImage))));
-			return /*#__PURE__*/ import_react$177.createElement("div", { className: classes }, flyoutTop, badgeLeft, badgeRight, void 0, disableLink ? /*#__PURE__*/ import_react$177.createElement("div", { className: "ui-thumbnail-image-wrapper" }, innerPart) : /*#__PURE__*/ import_react$177.createElement(Link$5, {
-				className: "ui-thumbnail-image-wrapper",
-				style: pictureLinkStyle,
-				href,
-				onClick: onPictureClick,
-				title: alt
-			}, innerPart), metaElement, actions, flyoutBottom);
-		};
-		Thumbnail$1.propTypes = {
-			type: import_prop_types$41.default.oneOf(["MediaEntry", "Collection"]).isRequired,
-			src: import_prop_types$41.default.string,
-			mediaType: import_prop_types$41.default.string,
-			mods: import_prop_types$41.default.arrayOf(import_prop_types$41.default.oneOf(["video"])),
-			alt: import_prop_types$41.default.string,
-			href: import_prop_types$41.default.string,
-			privacy: import_prop_types$41.default.string,
-			meta: import_prop_types$41.default.shape({
-				title: import_prop_types$41.default.string.isRequired,
-				subtitle: import_prop_types$41.default.string
-			}),
-			actionsLeft: import_prop_types$41.default.arrayOf(import_prop_types$41.default.node),
-			actionsRight: import_prop_types$41.default.arrayOf(import_prop_types$41.default.node),
-			flyoutTop: flyoutProps,
-			flyoutBottom: flyoutProps
-		};
-	}));
-	//#endregion
-	//#region app/javascript/react/ui-components/ToggableLink.jsx
-	var ToggableLink_exports = /* @__PURE__ */ __exportAll({ default: () => ToggableLink });
-	function _extends$20() {
-		return _extends$20 = Object.assign ? Object.assign.bind() : function(n) {
-			for (var e = 1; e < arguments.length; e++) {
-				var t = arguments[e];
-				for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-			}
-			return n;
-		}, _extends$20.apply(null, arguments);
-	}
-	var import_react$176, ToggableLink;
-	var init_ToggableLink = __esmMin((() => {
-		import_react$176 = /* @__PURE__ */ __toESM(require_react$1());
-		init_utils();
-		ToggableLink = (props) => {
-			const { active, children, style: propStyle, onClick: propOnClick } = props;
-			const restProps = omit(props, ["active"]);
-			const onClick = active ? propOnClick : null;
-			const inactiveStyle = active ? {} : {
-				pointerEvents: "none",
-				cursor: "default"
-			};
-			const style = {
-				...propStyle,
-				...inactiveStyle
-			};
-			return /*#__PURE__*/ import_react$176.createElement("a", _extends$20({}, restProps, {
-				onClick,
-				style
-			}), children);
+			poster: import_prop_types$47.default.string
 		};
 	}));
 	//#endregion
@@ -63354,16 +62958,16 @@ viewBox='0 0 255 255'> \
 	//#endregion
 	//#region app/javascript/react/ui-components/Tooltipped.jsx
 	var Tooltipped_exports = /* @__PURE__ */ __exportAll({ default: () => Tooltipped });
-	var import_react$175, import_prop_types$40, import_Tooltip, import_Overlay, Tooltipped;
+	var import_react$184, import_prop_types$46, import_Tooltip, import_Overlay, Tooltipped;
 	var init_Tooltipped = __esmMin((() => {
-		import_react$175 = /* @__PURE__ */ __toESM(require_react$1());
-		import_prop_types$40 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_react$184 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$46 = /* @__PURE__ */ __toESM(require_prop_types());
 		import_Tooltip = /* @__PURE__ */ __toESM(require_Tooltip());
 		import_Overlay = /* @__PURE__ */ __toESM(require_Overlay());
 		Tooltipped = ({ text, link, id, children }) => {
-			const [showTooltip, setShowTooltip] = (0, import_react$175.useState)(false);
-			const targetRef = (0, import_react$175.useRef)(null);
-			const timerRef = (0, import_react$175.useRef)(null);
+			const [showTooltip, setShowTooltip] = (0, import_react$184.useState)(false);
+			const targetRef = (0, import_react$184.useRef)(null);
+			const timerRef = (0, import_react$184.useRef)(null);
 			const handleShowTooltip = () => {
 				if (timerRef.current) clearTimeout(timerRef.current);
 				setShowTooltip(true);
@@ -63371,14 +62975,14 @@ viewBox='0 0 255 255'> \
 			const handleHideTooltip = () => {
 				timerRef.current = setTimeout(() => setShowTooltip(false), 30);
 			};
-			(0, import_react$175.useEffect)(() => {
+			(0, import_react$184.useEffect)(() => {
 				return () => {
 					if (timerRef.current) clearTimeout(timerRef.current);
 				};
 			}, []);
 			const getTriggerEl = (children) => {
-				const child = import_react$175.Children.toArray(children)[0];
-				return /*#__PURE__*/ import_react$175.cloneElement(child, {
+				const child = import_react$184.Children.toArray(children)[0];
+				return /*#__PURE__*/ import_react$184.cloneElement(child, {
 					onMouseEnter: handleShowTooltip,
 					onMouseLeave: handleHideTooltip,
 					ref: (el) => {
@@ -63386,34 +62990,454 @@ viewBox='0 0 255 255'> \
 					}
 				});
 			};
-			return /*#__PURE__*/ import_react$175.createElement("span", null, getTriggerEl(children), /*#__PURE__*/ import_react$175.createElement(import_Overlay.default, {
+			return /*#__PURE__*/ import_react$184.createElement("span", null, getTriggerEl(children), /*#__PURE__*/ import_react$184.createElement(import_Overlay.default, {
 				show: showTooltip,
 				target: targetRef.current,
 				placement: "top"
-			}, /*#__PURE__*/ import_react$175.createElement(import_Tooltip.default, {
+			}, /*#__PURE__*/ import_react$184.createElement(import_Tooltip.default, {
 				id,
 				onMouseEnter: handleShowTooltip,
 				onMouseLeave: handleHideTooltip
-			}, text, link && /*#__PURE__*/ import_react$175.createElement("div", null, "(", link, ")"))));
+			}, text, link && /*#__PURE__*/ import_react$184.createElement("div", null, "(", link, ")"))));
 		};
 		Tooltipped.propTypes = {
-			text: import_prop_types$40.default.string.isRequired,
-			link: import_prop_types$40.default.element,
-			id: import_prop_types$40.default.string.isRequired,
-			children: import_prop_types$40.default.node.isRequired
+			text: import_prop_types$46.default.string.isRequired,
+			link: import_prop_types$46.default.element,
+			id: import_prop_types$46.default.string.isRequired,
+			children: import_prop_types$46.default.node.isRequired
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/NamesakesHint.jsx
+	var NamesakesHint_exports = /* @__PURE__ */ __exportAll({ default: () => NamesakesHint });
+	var import_react$183, import_prop_types$45, NamesakesHint;
+	var init_NamesakesHint = __esmMin((() => {
+		import_react$183 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$45 = /* @__PURE__ */ __toESM(require_prop_types());
+		init_i18n_translate();
+		init_Tooltipped();
+		NamesakesHint = ({ person, children }) => person.has_namesakes ? /*#__PURE__*/ import_react$183.createElement(Tooltipped, {
+			text: I18nTranslate("meta_data_person_has_namesakes"),
+			id: `${person.uuid}_namesakes`
+		}, children) : children;
+		NamesakesHint.propTypes = {
+			person: import_prop_types$45.default.shape({
+				uuid: import_prop_types$45.default.string,
+				has_namesakes: import_prop_types$45.default.bool
+			}).isRequired,
+			children: import_prop_types$45.default.element.isRequired
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/SectionLabels.jsx
+	var SectionLabels_exports = /* @__PURE__ */ __exportAll({ default: () => SectionLabels });
+	function SectionLabels({ items = [] }) {
+		return /*#__PURE__*/ import_react$182.createElement("div", {
+			className: "section-labels",
+			"data-test-id": "section-labels"
+		}, items.map((item, index) => {
+			const El = item.href ? "a" : "div";
+			return /*#__PURE__*/ import_react$182.createElement(El, {
+				key: index,
+				href: item.href,
+				className: "section-labels__item",
+				style: {
+					backgroundColor: item.color,
+					left: `${index * 28}px`
+				}
+			}, item.label);
+		}));
+	}
+	var import_react$182;
+	var init_SectionLabels = __esmMin((() => {
+		import_react$182 = /* @__PURE__ */ __toESM(require_react$1());
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/PageHeader.jsx
+	var PageHeader_exports = /* @__PURE__ */ __exportAll({ default: () => PageHeader });
+	var import_react$181, import_prop_types$44, import_classnames$34, PageHeader;
+	var init_PageHeader = __esmMin((() => {
+		import_react$181 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$44 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_classnames$34 = /* @__PURE__ */ __toESM(require_classnames());
+		init_SectionLabels();
+		PageHeader = ({ icon, fa, title, actions, banner, sectionLabels }) => {
+			return /*#__PURE__*/ import_react$181.createElement("div", null, sectionLabels && /*#__PURE__*/ import_react$181.createElement(SectionLabels, { items: sectionLabels }), banner, /*#__PURE__*/ import_react$181.createElement("div", { className: "ui-body-title" }, /*#__PURE__*/ import_react$181.createElement("div", { className: "ui-body-title-label" }, /*#__PURE__*/ import_react$181.createElement("h1", { className: "title-xl" }, !!icon && /*#__PURE__*/ import_react$181.createElement("span", null, /*#__PURE__*/ import_react$181.createElement("i", { className: "icon-" + icon }), " "), !!fa && /*#__PURE__*/ import_react$181.createElement("span", null, /*#__PURE__*/ import_react$181.createElement("span", { className: (0, import_classnames$34.default)("fa fa-share", "title-xl") }), " "), title)), !!actions && /*#__PURE__*/ import_react$181.createElement("div", { className: "ui-body-title-actions" }, /*#__PURE__*/ import_react$181.createElement("span", { data: "spacer-gif" }, "\xA0"), actions)));
+		};
+		PageHeader.propTypes = {
+			title: import_prop_types$44.default.string.isRequired,
+			children: import_prop_types$44.default.node,
+			icon: import_prop_types$44.default.string
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/Picture.jsx
+	var Picture_exports = /* @__PURE__ */ __exportAll({ default: () => Picture });
+	function _extends$22() {
+		return _extends$22 = Object.assign ? Object.assign.bind() : function(n) {
+			for (var e = 1; e < arguments.length; e++) {
+				var t = arguments[e];
+				for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+			}
+			return n;
+		}, _extends$22.apply(null, arguments);
+	}
+	var import_react$180, import_prop_types$43, Picture;
+	var init_Picture = __esmMin((() => {
+		import_react$180 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$43 = /* @__PURE__ */ __toESM(require_prop_types());
+		init_ui();
+		init_i18n_translate();
+		init_utils();
+		Picture = (props) => {
+			const { title, alt, className, mods } = props;
+			const restProps = omit(props, ["mods"]);
+			const classes = ui_default.cx(className, mods, "ui_picture");
+			const titleTxt = title || alt || I18nTranslate("picture_alt_fallback");
+			const altTxt = `${I18nTranslate("picture_alt_prefix")} ${titleTxt}`;
+			return /*#__PURE__*/ import_react$180.createElement("img", _extends$22({}, restProps, {
+				className: classes,
+				title: titleTxt,
+				alt: altTxt
+			}));
+		};
+		Picture.propTypes = {
+			src: import_prop_types$43.default.string.isRequired,
+			title: import_prop_types$43.default.string,
+			alt: import_prop_types$43.default.string
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/ResourceIcon.jsx
+	var ResourceIcon_exports = /* @__PURE__ */ __exportAll({ default: () => ResourceIcon });
+	var import_react$179, import_prop_types$42, import_classnames$33, ResourceIcon;
+	var init_ResourceIcon = __esmMin((() => {
+		import_react$179 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$42 = /* @__PURE__ */ __toESM(require_prop_types());
+		init_Icon();
+		import_classnames$33 = /* @__PURE__ */ __toESM(require_classnames());
+		ResourceIcon = ({ type, mediaType, thumbnail, tiles, flyout, overrideClasses }) => {
+			const mediaTypeIconMapping = (mediaType) => {
+				const map = {
+					image: "fa fa-file-image-o",
+					audio: "fa fa-file-audio-o",
+					video: "fa fa-file-video-o",
+					document: "fa fa-file-o",
+					other: "fa fa-file-o"
+				};
+				return map[mediaType] || map["other"];
+			};
+			let style = {};
+			if (thumbnail) style = {};
+			else if (tiles) style = {
+				padding: "64px 0px",
+				fontSize: "104px",
+				color: "#9a9a9a",
+				textAlign: "center",
+				backgroundColor: "#fff"
+			};
+			else if (flyout) style = {
+				fontSize: "26px",
+				padding: "26px",
+				textAlign: "center",
+				display: "inline-block"
+			};
+			else style = {
+				fontSize: "104px",
+				padding: "64px",
+				color: "#9a9a9a"
+			};
+			if (type === "MediaEntry") {
+				const mediaTypeIcon = mediaTypeIconMapping(mediaType);
+				return /*#__PURE__*/ import_react$179.createElement("i", {
+					className: (0, import_classnames$33.default)("ui_media-type-icon", mediaTypeIcon, overrideClasses),
+					style
+				});
+			} else if (type === "Collection") return /*#__PURE__*/ import_react$179.createElement(Icon$4, {
+				i: "set",
+				mods: (0, import_classnames$33.default)("ui_media-type-icon", overrideClasses),
+				style
+			});
+			else return /*#__PURE__*/ import_react$179.createElement(Icon$4, {
+				i: "bang",
+				mods: (0, import_classnames$33.default)("ui_media-type-icon", overrideClasses),
+				style
+			});
+		};
+		ResourceIcon.propTypes = {
+			type: import_prop_types$42.default.oneOf(["MediaEntry", "Collection"]).isRequired,
+			mediaType: import_prop_types$42.default.string
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/SubSection.jsx
+	var SubSection_exports = /* @__PURE__ */ __exportAll({ default: () => SubSection });
+	function _extends$21() {
+		return _extends$21 = Object.assign ? Object.assign.bind() : function(n) {
+			for (var e = 1; e < arguments.length; e++) {
+				var t = arguments[e];
+				for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+			}
+			return n;
+		}, _extends$21.apply(null, arguments);
+	}
+	function splitTitleFromContent(children) {
+		const { titles, content } = import_react$178.Children.toArray(children).reduce((res, child) => {
+			if (child.type === SubSection.Title) res.titles.push(child);
+			else res.content.push(child);
+			return res;
+		}, {
+			titles: [],
+			content: []
+		});
+		if (titles.length > 1) throw new Error("Given too many titles!");
+		return {
+			title: titles[0],
+			content
+		};
+	}
+	var import_react$178, SubSection, SubSectionTitle;
+	var init_SubSection = __esmMin((() => {
+		import_react$178 = /* @__PURE__ */ __toESM(require_react$1());
+		SubSection = class extends import_react$178.Component {
+			constructor(props) {
+				super(props);
+				this.toggleOpen = this.toggleOpen.bind(this);
+			}
+			toggleOpen(event) {
+				if (this.props.isBlocked) event.preventDefault();
+			}
+			render({ children, startOpen } = this.props) {
+				const { title, content } = splitTitleFromContent(children);
+				return /*#__PURE__*/ import_react$178.createElement("details", {
+					className: "ui-subsection",
+					open: startOpen,
+					onClick: this.toggleOpen
+				}, !!title && title, content);
+			}
+		};
+		SubSection.defaultProps = {
+			startOpen: true,
+			isBlocked: false
+		};
+		SubSectionTitle = ({ tag, ...props }) => {
+			const Tag = tag;
+			return /*#__PURE__*/ import_react$178.createElement("summary", null, /*#__PURE__*/ import_react$178.createElement(Tag, _extends$21({}, props, { style: {
+				display: "inline-block",
+				...props.style
+			} })));
+		};
+		SubSectionTitle.displayName = "SubSection.Title";
+		SubSection.Title = SubSectionTitle;
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/TagCloud.jsx
+	var TagCloud_exports = /* @__PURE__ */ __exportAll({ default: () => TagCloud });
+	var import_react$177, import_prop_types$41, import_classnames$32, TagCloud;
+	var init_TagCloud = __esmMin((() => {
+		import_react$177 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$41 = /* @__PURE__ */ __toESM(require_prop_types());
+		import_classnames$32 = /* @__PURE__ */ __toESM(require_classnames());
+		init_ui();
+		init_utils();
+		init_Link();
+		init_Icon();
+		init_NamesakesHint();
+		TagCloud = (props) => {
+			const { list, mod, mods } = props;
+			const baseClass = (0, import_classnames$32.default)(parseMods(props), "ui-tag-cloud");
+			const itemClass = (0, import_classnames$32.default)("ui-tag-cloud-item", { block: mod === "role" });
+			return /*#__PURE__*/ import_react$177.createElement("ul", {
+				className: baseClass,
+				style: mods && mods.includes("inline") ? { display: "inline-block" } : {}
+			}, list.map((listItem) => {
+				const itemProps = {
+					...omit(props, "list"),
+					...listItem
+				};
+				const { count, children, mod, tag, href, disabled, onClick, person } = itemProps;
+				const linkProps = {
+					href,
+					disabled,
+					onClick,
+					className: (0, import_classnames$32.default)("ui-tag-button", parseMods(itemProps), { "has-namesakes": person })
+				};
+				const key = itemProps.key || JSON.stringify(listItem);
+				let tagIcon;
+				switch (mod) {
+					case "label":
+						tagIcon = "tag";
+						break;
+					case "person":
+						tagIcon = "user";
+						break;
+					case "role":
+						tagIcon = "user";
+						break;
+					case "group":
+						tagIcon = "group";
+						break;
+				}
+				if (tagIcon && !(mods && mods.includes("large"))) tagIcon = `${tagIcon}-mini`;
+				const TagElm = tag || Link$5;
+				const tagButton = /*#__PURE__*/ import_react$177.createElement(TagElm, linkProps, tagIcon && /*#__PURE__*/ import_react$177.createElement(Icon$4, {
+					i: tagIcon,
+					mods: "ui-tag-icon"
+				}), children, count && /*#__PURE__*/ import_react$177.createElement("span", { className: "ui-tag-counter" }, count));
+				return /*#__PURE__*/ import_react$177.createElement("li", {
+					key,
+					className: itemClass
+				}, person ? /*#__PURE__*/ import_react$177.createElement(NamesakesHint, { person }, /*#__PURE__*/ import_react$177.createElement("span", null, tagButton)) : tagButton);
+			}));
+		};
+		TagCloud.propTypes = {
+			list: import_prop_types$41.default.arrayOf(import_prop_types$41.default.shape({
+				children: import_prop_types$41.default.node.isRequired,
+				key: import_prop_types$41.default.string,
+				href: import_prop_types$41.default.string,
+				title: import_prop_types$41.default.string,
+				count: import_prop_types$41.default.oneOfType([import_prop_types$41.default.number, import_prop_types$41.default.string]),
+				disabled: import_prop_types$41.default.bool,
+				person: import_prop_types$41.default.object
+			})).isRequired,
+			mod: import_prop_types$41.default.oneOf([
+				"label",
+				"person",
+				"group",
+				"role"
+			])
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/Thumbnail.jsx
+	var Thumbnail_exports = /* @__PURE__ */ __exportAll({ default: () => Thumbnail$1 });
+	var import_react$176, import_prop_types$40, flyoutProps, Thumbnail$1;
+	var init_Thumbnail = __esmMin((() => {
+		import_react$176 = /* @__PURE__ */ __toESM(require_react$1());
+		import_prop_types$40 = /* @__PURE__ */ __toESM(require_prop_types());
+		init_utils();
+		init_ui();
+		init_Link();
+		init_Picture();
+		init_ResourceIcon();
+		init_i18n_translate();
+		flyoutProps = import_prop_types$40.default.shape({
+			title: import_prop_types$40.default.string.isRequired,
+			caption: import_prop_types$40.default.string.isRequired,
+			children: import_prop_types$40.default.node
+		});
+		Thumbnail$1 = ({ type, src, alt, meta, badgeRight: badgeRightProp, badgeLeft: badgeLeftProp, actionsLeft, actionsRight, flyoutTop: flyoutTopProp, flyoutBottom: flyoutBottomProp, mediaType, mods, className, draft, editMetaDataByContextUrl, onClipboard, clipboardUrl, disableLink, pictureLinkStyle, href, onPictureClick }) => {
+			const classes = ui_default.cx(kebabCase(type.replace(/Collection/, "MediaSet")), [mods, className], "ui-thumbnail");
+			const innerImage = src ? /*#__PURE__*/ import_react$176.createElement(Picture, {
+				mods: "ui-thumbnail-image",
+				src,
+				alt
+			}) : /*#__PURE__*/ import_react$176.createElement(ResourceIcon, {
+				mediaType,
+				thumbnail: true,
+				type
+			});
+			const flyoutTop = present$1(flyoutTopProp) ? /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-level-up-items" }, /*#__PURE__*/ import_react$176.createElement("h3", { className: "ui-thumbnail-level-notes" }, flyoutTopProp.title), /*#__PURE__*/ import_react$176.createElement("ul", { className: "ui-thumbnail-level-items" }, flyoutTopProp.children), /*#__PURE__*/ import_react$176.createElement("span", { className: "ui-thumbnail-level-notes" }, flyoutTopProp.caption)) : void 0;
+			const flyoutBottom = present$1(flyoutBottomProp) ? /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-level-down-items" }, /*#__PURE__*/ import_react$176.createElement("h3", { className: "ui-thumbnail-level-notes" }, flyoutBottomProp.title), /*#__PURE__*/ import_react$176.createElement("ul", { className: "ui-thumbnail-level-items" }, flyoutBottomProp.children), /*#__PURE__*/ import_react$176.createElement("span", { className: "ui-thumbnail-level-notes" }, flyoutBottomProp.caption)) : void 0;
+			const badgeLeft = badgeLeftProp ? /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-privacy" }, badgeLeftProp) : void 0;
+			const bubbles = [];
+			if (draft) bubbles.push({
+				key: "draft",
+				label: I18nTranslate("bubble_draft_label"),
+				color: "#f99",
+				href: editMetaDataByContextUrl
+			});
+			if (onClipboard) bubbles.push({
+				key: "batch",
+				label: I18nTranslate("bubble_batch_label"),
+				color: "#99f",
+				href: clipboardUrl
+			});
+			bubbles.map((bubble, index) => {
+				const style = { backgroundColor: bubble.color };
+				return /*#__PURE__*/ import_react$176.createElement("a", {
+					href: bubble.href,
+					key: index
+				}, /*#__PURE__*/ import_react$176.createElement("div", {
+					className: "ui-bubble",
+					style
+				}, bubble.label));
+			});
+			const badgeRight = badgeRightProp ? /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-filterset-flag" }, badgeRightProp) : void 0;
+			const metaElement = meta ? /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-meta" }, /*#__PURE__*/ import_react$176.createElement("h3", { className: "ui-thumbnail-meta-title" }, meta.title), /*#__PURE__*/ import_react$176.createElement("h4", { className: "ui-thumbnail-meta-subtitle" }, meta.subtitle)) : void 0;
+			const actions = /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-actions" }, /*#__PURE__*/ import_react$176.createElement("ul", { className: "left by-left" }, actionsLeft), /*#__PURE__*/ import_react$176.createElement("ul", { className: "right by-right" }, actionsRight));
+			const innerPart = /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-image-holder" }, /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-table-image-holder" }, /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-cell-image-holder" }, /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-inner-image-holder" }, innerImage))));
+			return /*#__PURE__*/ import_react$176.createElement("div", { className: classes }, flyoutTop, badgeLeft, badgeRight, void 0, disableLink ? /*#__PURE__*/ import_react$176.createElement("div", { className: "ui-thumbnail-image-wrapper" }, innerPart) : /*#__PURE__*/ import_react$176.createElement(Link$5, {
+				className: "ui-thumbnail-image-wrapper",
+				style: pictureLinkStyle,
+				href,
+				onClick: onPictureClick,
+				title: alt
+			}, innerPart), metaElement, actions, flyoutBottom);
+		};
+		Thumbnail$1.propTypes = {
+			type: import_prop_types$40.default.oneOf(["MediaEntry", "Collection"]).isRequired,
+			src: import_prop_types$40.default.string,
+			mediaType: import_prop_types$40.default.string,
+			mods: import_prop_types$40.default.arrayOf(import_prop_types$40.default.oneOf(["video"])),
+			alt: import_prop_types$40.default.string,
+			href: import_prop_types$40.default.string,
+			privacy: import_prop_types$40.default.string,
+			meta: import_prop_types$40.default.shape({
+				title: import_prop_types$40.default.string.isRequired,
+				subtitle: import_prop_types$40.default.string
+			}),
+			actionsLeft: import_prop_types$40.default.arrayOf(import_prop_types$40.default.node),
+			actionsRight: import_prop_types$40.default.arrayOf(import_prop_types$40.default.node),
+			flyoutTop: flyoutProps,
+			flyoutBottom: flyoutProps
+		};
+	}));
+	//#endregion
+	//#region app/javascript/react/ui-components/ToggableLink.jsx
+	var ToggableLink_exports = /* @__PURE__ */ __exportAll({ default: () => ToggableLink });
+	function _extends$20() {
+		return _extends$20 = Object.assign ? Object.assign.bind() : function(n) {
+			for (var e = 1; e < arguments.length; e++) {
+				var t = arguments[e];
+				for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
+			}
+			return n;
+		}, _extends$20.apply(null, arguments);
+	}
+	var import_react$175, ToggableLink;
+	var init_ToggableLink = __esmMin((() => {
+		import_react$175 = /* @__PURE__ */ __toESM(require_react$1());
+		init_utils();
+		ToggableLink = (props) => {
+			const { active, children, style: propStyle, onClick: propOnClick } = props;
+			const restProps = omit(props, ["active"]);
+			const onClick = active ? propOnClick : null;
+			const inactiveStyle = active ? {} : {
+				pointerEvents: "none",
+				cursor: "default"
+			};
+			const style = {
+				...propStyle,
+				...inactiveStyle
+			};
+			return /*#__PURE__*/ import_react$175.createElement("a", _extends$20({}, restProps, {
+				onClick,
+				style
+			}), children);
 		};
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/VocabTitleLink.jsx
 	var VocabTitleLink_exports = /* @__PURE__ */ __exportAll({ default: () => VocabTitleLink });
-	var import_react$174, import_classnames$30, VocabTitleLink;
+	var import_react$174, import_classnames$31, VocabTitleLink;
 	var init_VocabTitleLink = __esmMin((() => {
 		import_react$174 = /* @__PURE__ */ __toESM(require_react$1());
 		init_Icon();
-		import_classnames$30 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$31 = /* @__PURE__ */ __toESM(require_classnames());
 		VocabTitleLink = ({ id, hi, text, href, separated, className }) => {
 			const H = hi || "h3";
-			const defaultClasses = (0, import_classnames$30.default)("title-l", {
+			const defaultClasses = (0, import_classnames$31.default)("title-l", {
 				separated,
 				mbm: separated
 			});
@@ -63471,6 +63495,9 @@ viewBox='0 0 255 255'> \
 			"Modal": function(m) {
 				return m && m.__esModule ? m.default : m;
 			}((init_Modal(), __toCommonJS(Modal_exports))),
+			"NamesakesHint": function(m) {
+				return m && m.__esModule ? m.default : m;
+			}((init_NamesakesHint(), __toCommonJS(NamesakesHint_exports))),
 			"PageHeader": function(m) {
 				return m && m.__esModule ? m.default : m;
 			}((init_PageHeader(), __toCommonJS(PageHeader_exports))),
@@ -63515,6 +63542,7 @@ viewBox='0 0 255 255'> \
 		UILibrary.labelize = (resourceList) => resourceList.map((resource, i) => ({
 			children: resourceName(resource),
 			href: resource.url,
+			person: resource.has_namesakes ? resource : void 0,
 			key: `${resource.uuid}-${i}`
 		}));
 		UILibrary.resourceName = resourceName;
@@ -65829,10 +65857,10 @@ Zu diesem hinzufügen\
 	//#endregion
 	//#region app/javascript/react/decorators/ResourceThumbnailRenderer.jsx
 	var ResourceThumbnailRenderer_exports = /* @__PURE__ */ __exportAll({ default: () => ResourceThumbnailRenderer_default });
-	var import_react$155, import_classnames$29, import_ui_components$18, ResourceThumbnailRenderer, ResourceThumbnailRenderer_default;
+	var import_react$155, import_classnames$30, import_ui_components$18, ResourceThumbnailRenderer, ResourceThumbnailRenderer_default;
 	var init_ResourceThumbnailRenderer = __esmMin((() => {
 		import_react$155 = /* @__PURE__ */ __toESM(require_react$1());
-		import_classnames$29 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$30 = /* @__PURE__ */ __toESM(require_classnames());
 		import_ui_components$18 = /* @__PURE__ */ __toESM(require_ui_components());
 		init_StatusIcon();
 		init_FavoriteButton();
@@ -65881,7 +65909,7 @@ Zu diesem hinzufügen\
 			if (get(positionProps, "changeable", false) && resourceType === "MediaEntry") {
 				const { handlePositionChange } = positionProps;
 				const commonCss = { cursor: positionProps.disabled ? "not-allowed" : "pointer" };
-				const iconCssClass = (0, import_classnames$29.default)({ mid: positionProps.disabled });
+				const iconCssClass = (0, import_classnames$30.default)({ mid: positionProps.disabled });
 				actionsLeft.push(/*#__PURE__*/ import_react$155.createElement("li", {
 					key: "action01",
 					className: "ui-thumbnail-action mrn",
@@ -65990,10 +66018,10 @@ Zu diesem hinzufügen\
 	//#endregion
 	//#region app/javascript/react/decorators/PinThumbnail.jsx
 	var PinThumbnail_exports = /* @__PURE__ */ __exportAll({ default: () => PinThumbnail });
-	var import_react$154, import_classnames$28, PinThumbnail;
+	var import_react$154, import_classnames$29, PinThumbnail;
 	var init_PinThumbnail = __esmMin((() => {
 		import_react$154 = /* @__PURE__ */ __toESM(require_react$1());
-		import_classnames$28 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$29 = /* @__PURE__ */ __toESM(require_classnames());
 		init_i18n_translate();
 		init_Picture();
 		init_Button();
@@ -66035,7 +66063,7 @@ Zu diesem hinzufügen\
 					onClick: selectProps.onSelect,
 					className: "ui-tile__action-link",
 					title: selectProps.isSelected ? I18nTranslate("resources_box_selection_remove_selection") : I18nTranslate("resources_box_selection_select")
-				}, /*#__PURE__*/ import_react$154.createElement("i", { className: (0, import_classnames$28.default)("icon-checkbox", { active: selectProps.isSelected }) }));
+				}, /*#__PURE__*/ import_react$154.createElement("i", { className: (0, import_classnames$29.default)("icon-checkbox", { active: selectProps.isSelected }) }));
 				actionsLeft.push(selectAction);
 			}
 			if (editable) actionsRight.push(/*#__PURE__*/ import_react$154.createElement(Button$3, {
@@ -66063,7 +66091,7 @@ Zu diesem hinzufügen\
 				onModalOk: deleteProps.onModalOk,
 				onModalCancel: deleteProps.onModalCancel,
 				modalTitle: deleteProps.modalTitle
-			}) : null, /*#__PURE__*/ import_react$154.createElement("div", { className: (0, import_classnames$28.default)("ui-tile", { "ui-tile--set": isCollection }) }, /*#__PURE__*/ import_react$154.createElement("div", { className: "ui-tile__head" }, favoriteProps && favoriteProps.favoritePolicy && favoriteProps.modelFavored && /*#__PURE__*/ import_react$154.createElement("i", {
+			}) : null, /*#__PURE__*/ import_react$154.createElement("div", { className: (0, import_classnames$29.default)("ui-tile", { "ui-tile--set": isCollection }) }, /*#__PURE__*/ import_react$154.createElement("div", { className: "ui-tile__head" }, favoriteProps && favoriteProps.favoritePolicy && favoriteProps.modelFavored && /*#__PURE__*/ import_react$154.createElement("i", {
 				className: "icon-star",
 				style: {
 					position: "absolute",
@@ -66258,7 +66286,7 @@ Zu diesem hinzufügen\
 	var MetaDatumRolesCloud_exports = /* @__PURE__ */ __exportAll({ default: () => MetaDatumRolesCloud });
 	function groupContiguous(list) {
 		return list.reduce((acc, currentItem) => {
-			const { uuid, label, url, role } = currentItem;
+			const { uuid, label, url, role, has_namesakes } = currentItem;
 			const person = acc.slice(-1)[0];
 			if (person && person.uuid === uuid) return [...acc.slice(0, -1), {
 				...person,
@@ -66268,6 +66296,7 @@ Zu diesem hinzufügen\
 				uuid,
 				label,
 				url,
+				has_namesakes,
 				roles: role ? [role] : []
 			}];
 		}, []);
@@ -66275,17 +66304,18 @@ Zu diesem hinzufügen\
 	function MetaDatumRolesCloud({ personRoleTuples, metaKeyId }) {
 		const persons = groupContiguous(personRoleTuples);
 		const anyRolePresent = persons.some((p) => p.roles.length > 0);
-		return /*#__PURE__*/ import_react$153.createElement("div", { className: "small ui-tag-cloud" }, persons.map(({ label, url, roles }, i) => {
+		return /*#__PURE__*/ import_react$153.createElement("div", { className: "small ui-tag-cloud" }, persons.map((person, i) => {
+			const { label, url, roles } = person;
 			return /*#__PURE__*/ import_react$153.createElement("div", {
 				key: i,
-				className: (0, import_classnames$27.default)("ui-tag-cloud-item", { "ui-tag-cloud-person-roles-item block clearfix": anyRolePresent })
-			}, /*#__PURE__*/ import_react$153.createElement("a", {
+				className: (0, import_classnames$28.default)("ui-tag-cloud-item", { "ui-tag-cloud-person-roles-item block clearfix": anyRolePresent })
+			}, /*#__PURE__*/ import_react$153.createElement(NamesakesHint, { person }, /*#__PURE__*/ import_react$153.createElement("a", {
 				href: url,
-				className: "link ui-tag-button ui-link"
+				className: (0, import_classnames$28.default)("link ui-tag-button ui-link", { "has-namesakes": person.has_namesakes })
 			}, /*#__PURE__*/ import_react$153.createElement(Icon$4, {
 				i: "user-mini",
 				mods: "ui-tag-icon"
-			}), label), roles.length > 0 && /*#__PURE__*/ import_react$153.createElement("div", { className: "ui-role-tags" }, /*#__PURE__*/ import_react$153.createElement("span", null, ":"), roles.map(({ label: roleLabel, id }, i) => {
+			}), label)), roles.length > 0 && /*#__PURE__*/ import_react$153.createElement("div", { className: "ui-role-tags" }, /*#__PURE__*/ import_react$153.createElement("span", null, ":"), roles.map(({ label: roleLabel, id }, i) => {
 				var rolesUrl = set_params_for_url_default(url, { list: {
 					show_filter: true,
 					filter: JSON.stringify({ meta_data: [{
@@ -66302,18 +66332,20 @@ Zu diesem hinzufügen\
 			})));
 		}));
 	}
-	var import_react$153, import_prop_types$35, import_classnames$27;
+	var import_react$153, import_prop_types$35, import_classnames$28;
 	var init_MetaDatumRolesCloud = __esmMin((() => {
 		import_react$153 = /* @__PURE__ */ __toESM(require_react$1());
 		import_prop_types$35 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_set_params_for_url();
-		import_classnames$27 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$28 = /* @__PURE__ */ __toESM(require_classnames());
 		init_Icon();
+		init_NamesakesHint();
 		MetaDatumRolesCloud.propTypes = {
 			personRoleTuples: import_prop_types$35.default.arrayOf(import_prop_types$35.default.shape({
 				uuid: import_prop_types$35.default.string.isRequired,
 				label: import_prop_types$35.default.string.isRequired,
 				url: import_prop_types$35.default.string.isRequired,
+				has_namesakes: import_prop_types$35.default.bool,
 				role: import_prop_types$35.default.shape({ label: import_prop_types$35.default.string.isRequired })
 			})),
 			metaKeyId: import_prop_types$35.default.string.isRequired
@@ -67611,11 +67643,11 @@ Zu diesem hinzufügen\
 		const estimatedLineLength = 110;
 		return (values.join(", ") || [""]).split(/\r\n|\r|\n/g).map((paragraph) => Math.ceil(paragraph.length / estimatedLineLength)).reduce((a, b) => a + b);
 	}
-	var import_react$152, import_classnames$26, MetaDatumText;
+	var import_react$152, import_classnames$27, MetaDatumText;
 	var init_MetaDatumText = __esmMin((() => {
 		import_react$152 = /* @__PURE__ */ __toESM(require_react$1());
 		init_linkify_inner_html();
-		import_classnames$26 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$27 = /* @__PURE__ */ __toESM(require_classnames());
 		init_i18n_translate();
 		MetaDatumText = class extends import_react$152.Component {
 			constructor(props) {
@@ -67626,7 +67658,7 @@ Zu diesem hinzufügen\
 				this.setState((s) => ({ isOpen: !s.isOpen }));
 			}
 			renderContent({ values, className }) {
-				return /*#__PURE__*/ import_react$152.createElement("ul", { className: (0, import_classnames$26.default)("inline measure-double", className) }, values.map((value) => /*#__PURE__*/ import_react$152.createElement("li", {
+				return /*#__PURE__*/ import_react$152.createElement("ul", { className: (0, import_classnames$27.default)("inline measure-double", className) }, values.map((value) => /*#__PURE__*/ import_react$152.createElement("li", {
 					key: value,
 					dangerouslySetInnerHTML: linkify_inner_html_default(value)
 				})));
@@ -67634,13 +67666,13 @@ Zu diesem hinzufügen\
 			render({ props, state } = this) {
 				const { values = [], allowReadMore } = props;
 				const { isOpen } = state;
-				if (allowReadMore && estimateNumberOfLines(values) > 10) return /*#__PURE__*/ import_react$152.createElement("div", { className: (0, import_classnames$26.default)("read-more__container", { "read-more__container--open": isOpen }) }, this.renderContent({
+				if (allowReadMore && estimateNumberOfLines(values) > 10) return /*#__PURE__*/ import_react$152.createElement("div", { className: (0, import_classnames$27.default)("read-more__container", { "read-more__container--open": isOpen }) }, this.renderContent({
 					values,
 					className: "read-more__content"
 				}), /*#__PURE__*/ import_react$152.createElement("div", {
-					className: (0, import_classnames$26.default)("read-more__toggler"),
+					className: (0, import_classnames$27.default)("read-more__toggler"),
 					"aria-hidden": "true"
-				}, /*#__PURE__*/ import_react$152.createElement("a", { onClick: () => this.toggleOpen() }, /*#__PURE__*/ import_react$152.createElement("div", { className: (0, import_classnames$26.default)("read-more__dust") }), isOpen ? I18nTranslate("read_less_button") : I18nTranslate("read_more_button"))));
+				}, /*#__PURE__*/ import_react$152.createElement("a", { onClick: () => this.toggleOpen() }, /*#__PURE__*/ import_react$152.createElement("div", { className: (0, import_classnames$27.default)("read-more__dust") }), isOpen ? I18nTranslate("read_less_button") : I18nTranslate("read_more_button"))));
 				else return this.renderContent({ values });
 			}
 		};
@@ -67862,10 +67894,10 @@ Zu diesem hinzufügen\
 	//#endregion
 	//#region app/javascript/react/decorators/ListThumbnail.jsx
 	var ListThumbnail_exports = /* @__PURE__ */ __exportAll({ default: () => ListThumbnail_default });
-	var import_react$147, import_classnames$25, ListThumbnail, Image$1, Titles, ListThumbnail_default;
+	var import_react$147, import_classnames$26, ListThumbnail, Image$1, Titles, ListThumbnail_default;
 	var init_ListThumbnail = __esmMin((() => {
 		import_react$147 = /* @__PURE__ */ __toESM(require_react$1());
-		import_classnames$25 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$26 = /* @__PURE__ */ __toESM(require_classnames());
 		init_i18n_translate();
 		init_Picture();
 		init_Button();
@@ -67986,7 +68018,7 @@ Zu diesem hinzufügen\
 					...liStyle,
 					cursor: positionProps.disabled ? "not-allowed" : "pointer"
 				};
-				const iconCssClass = (0, import_classnames$25.default)({ mid: positionProps.disabled });
+				const iconCssClass = (0, import_classnames$26.default)({ mid: positionProps.disabled });
 				actionList.push(/*#__PURE__*/ import_react$147.createElement("li", {
 					className: "ui-thumbnail-action",
 					style: commonCss,
@@ -68065,7 +68097,7 @@ Zu diesem hinzufügen\
 			return /*#__PURE__*/ import_react$147.createElement("div", null, /*#__PURE__*/ import_react$147.createElement("div", {
 				className: "ui-resource-head",
 				style: { marginLeft: "168px" }
-			}, actions, /*#__PURE__*/ import_react$147.createElement("h3", { className: "ui-resource-title" }, title)), /*#__PURE__*/ import_react$147.createElement("div", { className: "ui-resource-body" }, /*#__PURE__*/ import_react$147.createElement("div", { className: "ui-resource-thumbnail" }, /*#__PURE__*/ import_react$147.createElement("div", { className: (0, import_classnames$25.default)("ui-thumbnail", thumbnailClass) }, /*#__PURE__*/ import_react$147.createElement("div", { className: "ui-thumbnail-privacy" }, /*#__PURE__*/ import_react$147.createElement("i", { className: "icon-privacy-group" })), /*#__PURE__*/ import_react$147.createElement(Image$1, {
+			}, actions, /*#__PURE__*/ import_react$147.createElement("h3", { className: "ui-resource-title" }, title)), /*#__PURE__*/ import_react$147.createElement("div", { className: "ui-resource-body" }, /*#__PURE__*/ import_react$147.createElement("div", { className: "ui-resource-thumbnail" }, /*#__PURE__*/ import_react$147.createElement("div", { className: (0, import_classnames$26.default)("ui-thumbnail", thumbnailClass) }, /*#__PURE__*/ import_react$147.createElement("div", { className: "ui-thumbnail-privacy" }, /*#__PURE__*/ import_react$147.createElement("i", { className: "icon-privacy-group" })), /*#__PURE__*/ import_react$147.createElement(Image$1, {
 				onPictureClick,
 				pictureLinkStyle,
 				innerImage,
@@ -68126,11 +68158,11 @@ Zu diesem hinzufügen\
 	//#endregion
 	//#region app/javascript/react/decorators/ResourceThumbnail.jsx
 	var ResourceThumbnail_exports = /* @__PURE__ */ __exportAll({ default: () => ResourceThumbnail_default });
-	var import_react$146, import_prop_types$32, import_classnames$24, import_get_media_type$1, CURSOR_SELECT_STYLE, ResourceThumbnail, FlyoutImage, ResourceThumbnail_default;
+	var import_react$146, import_prop_types$32, import_classnames$25, import_get_media_type$1, CURSOR_SELECT_STYLE, ResourceThumbnail, FlyoutImage, ResourceThumbnail_default;
 	var init_ResourceThumbnail = __esmMin((() => {
 		import_react$146 = /* @__PURE__ */ __toESM(require_react$1());
 		import_prop_types$32 = /* @__PURE__ */ __toESM(require_prop_types());
-		import_classnames$24 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$25 = /* @__PURE__ */ __toESM(require_classnames());
 		init_ResourceThumbnailRenderer();
 		init_PinThumbnail();
 		init_ListThumbnail();
@@ -68297,7 +68329,7 @@ Zu diesem hinzufügen\
 				const resourceMediaType = uploadMediaType ? uploadMediaType : (0, import_get_media_type$1.default)(get(get$3, "media_file.content_type"));
 				if (pinThumb) return /*#__PURE__*/ import_react$146.createElement("li", {
 					style,
-					className: (0, import_classnames$24.default)("ui-resource", {
+					className: (0, import_classnames$25.default)("ui-resource", {
 						"is-video": get$3.media_type === "video",
 						"ui-selected": selectProps && selectProps.isSelected
 					})
@@ -68325,7 +68357,7 @@ Zu diesem hinzufügen\
 						"ui-selected": selectProps && selectProps.isSelected ? true : void 0
 					};
 					return /*#__PURE__*/ import_react$146.createElement("li", {
-						className: (0, import_classnames$24.default)(classes),
+						className: (0, import_classnames$25.default)(classes),
 						style
 					}, /*#__PURE__*/ import_react$146.createElement(ListThumbnail_default, {
 						resourceType: get$3.type,
@@ -68352,7 +68384,7 @@ Zu diesem hinzufügen\
 					};
 					return /*#__PURE__*/ import_react$146.createElement(Element, {
 						style,
-						className: (0, import_classnames$24.default)(classes),
+						className: (0, import_classnames$25.default)(classes),
 						onMouseOver: relationsProps ? relationsProps.onHover : void 0
 					}, /*#__PURE__*/ import_react$146.createElement(ResourceThumbnailRenderer_default, {
 						resourceType: get$3.type,
@@ -71999,7 +72031,7 @@ Zu diesem hinzufügen\
 				}
 			}
 		};
-		const wrapperClass = (0, import_classnames$23.default)(classes.wrapper, { "ui-autocomplete-position-relative": positionRelative });
+		const wrapperClass = (0, import_classnames$24.default)(classes.wrapper, { "ui-autocomplete-position-relative": positionRelative });
 		const showNoResultsMessage = inputValue && items.length === 0;
 		const hasContent = comboHead || comboFoot || items.length > 0 || showNoResultsMessage;
 		const showMenu = isOpen && hasContent;
@@ -72010,11 +72042,11 @@ Zu diesem hinzufügen\
 			type: "text",
 			name,
 			placeholder,
-			className: (0, import_classnames$23.default)(classes.input, className),
+			className: (0, import_classnames$24.default)(classes.input, className),
 			onKeyDown: handleKeyDown,
 			"aria-label": placeholder || name || "search",
 			...dataAttributes
-		}))), /*#__PURE__*/ import_react$138.createElement("ul", _extends$17({}, getMenuProps(), { className: (0, import_classnames$23.default)(classes.menu, {
+		}))), /*#__PURE__*/ import_react$138.createElement("ul", _extends$17({}, getMenuProps(), { className: (0, import_classnames$24.default)(classes.menu, {
 			hidden: !showMenu,
 			"tt-open": showMenu
 		}) }), loading && /*#__PURE__*/ import_react$138.createElement("div", {
@@ -72031,15 +72063,15 @@ Zu diesem hinzufügen\
 			return /*#__PURE__*/ import_react$138.createElement("li", _extends$17({ key: index }, getItemProps({
 				item,
 				index
-			}), { className: (0, import_classnames$23.default)(classes.suggestion, { [classes.cursor]: isHighlighted }, "tt-selectable") }), content);
+			}), { className: (0, import_classnames$24.default)(classes.suggestion, { [classes.cursor]: isHighlighted }, "tt-selectable") }), content);
 		}), comboFoot && /*#__PURE__*/ import_react$138.createElement("li", { key: "foot" }, comboFoot))));
 	}
-	var import_react$138, import_prop_types$30, import_classnames$23, DEFAULT_CLASS_NAMES;
+	var import_react$138, import_prop_types$30, import_classnames$24, DEFAULT_CLASS_NAMES;
 	var init_typeahead_input = __esmMin((() => {
 		import_react$138 = /* @__PURE__ */ __toESM(require_react$1());
 		import_prop_types$30 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_downshift_esm();
-		import_classnames$23 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$24 = /* @__PURE__ */ __toESM(require_classnames());
 		init_i18n_translate();
 		init_typeahead_utils();
 		DEFAULT_CLASS_NAMES = {
@@ -72069,11 +72101,11 @@ Zu diesem hinzufügen\
 	}));
 	//#endregion
 	//#region app/javascript/react/ui-components/ResourcesBox/UserFilter.jsx
-	var import_react$137, import_classnames$22, UserFilter;
+	var import_react$137, import_classnames$23, UserFilter;
 	var init_UserFilter = __esmMin((() => {
 		init_lodash();
 		import_react$137 = /* @__PURE__ */ __toESM(require_react$1());
-		import_classnames$22 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$23 = /* @__PURE__ */ __toESM(require_classnames());
 		init_typeahead_input();
 		UserFilter = class extends import_react$137.Component {
 			_source = (term, callback) => {
@@ -72093,13 +72125,13 @@ Zu diesem hinzufügen\
 				};
 				return /*#__PURE__*/ import_react$137.createElement("ul", { className: this.props.togglebodyClass }, map(selection, (selected) => /*#__PURE__*/ import_react$137.createElement("li", {
 					key: `uuid_${selected.uuid}`,
-					className: (0, import_classnames$22.default)("ui-side-filter-lvl3-item", { active: true })
+					className: (0, import_classnames$23.default)("ui-side-filter-lvl3-item", { active: true })
 				}, /*#__PURE__*/ import_react$137.createElement("a", {
 					className: "link weak ui-link",
 					onClick: (event) => clear(selected, event)
 				}, selected.label, selected.label && /*#__PURE__*/ import_react$137.createElement("span", { className: "ui-lvl3-item-count" }, selected.count)))), hasMore && /*#__PURE__*/ import_react$137.createElement("li", {
 					key: "input",
-					className: (0, import_classnames$22.default)("ui-side-filter-lvl3-item", { mtx: selection.length > 0 })
+					className: (0, import_classnames$23.default)("ui-side-filter-lvl3-item", { mtx: selection.length > 0 })
 				}, /*#__PURE__*/ import_react$137.createElement(TypeaheadInput, {
 					source: this._source,
 					onSelect: (item) => this.props.userChanged(item, "add"),
@@ -72221,11 +72253,11 @@ Zu diesem hinzufügen\
 			else _remoteSource(query, callback);
 		};
 	}
-	var import_react$136, import_classnames$21, PersonFilter, maxHits;
+	var import_react$136, import_classnames$22, PersonFilter, maxHits;
 	var init_PersonFilter = __esmMin((() => {
 		init_lodash();
 		import_react$136 = /* @__PURE__ */ __toESM(require_react$1());
-		import_classnames$21 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$22 = /* @__PURE__ */ __toESM(require_classnames());
 		init_i18n_translate();
 		init_typeahead_input();
 		init_typeahead_utils();
@@ -72249,13 +72281,13 @@ Zu diesem hinzufügen\
 					style: { fontSize: "12px" }
 				}, /*#__PURE__*/ import_react$136.createElement("strong", null, I18nTranslate("dynamic_filters_person_header"))), map(selection, (selected) => /*#__PURE__*/ import_react$136.createElement("li", {
 					key: "uuid_" + selected.uuid,
-					className: (0, import_classnames$21.default)("ui-side-filter-lvl3-item", { active: true })
+					className: (0, import_classnames$22.default)("ui-side-filter-lvl3-item", { active: true })
 				}, /*#__PURE__*/ import_react$136.createElement("a", {
 					className: "link weak ui-link",
 					onClick: (event) => clear(selected, event)
 				}, selected.label, selected.label && /*#__PURE__*/ import_react$136.createElement("span", { className: "ui-lvl3-item-count" }, selected.count)))), /*#__PURE__*/ import_react$136.createElement("li", {
 					key: "input",
-					className: (0, import_classnames$21.default)("ui-side-filter-lvl3-item", { mtx: selection.length > 0 })
+					className: (0, import_classnames$22.default)("ui-side-filter-lvl3-item", { mtx: selection.length > 0 })
 				}, /*#__PURE__*/ import_react$136.createElement(TypeaheadInput, {
 					source,
 					onSelect: (item) => {
@@ -72270,7 +72302,7 @@ Zu diesem hinzufügen\
 						cursor: "ui-autocomplete-cursor",
 						suggestion: ""
 					},
-					renderSuggestion: (value, { inputValue }) => /*#__PURE__*/ import_react$136.createElement("div", { className: (0, import_classnames$21.default)("ui-autocomplete-override-sidebar ui-autocomplete-override-sidebar--with-number", { "ui-autocomplete-disabled": value.disabled }) }, /*#__PURE__*/ import_react$136.createElement("div", { className: "ui-autocomplete-override-sidebar__label" }, markMatchingFragment(value.label, inputValue)), /*#__PURE__*/ import_react$136.createElement("div", { className: "ui-autocomplete-override-sidebar__number" }, value.count === void 0 ? "" : value.count)),
+					renderSuggestion: (value, { inputValue }) => /*#__PURE__*/ import_react$136.createElement("div", { className: (0, import_classnames$22.default)("ui-autocomplete-override-sidebar ui-autocomplete-override-sidebar--with-number", { "ui-autocomplete-disabled": value.disabled }) }, /*#__PURE__*/ import_react$136.createElement("div", { className: "ui-autocomplete-override-sidebar__label" }, markMatchingFragment(value.label, inputValue)), /*#__PURE__*/ import_react$136.createElement("div", { className: "ui-autocomplete-override-sidebar__number" }, value.count === void 0 ? "" : value.count)),
 					comboFoot: tooManyHits && /*#__PURE__*/ import_react$136.createElement("div", { className: "ui-autocomplete-footer" }, I18nTranslate("app_autocomplete_enter_term"))
 				})));
 			}
@@ -72357,14 +72389,14 @@ Zu diesem hinzufügen\
 		jsonPath += `dynamic_filters.${key}`;
 		return jsonPath;
 	}
-	var import_react$135, import_prop_types$29, import_classnames$20, import_lib$8, SideFilter;
+	var import_react$135, import_prop_types$29, import_classnames$21, import_lib$8, SideFilter;
 	var init_SideFilter = __esmMin((() => {
 		init_present();
 		init_lodash();
 		import_react$135 = /* @__PURE__ */ __toESM(require_react$1());
 		import_prop_types$29 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_i18n_translate();
-		import_classnames$20 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$21 = /* @__PURE__ */ __toESM(require_classnames());
 		init_ui();
 		init_madek_prop_types();
 		init_Icon();
@@ -72572,10 +72604,10 @@ Zu diesem hinzufügen\
 					className: itemClass,
 					key: sectionUuid
 				}, /*#__PURE__*/ import_react$135.createElement("a", {
-					className: (0, import_classnames$20.default)("ui-accordion-toggle", "strong", { open: isOpen }),
+					className: (0, import_classnames$21.default)("ui-accordion-toggle", "strong", { open: isOpen }),
 					href: null,
 					onClick: toggleOnClick
-				}, label, " ", /*#__PURE__*/ import_react$135.createElement("i", { className: "ui-side-filter-lvl1-marker" })), /*#__PURE__*/ import_react$135.createElement("ul", { className: (0, import_classnames$20.default)("ui-accordion-body", "ui-side-filter-lvl2", { open: isOpen }) }, isOpen && (triggersLoadForGroup && children.length === 0 ? /*#__PURE__*/ import_react$135.createElement("li", null, /*#__PURE__*/ import_react$135.createElement(Preloader$1, { mods: "small" })) : map(children, (child) => {
+				}, label, " ", /*#__PURE__*/ import_react$135.createElement("i", { className: "ui-side-filter-lvl1-marker" })), /*#__PURE__*/ import_react$135.createElement("ul", { className: (0, import_classnames$21.default)("ui-accordion-body", "ui-side-filter-lvl2", { open: isOpen }) }, isOpen && (triggersLoadForGroup && children.length === 0 ? /*#__PURE__*/ import_react$135.createElement("li", null, /*#__PURE__*/ import_react$135.createElement(Preloader$1, { mods: "small" })) : map(children, (child) => {
 					return this.renderSubSection(current, filterType, section, child);
 				}))));
 			}
@@ -72589,7 +72621,7 @@ Zu diesem hinzufügen\
 					"entrusted_to_api_client"
 				], child.uuid);
 				const keyClass = "ui-side-filter-lvl2-item";
-				const togglebodyClass = (0, import_classnames$20.default)("ui-accordion-body", "ui-side-filter-lvl3", { open: isOpen });
+				const togglebodyClass = (0, import_classnames$21.default)("ui-accordion-body", "ui-side-filter-lvl3", { open: isOpen });
 				return /*#__PURE__*/ import_react$135.createElement("li", {
 					className: keyClass,
 					key: child.uuid
@@ -72663,7 +72695,7 @@ Zu diesem hinzufügen\
 				};
 				return /*#__PURE__*/ import_react$135.createElement("li", {
 					key: item.uuid,
-					className: (0, import_classnames$20.default)("ui-side-filter-lvl3-item", { active: item.selected })
+					className: (0, import_classnames$21.default)("ui-side-filter-lvl3-item", { active: item.selected })
 				}, /*#__PURE__*/ import_react$135.createElement(Link$5, {
 					mods: "weak",
 					onClick: onItemClick
@@ -72674,8 +72706,8 @@ Zu diesem hinzufügen\
 				const toggleOnClick = () => {
 					return this.toggleSubSection(filterType + "-" + parent.uuid, child.uuid);
 				};
-				const togglerClass = (0, import_classnames$20.default)("ui-accordion-toggle", "weak", { open: isOpen });
-				const toggleMarkerClass = (0, import_classnames$20.default)("ui-side-filter-lvl2-marker");
+				const togglerClass = (0, import_classnames$21.default)("ui-accordion-toggle", "weak", { open: isOpen });
+				const toggleMarkerClass = (0, import_classnames$21.default)("ui-side-filter-lvl2-marker");
 				return /*#__PURE__*/ import_react$135.createElement("a", {
 					className: togglerClass,
 					href,
@@ -73559,7 +73591,7 @@ Zu diesem hinzufügen\
 					name,
 					defaultValue: value || "",
 					placeholder: placeholder || "search…",
-					className: cx$40(className),
+					className: cx$41(className),
 					source: this._source,
 					onSelect: this.props.onSelect,
 					onAdd: onAddValue,
@@ -73872,11 +73904,11 @@ Zu diesem hinzufügen\
 			suggestions: [defaultText, ...metaKey.copyright_notice_templates || []].filter(Boolean)
 		};
 	}
-	var import_react$124, import_prop_types$27, import_classnames$19, InputFieldText, InputWithSuggestions;
+	var import_react$124, import_prop_types$27, import_classnames$20, InputFieldText, InputWithSuggestions;
 	var init_input_field_text = __esmMin((() => {
 		import_react$124 = /* @__PURE__ */ __toESM(require_react$1());
 		import_prop_types$27 = /* @__PURE__ */ __toESM(require_prop_types());
-		import_classnames$19 = /* @__PURE__ */ __toESM(require_classnames());
+		import_classnames$20 = /* @__PURE__ */ __toESM(require_classnames());
 		init_downshift_esm();
 		init_typeahead_utils();
 		InputFieldText = (props) => {
@@ -73898,7 +73930,7 @@ Zu diesem hinzufügen\
 					name,
 					onChange,
 					placeholder,
-					className: (0, import_classnames$19.default)(className, "block")
+					className: (0, import_classnames$20.default)(className, "block")
 				};
 				return /*#__PURE__*/ import_react$124.createElement(Element, _extends$16({
 					type: type || "text",
@@ -73927,11 +73959,11 @@ Zu diesem hinzufügen\
 				type: "text",
 				name,
 				placeholder,
-				className: (0, import_classnames$19.default)(className, "block", "ui-typeahead-input"),
+				className: (0, import_classnames$20.default)(className, "block", "ui-typeahead-input"),
 				"aria-label": placeholder || name || "search",
 				"data-autocomplete-for": name
 			})), /*#__PURE__*/ import_react$124.createElement("ul", _extends$16({}, getMenuProps(), {
-				className: (0, import_classnames$19.default)("ui-autocomplete", "ui-menu", "ui-autocomplete-open-width", {
+				className: (0, import_classnames$20.default)("ui-autocomplete", "ui-menu", "ui-autocomplete-open-width", {
 					hidden: !isOpen || suggestions.length === 0,
 					"tt-open": isOpen
 				}),
@@ -73939,7 +73971,7 @@ Zu diesem hinzufügen\
 			}), isOpen && suggestions.map((item, index) => /*#__PURE__*/ import_react$124.createElement("li", _extends$16({ key: index }, getItemProps({
 				item,
 				index
-			}), { className: (0, import_classnames$19.default)("ui-menu-item", { "ui-autocomplete-cursor": highlightedIndex === index }, "tt-selectable") }), markMatchingFragment(item, inputValue)))));
+			}), { className: (0, import_classnames$20.default)("ui-menu-item", { "ui-autocomplete-cursor": highlightedIndex === index }, "tt-selectable") }), markMatchingFragment(item, inputValue)))));
 		};
 		InputFieldText.propTypes = {
 			name: import_prop_types$27.default.string,
@@ -75032,15 +75064,17 @@ Group\
 	}));
 	//#endregion
 	//#region app/javascript/react/lib/forms/input-resources.jsx
-	var import_react$120, import_prop_types$23, AutoComplete$2, InputResources;
+	var import_react$120, import_classnames$19, import_prop_types$23, AutoComplete$2, InputResources;
 	var init_input_resources = __esmMin((() => {
 		init_present();
 		init_lodash();
 		import_react$120 = /* @__PURE__ */ __toESM(require_react$1());
+		import_classnames$19 = /* @__PURE__ */ __toESM(require_classnames());
 		import_prop_types$23 = /* @__PURE__ */ __toESM(require_prop_types());
 		init_ui();
 		init_decorate_resource_names();
 		init_new_person_widget();
+		init_NamesakesHint();
 		AutoComplete$2 = null;
 		InputResources = class extends import_react$120.Component {
 			static propTypes = {
@@ -75236,10 +75270,10 @@ Group\
 					const remover = curry$1(_onItemRemove)(i);
 					const style = item.isNew ? { fontStyle: "italic" } : {};
 					return /*#__PURE__*/ import_react$120.createElement("li", {
-						className: "multi-select-tag",
+						className: (0, import_classnames$19.default)("multi-select-tag", { "has-namesakes": item.has_namesakes }),
 						style,
 						key: item.uuid || (typeof item.getId === "function" ? item.getId() : void 0) || JSON.stringify(item)
-					}, decorate_resource_names_default(item), /*#__PURE__*/ import_react$120.createElement("a", {
+					}, /*#__PURE__*/ import_react$120.createElement(NamesakesHint, { person: item }, /*#__PURE__*/ import_react$120.createElement("span", null, decorate_resource_names_default(item))), /*#__PURE__*/ import_react$120.createElement("a", {
 						className: "multi-select-tag-remove",
 						onClick: remover
 					}, /*#__PURE__*/ import_react$120.createElement("i", { className: "icon-close" })));
@@ -75303,7 +75337,7 @@ Group\
 							}
 						})(), withRoles ? /*#__PURE__*/ import_react$120.createElement("table", { className: "block mts" }, /*#__PURE__*/ import_react$120.createElement("tbody", null, values.map((item, i) => {
 							let role;
-							return /*#__PURE__*/ import_react$120.createElement("tr", { key: i }, /*#__PURE__*/ import_react$120.createElement("td", { className: "pas" }, /*#__PURE__*/ import_react$120.createElement("strong", { className: "mrs" }, i + 1, "."), decorate_resource_names_default(item), (() => {
+							return /*#__PURE__*/ import_react$120.createElement("tr", { key: i }, /*#__PURE__*/ import_react$120.createElement("td", { className: "pas" }, /*#__PURE__*/ import_react$120.createElement("strong", { className: "mrs" }, i + 1, "."), /*#__PURE__*/ import_react$120.createElement(NamesakesHint, { person: item }, /*#__PURE__*/ import_react$120.createElement("span", { className: (0, import_classnames$19.default)({ "ui-tag-button not-interactive has-namesakes": item.has_namesakes }) }, decorate_resource_names_default(item))), (() => {
 								if (present$1(item.role)) {
 									({role: role} = item);
 									return /*#__PURE__*/ import_react$120.createElement("span", {
@@ -77289,7 +77323,7 @@ Group\
 				middle,
 				right
 			].some(present$1)) return null;
-			const classes = cx$40("ui-filterbar ui-container separated", parseMods(restProps));
+			const classes = cx$41("ui-filterbar ui-container separated", parseMods(restProps));
 			const firstColClass = "col2of6 left";
 			const middleColClass = "by-center col2of6";
 			const lastColClass = "by-right col2of6";
