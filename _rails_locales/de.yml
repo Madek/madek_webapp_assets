@@ -497,6 +497,7 @@ de:
   media_entry_xmp_import_flash_failed: 'Folgende Metadaten konnten nicht importiert werden: '
   media_entry_xmp_import_flash_invalid_file: Bitte eine XMP-Datei (.xmp) auswählen.
   media_entry_xmp_import_flash_nothing: Die XMP-Datei enthält keine importierbaren Metadaten.
+  media_entry_xmp_import_flash_partial: 'Folgende Metadaten wurden nur teilweise importiert: '
   media_entry_xmp_import_flash_success: 'Metadaten aus XMP-Sidecar importiert: '
   media_entry_xmp_import_flash_unreadable: 'Die XMP-Datei konnte nicht gelesen werden: '
   media_entry_xmp_import_hint: >-

@@ -478,6 +478,7 @@ en:
   media_entry_xmp_import_flash_failed: 'The following metadata could not be imported: '
   media_entry_xmp_import_flash_invalid_file: Please select an XMP file (.xmp).
   media_entry_xmp_import_flash_nothing: The XMP file contains no importable metadata.
+  media_entry_xmp_import_flash_partial: 'The following metadata was only partly imported: '
   media_entry_xmp_import_flash_success: 'Metadata imported from XMP sidecar: '
   media_entry_xmp_import_flash_unreadable: 'The XMP file could not be read: '
   media_entry_xmp_import_hint: >-
